@@ -77,11 +77,11 @@ example : DVASection1CareGiverQualifies
     { personIdentity := 3
       personAgeInYears := 35
       careRecipientIdentity := 4
-      careRecipientFacts := { personIdentity := 4, statusEvidence := { personIdentity := 4, statusEvidence := .personWithDisability {
+      careRecipientFacts := { personIdentity := 4, statusEvidence := DVASection1ProtectedPersonFacts.mk 4 (.personWithDisability {
         impairment := .sensory
         limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True }) }
       takesResponsibilityForMeetingDailyNeeds := False
       isInSubstantialContact := True } := by
   simp [DVASection1CareGiverQualifies,
@@ -121,11 +121,11 @@ example : ¬ DVASection1CareGiverQualifies
     { personIdentity := 11
       personAgeInYears := 21
       careRecipientIdentity := 12
-      careRecipientFacts := { personIdentity := 12, statusEvidence := { personIdentity := 12, statusEvidence := .personWithDisability {
+      careRecipientFacts := { personIdentity := 12, statusEvidence := DVASection1ProtectedPersonFacts.mk 12 (.personWithDisability {
         impairment := .physical
         limitationSeverity := .severe
         limitationOfFunctionOrDailyActivities := False
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True }) }
       takesResponsibilityForMeetingDailyNeeds := True
       isInSubstantialContact := False } := by
   simp [DVASection1CareGiverQualifies,
