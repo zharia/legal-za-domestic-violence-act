@@ -8,6 +8,10 @@ namespace DomesticViolenceAct
 The route list and evidence conditions are transcribed from the DVA's own
 section 1 definition. The close-relationship conclusion is retained as a
 court assessment; this model does not invent a numeric threshold.
+
+Canonical source unit for the close-relationship parent: DVA:s1-def:L120:close-relationship.
+Its five labelled child units are L123(a), L125(b), L127(c), L129(d) and L131(e).
+Their exact legal threshold remains subject to U-083.
 -/
 
 inductive DVASection1DomesticRelationshipRoute
