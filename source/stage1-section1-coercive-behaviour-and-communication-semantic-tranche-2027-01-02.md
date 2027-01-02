@@ -28,4 +28,4 @@ The definition is not applied to every use of the word “communication” elsew
 - [x] Historical exact-head CI evidence exists for each implementation/source record.
 - [x] Current combined documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636), including executable model inventory.
 
-**Accounting rule:** U-316/U-317 are accepted at documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636). This tranche does not close the global A5 per-occurrence audit, source/effective-interval questions, Batch 16A–16F, legal holds or independent review.
+**Accounting correction:** U-316/U-317 provide supplemental semantic revalidation of the two definition-parent nodes already counted in the accepted U-252/U-253 baseline. Their stronger proof/test evidence is accepted, but they do not add two new nodes to the 184-node numerator or 720-unit numerator. This does not close global A5, source/effective-interval questions, Batch 16A–16F, legal holds or independent review.
