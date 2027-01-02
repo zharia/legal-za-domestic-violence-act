@@ -1,3 +1,13 @@
+## Current quantified checkpoint — 2 January 2027
+
+- Unit-level evidence accounting: **654/720 accepted; 66/720 remain** under the documented unit partition and evidence gates.
+- ActRule semantic review: **93/93 accepted**.
+- Section 1 detailed semantic tranches: **118/184 accepted; 66/184 remain**. U-307–U-312 are accepted by documentation-synchronised full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571), including the complete Lean build and executable model inventory.
+- Section 1 detailed mapping 184/184; structural mapping 185/185; A5 candidate inventory 52/52; prescribed-use inventory 72/72; whole-Act source-path mapping 720/720.
+- A5 global per-occurrence consumer/proof/test/reverse-declaration acceptance still has no consolidated numerator. Batch 16 global assurance, seven named interpretation holds, s 6A/commencement and independent legal review remain open.
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
 ## U-306 — harassment 21-unit semantic tranche — ACCEPTED
 
 The section 1 harassment parent, nine paragraphs and eleven nested units are accepted as a 21-unit semantic tranche. Source/model mapping, typed communication classes and same-item identity, paragraph-specific conditions, disclosure-effect alternatives, positive/negative regressions and active-core inventory are reconciled in `source/stage1-section1-harassment-21-unit-semantic-tranche-2027-01-02.md`. U-078 remains open with both paragraph (a) belief-scope readings represented. Documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed all gates, including executable model inventory.
