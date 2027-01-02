@@ -105,6 +105,7 @@ def main : IO Unit := do
   IO.println "Section 1 capture parent source unit: DVA:s1-def:L103:capture"
   IO.println s!"Section 1 capture source-unit inventory: {dvaSection1CaptureSourceUnits.length}"
   IO.println s!"Section 1 capture conjunctive children: {dvaSection1CaptureChildUnits.length}"
+  IO.println s!"Section 1 capture consumer inventory: {dvaSection1CaptureConsumerKinds.length} unique and exhaustive kinds"
   IO.println "Section 1 medical practitioner: registration under the referenced Act"
   IO.println "Section 1 integrated electronic repository: DVA s 6A establishment AND domestic-violence protection-order purpose"
   IO.println "Section 1 health care personnel: external definition AND DVA s 18B functionary designation"

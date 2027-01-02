@@ -2100,6 +2100,15 @@ theorem act_only_core_s1_capture_consumer_inventory :
     dvaSection1CaptureConsumerKinds.length = 17 :=
   dva_s1_capture_has_seventeen_named_DVA_consumer_kinds
 
+theorem act_only_core_s1_capture_consumer_inventory_is_nodup :
+    dvaSection1CaptureConsumerKinds.Nodup :=
+  dva_s1_capture_consumer_kinds_are_nodup
+
+theorem act_only_core_s1_capture_consumer_inventory_is_complete
+    (kind : DVASection1CaptureConsumerKind) :
+    kind ∈ dvaSection1CaptureConsumerKinds :=
+  dva_s1_capture_consumer_kind_is_in_inventory kind
+
 theorem act_only_core_s1_capture_consumer_binds_same_clerk_document_and_capture
     (f : DVASection1CaptureConsumerFacts)
     (h : DVASection1CaptureConsumerLinked f) :

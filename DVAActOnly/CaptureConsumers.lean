@@ -59,6 +59,17 @@ def dvaSection1CaptureConsumerKinds : List DVASection1CaptureConsumerKind :=
 theorem dva_s1_capture_has_seventeen_named_DVA_consumer_kinds :
     dvaSection1CaptureConsumerKinds.length = 17 := by decide
 
+/-- The named consumer inventory contains no duplicate consumer kinds. -/
+theorem dva_s1_capture_consumer_kinds_are_nodup :
+    dvaSection1CaptureConsumerKinds.Nodup := by
+  decide
+
+/-- Every constructor in the capture-consumer kind type occurs in the inventory. -/
+theorem dva_s1_capture_consumer_kind_is_in_inventory
+    (kind : DVASection1CaptureConsumerKind) :
+    kind ∈ dvaSection1CaptureConsumerKinds := by
+  cases kind <;> decide
+
 structure DVASection1CaptureConsumerFacts where
   consumerKind : DVASection1CaptureConsumerKind
   documentIdentity : Nat
