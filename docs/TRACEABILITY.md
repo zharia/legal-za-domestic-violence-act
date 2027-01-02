@@ -1,8 +1,8 @@
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
-U-336 line-indexed complainant (210), respondent (108), court (196) and protection order (83) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 597 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
+U-336 line-indexed complainant (210), respondent (108), court (206) and protection order (88) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 612 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
 
-U-336 closes court under the existing bounded court-definition consumer closure. Complainant per-occurrence disposition is staged pending exact-head CI; respondent and protection order remain open. The 597 raw hits are discovery locators, not a legal denominator.
+U-336 closes court under the existing bounded court-definition consumer closure. Complainant per-occurrence disposition is staged pending exact-head CI; respondent and protection order remain open. The 612 raw hits are discovery locators, not a legal denominator.
 
 ## Current quantified status — 2 January 2027
 
