@@ -50,3 +50,8 @@ The source-unit semantic tranche U-328 and the consumer-link tranche both have r
 ## 4. Resume point
 
 The next agent should continue U-082 from the exact residuals above: enumerate the complete statutory document universe across ss 4, 4A, 5 and 6; prove the inventory is exhaustive and non-duplicative against the current Act source units; and keep actual repository/directive establishment and commencement as separate evidence gates. Do not weaken the statutory predicate or convert an unresolved external fact into a positive assumption.
+
+
+## U-366 — statutory source-use-site bijection — 2 January 2027
+
+U-366 adds a 17-entry DVA source-use-site inventory for ss 4, 4A, 5 and 6, maps each site to the existing consumer-kind inventory, and proves duplicate-free source-site identifiers plus exact mapped-list equality. The active core and executable Main inventory expose the crosswalk. This closes the formal source-site/consumer correspondence gap, not the external s 6A establishment/availability evidence or independent source review. U-082 and the A5 “capture” term remain open; A5 stays **47/52**.
