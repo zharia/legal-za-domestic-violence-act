@@ -672,18 +672,21 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | 1001 | `(7)(c), on the complainant, the clerk of the court must—` | Cross-reference continuation, not a new statutory label. |
 | 1551 | `(a), be produced at the said enquiry as evidence.` | Cross-reference continuation, not a new statutory label. |
 
-## 5. Remaining B1 work
+## 5. Current remaining work — semantic acceptance, not structural extraction
 
-1. Validate every candidate parent/child path against the promulgated Act/amending instruments and the A1 version register; the hierarchy is still generated from a secondary comparison transcription.
-2. Validate the Preamble and Schedule source-unit supplement against the primary Gazette and reconcile any remaining row/locator variance; those units have now been explicitly identified in `b1-preamble-and-schedule-source-units-2026-12-23.md`.
-3. Reconcile each unit with legal-effect class, actors, triggers, thresholds, exceptions, discretions, deadlines and consequences.
-4. Link each confirmed unit to its Lean declaration(s), positive/negative/boundary tests, unresolved assumptions, reviewer and exact-head CI.
-5. Reconcile the 93 ActRule entries to one or more confirmed source units and identify any unit with no corresponding semantic model.
+The original extraction-stage task list below is superseded by the later A1 technical source-evidence closure and the 720/720 B1 source-path reconciliation. Do not repeat completed structural or Gazette-collation work without a newly identified discrepancy.
 
-## 6. Acceptance boundary
+1. Complete U-157: map each operative source unit to its active DVA predicate or reasoned non-formalisation, with positive/negative/boundary proofs and regression tests.
+2. Complete reverse traceability from each active declaration, theorem and test to the exact current Act source unit and its source/version disposition.
+3. Preserve explicit unresolved legal interpretation and commencement boundaries; do not fill them with external instruments or inferred law.
+4. Reconcile any newly discovered discrepancy against the permitted enacted text and update the A1 discrepancy register with exact evidence.
+5. Obtain independent qualified South African legal review as a separate external acceptance gate.
 
-This register supplies provisional nested-parent candidates, 52 definition parents, 589 labelled candidates and an explicit exclusion record for four cross-reference continuations. The repeated-path check yields **0** duplicate candidate paths after contextual nesting rules. It does **not** close B1: no row is yet marked source-reconciled, legally dispositioned, semantically implemented, tested, reviewed or complete.
+## 6. Current acceptance boundary
 
+**Structural status:** 693/693 nested source-unit IDs and 27/27 Preamble/Schedule source units reconcile to the 720/720 B1 source-path ledger. The A1 technical source-evidence closure records the 35-component / 49-operation provision-version register, targeted Gazette page-image coverage and current discrepancy dispositions. A2 source chronology and provision-version indexing are complete within the identified five-amending-Act corpus.
+
+**Not implied by structural closure:** this register does not establish that every source unit has faithful active Lean semantics, proof/test coverage, reverse declaration traceability, resolved commencement, settled statutory interpretation or independent legal approval. Those remain U-157, the A3 commencement holds, issue-specific legal holds and the independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
 
 ## Source-line refresh after Preamble marginal line-number correction — 23 December 2026
 

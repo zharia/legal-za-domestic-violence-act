@@ -6,7 +6,7 @@
 **Checklist:** A1 (authoritative Act consolidation)  
 **Primary Act:** Domestic Violence Act 116 of 1998, GG 19537, 2 December 1998  
 **Amending instruments:** Acts 55 of 2003, 31 of 2008, 1 of 2011, 14 of 2021 and 15 of 2023  
-**Status:** control ledger assembled; A1 remains open pending the final coverage, discrepancy and source-currency disposition described below. A blanket token-level redline is not an acceptance requirement.
+**Status:** A1 technical source-evidence closure recorded 1 January 2027. The 35-component / 49-operation version register, targeted Gazette page-image coverage, consolidated discrepancy register and 720/720 B1 source-path mapping are reconciled. Independent qualified legal review remains a separate external gate; proclamation-dependent intervals remain unresolved under the permitted-text rule. A blanket token-level redline is not an acceptance requirement.
 
 ## 1. Acceptance standard
 

@@ -18,34 +18,30 @@
 
 ## Scope lock and priority of work
 
-This specification is governed by the repository's mandatory [AGENTS.md scope lock](../AGENTS.md#scope-lock--mandatory-not-optional). The legal subject is the **Domestic Violence Act 116 of 1998 itself, as enacted and amended**. The project must not drift into a general formalisation of related statutes, policies, operational practice or technology.
+This specification is governed by the repository's mandatory [AGENTS.md scope lock](../AGENTS.md#scope-lock--mandatory-not-optional) and the current Act-only source mandate. The legal subject is the current operative **Domestic Violence Act 116 of 1998** and only those provisions of amending Acts that amend it. Regulations, forms, directives, National Instructions, other statutes, case law, policies, commentary and inferred obligations are excluded. External references in the DVA remain uninterpreted symbols where needed to preserve the Act's own wording.
 
-The required gold path is:
+### Current gate disposition — 2 January 2027
 
-1. **A — Principal Act source authority and currency:** reconstruct the exact operative Act from the original and amending Acts, Gazettes, commencement proclamations and transitional provisions.
-2. **B — Principal Act semantics:** audit and formalise each operative DVA provision, subsection, paragraph, proviso, definition and Schedule item.
-3. **C/D — Implementation instruments:** reconcile regulations, prescribed forms, directives and SAPS National Instructions only insofar as they implement, evidence or are necessary to understand a DVA obligation, power, right or procedure.
-4. **E — External enactments:** create only the minimum versioned interface required by a specifically identified DVA dependency. Do not build out the external statute as an independent workstream.
-5. **F — Verification and release:** complete bidirectional traceability, regression/semantic audits, documentation and independent South African legal review.
+- **A1 — principal Act source evidence:** technical source-evidence closure was recorded on 1 January 2027. The 35-component / 49-operation provision-version register, targeted Gazette page-image coverage, consolidated discrepancy register and 720/720 B1 source-path mapping are recorded. Independent qualified legal review remains a separate external gate.
+- **A2 — amendment chronology/version indexing:** complete within the identified five-amending-Act corpus. The permitted-text interval register records dates only where the Acts themselves provide them; other proclamation-dependent or unstated intervals remain unresolved.
+- **A3 — commencement:** s 6A (U-055) and other effective intervals not established by the permitted Act/amending-Act text remain unresolved. This is a documented source-boundary limitation, not authority to search or import excluded proclamations.
+- **A5 — definitions:** 50/52 per-occurrence term dispositions are accepted. U-078 (harassment) and U-083 (close relationship) remain open for qualified legal interpretation; both candidate readings are represented. The 184/184 detailed section 1 semantic tranche is accepted, but global definition-consumer/proof/test/reverse-declaration assurance remains within U-157.
+- **Whole-Act semantics:** 720/720 source paths are structurally mapped, but U-157 source-unit-to-active-predicate/proof/test and reverse assurance remains open. Batch 16A–16F global assurance remains 0/6 accepted. Bounded technical corrections do not substitute for the global sweeps.
+- **External acceptance:** independent qualified South African legal review remains outstanding and cannot be replaced by Lean compilation or CI.
 
-A checklist item may not be displaced by a more convenient or interesting task. If blocked, record the exact missing source/evidence and proceed only to a dependency-independent item in the same ordered path. Every implementation task must identify its checklist ID and DVA provision anchor (or a cross-cutting F control). Material expansion beyond this scope requires the user's express instruction. Prior repository content is not authority to expand scope.
+### Required execution order from this checkpoint
 
+1. Preserve A1/A2 as technically closed; do not recreate completed source collations without a specific newly identified discrepancy.
+2. Keep A3 commencement/effective-interval questions explicitly unresolved where the permitted texts do not supply a date. Record the exact blocker and continue with independent work.
+3. Finish A5's two interpretation-sensitive term dispositions only through qualified legal determination; preserve both model alternatives until then.
+4. Continue U-157 source-unit semantic and bidirectional traceability acceptance across the 720-unit register.
+5. Complete Batch 16A–16F global cross-section integrity sweeps and their positive/negative/boundary regressions.
+6. Close remaining issue-specific interpretation holds and obtain independent legal review.
+7. Reconcile documentation and verify exact-HEAD CI before any completion claim.
 
+The former 19 December 2026 A1–A3 execution queue below is historical planning evidence and is superseded by the dated gate dispositions above. It must not reopen completed A1/A2 work or import excluded commencement instruments.
 
-## Milestone gate audit — 19 December 2026
-
-The A–F workstreams are sequential release gates, not six parallel delivery tracks. The checklist is the sole item-level authority. The repository history shows substantial B/C/D/E implementation while A1–A3 remain open; this is existing work, not evidence that the source-first dependency has been satisfied. From this audit onward, **new implementation is restricted to A1–A3/A5 until the principal Act source baseline is reconstructed and reconciled**. Do not add further National Instruction, form, regulation, external-statute or adjacent workflow coverage during this gate unless a specific primary-Act source ambiguity cannot otherwise be resolved.
-
-**Immediate execution queue:**
-
-1. **A1:** establish the complete authoritative text corpus and a provision-by-provision reconciliation register against the original Act and each amending Act. Preserve the existing consolidated Markdown as a comparison artefact, not as the source of truth. Record exact source locators and unresolved transcription differences.
-2. **A2:** complete the amendment chronology from the primary instruments, including assent, publication, commencement, transitional/savings effects and provision-level text deltas. The current six-entry provision crosswalk and Act 14/2021 map are partial evidence, not a complete historical version model.
-3. **A3:** retain the verified s 6A commencement boundary and continue only a dated, targeted primary-source currency check; do not treat a bounded negative search as proof of non-existence.
-4. **A5:** finish the remaining principal-Act definitions and cross-references from the verified text. Do not expand external enactments beyond the exact incorporated provision needed to interpret a DVA term.
-
-**Gate exit:** A1–A3 must have complete source-backed dispositions (or precisely documented blockers) before B is resumed as an implementation priority. A5 definition work may proceed only against the verified Act text. Existing downstream models remain in place but must not be described as source-complete; their later audit is scheduled after the Act baseline is stable. F controls remain cross-cutting for documentation and verification, not a reason to displace A work.
-
-**Plan audit finding:** the prior programme's execution order was stated correctly, but the recorded activity had drifted into downstream C8 and adjacent external-law detail while A1 remained open. This gate corrects the execution policy; it does not retroactively certify or erase existing downstream work.
+Every implementation task must identify its DVA provision anchor or cross-cutting acceptance control. A checklist item may not be displaced by a convenient adjacent task. If blocked, record the exact missing permitted evidence and proceed with the next independent in-scope item. Preserve historical progress records; do not rewrite them as if later evidence existed at the earlier date.
 
 ## 1. Purpose and required outcome
 
