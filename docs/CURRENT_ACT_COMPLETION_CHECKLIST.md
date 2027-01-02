@@ -1,3 +1,15 @@
+## 2 January 2027 — U-292 to U-295 accepted; bounded A5 per-use corrections
+
+U-292: all 13 literal Director-General occurrences classified; documentation-synchronised CI [53294934071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53294934071) passed.
+
+U-293: educator route positive/negative functionary and s 18B(3) consumer regressions accepted; exact-head CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006) passed.
+
+U-294/U-295: the ten literal domestic-relationship occurrences are classified. Section 9(2)(a)–(b) now requires same-party typed DVA relationship evidence; s 8(5)(d) prior-harm context now binds the same complainant/respondent pair and respondent in the breach handover. Combined repair head `ad3a661665543c206e50ba93875432bdb2239330` passed exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462), including all 406 Lean targets and executable model inventory.
+
+**Quantified boundary:** 13/13 Director-General hits and 10/10 domestic-relationship hits are classified; U-293's five added route/consumer regressions pass. This is not a global A5 acceptance numerator. The 52-term candidate inventory remains 52/52; prescribed-use inventory remains 72/72; detailed section 1 source-unit mapping remains 184/184 and the structural section 1 hierarchy 185/185. Whole-Act path mapping remains 720/720 and ActRule batch acceptance 93/93. Global semantic assurance remains open.
+
+**Remaining work:** continue term-by-term A5 per-use consumer and reverse declaration traceability; complete Stage 1 semantic/version/proof/test acceptance across the 720 source units; complete global Batch 16A–16F semantic-vacuity, identity and chronology assurance; retain U-056/U-076/U-078/U-083/U-096/U-177 and s 6A commencement/source holds; obtain independent qualified South African legal review. Project remains **IN PROGRESS — NOT COMPLETE**.
+
 ## 2 January 2027 — U-290 remaining contextual and unnumbered definition source units — ACCEPTED
 
 The remaining eleven nodes are mapped: the s 1(1) interpretive lead-in; prescribed; protection order and its s 6-specific interim exclusion; related person; residence, its inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. External appointment/registration qualifications and regulation content remain opaque.
