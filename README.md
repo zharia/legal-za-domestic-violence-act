@@ -1,3 +1,19 @@
+## Latest verification checkpoint — 2 January 2027: U-235–U-236 accepted
+
+**Latest accepted code head:** `153ff4d3dce42b17e40d19df2fedea92c781b0f4`; exact-head full CI [53223034438](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223034438) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory.
+
+**U-235 — s 6(5)(b) complainant-side certified copy and warrant:** added separate s 13(1)(a) ordinary-service records for the copy and warrant, each bound to the same complainant and the effective s 6 service actor. Both the base same-actor route and the recipient-specific actor override remain represented; no resolution of U-177 is presumed. The active core exposes the effective actor identities and both route matches. Exact-head CI [53222842204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53222842204) passed.
+
+**U-236 — s 5(4)(a) application and supporting-affidavit packet:** added a distinct s 13(1)(a) ordinary-service record for the application packet, tied to the application identity, respondent, clerk and same clerk-directed service event. The application identity is used as the packet correlation identity; no per-affidavit IDs are invented. The U-234 show-cause notice record remains independently required. Exact-head CI [53223034438](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223034438) passed.
+
+**Accepted bounded work:** U-219–U-236. The s 13 ordinary-service tranche now separately covers s 5 interim order, s 5 no-order notice and application packet, s 6 respondent original order, and s 6 complainant copy/warrant, in addition to the shared-residence and alternative-service routes. Source records: `source/b2-s13-ordinary-s6-complainant-copy-warrant-service-lifecycle-join-2027-01-02.md`, `source/b2-s13-ordinary-s5-no-order-application-packet-service-lifecycle-join-2027-01-02.md`.
+
+**A5/U-157 remains partial:** the 52-term candidate inventory, source-first dispositions, 185-node section 1 source map and 72/72 prescribed-use slice are accepted bounded outputs; exhaustive per-use consumer, predicate/proof/test, source-version and reverse declaration mapping remains open. The service-actor consumer tranche now includes U-232–U-236. U-177 remains an interpretation hold; this work preserves both actor arrangements.
+
+**Remaining project gates:** global Batch 16A–16F assurance; U-157 substantive reverse traceability; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
 **Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
