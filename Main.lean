@@ -35,6 +35,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 emotional-abuse animal kinds: {dvaSection1EmotionalAbuseAnimalKinds.length}"
   IO.println s!"Section 1 third-party actor respondent-nexus routes: {dvaSection1ThirdPartyActorNexusRoutes.length}"
   IO.println s!"Section 1 third-party actor participation routes: {dvaSection1ThirdPartyActorParticipationRoutes.length}"
+  IO.println "Section 1 third-party actor paragraph (c) source IDs: DVA:s-1:L572:i; DVA:s-1:L575:ii"
   IO.println "Section 1 respondent parent source unit: DVA:s1-def:L509:respondent"
   IO.println s!"Section 1 respondent paragraph source units: {dvaSection1RespondentSourceUnitIds}"
   IO.println s!"Section 1 respondent source-unit inventory: {dvaSection1RespondentSourceUnits.length}"
