@@ -32,6 +32,20 @@ def dvaSection1DomesticRelationshipRoutes :
   , .engagedDatingCustomaryOrActualOrPerceivedIntimate
   , .closeRelationshipAndSharedResidence ]
 
+/-- The five nested statutory source units under the section 1
+“close relationship” definition. Each paragraph is retained separately. -/
+inductive DVASection1CloseRelationshipSourceUnit
+  | paragraphA
+  | paragraphB
+  | paragraphC
+  | paragraphD
+  | paragraphE
+  deriving DecidableEq, Repr
+
+def dvaSection1CloseRelationshipSourceUnits :
+    List DVASection1CloseRelationshipSourceUnit :=
+  [ .paragraphA, .paragraphB, .paragraphC, .paragraphD, .paragraphE ]
+
 /-- The five labelled criteria in the DVA definition. Paragraph (b)
 is one criterion: each person's dependence on, and commitment to, the other. -/
 inductive DVASection1CloseRelationshipCriterion
@@ -41,6 +55,46 @@ inductive DVASection1CloseRelationshipCriterion
   | frequencyOfContact
   | degreeOfIntimacy
   deriving DecidableEq, Repr
+
+/-- Source-unit-to-criterion mapping. The five source paragraphs remain
+distinct; paragraph (b) maps to the single combined dependence/commitment
+criterion, exactly as enacted. -/
+def dvaSection1CloseRelationshipCriterionForSourceUnit :
+    DVASection1CloseRelationshipSourceUnit → DVASection1CloseRelationshipCriterion
+  | .paragraphA => .degreeOfTrust
+  | .paragraphB => .dependenceAndCommitment
+  | .paragraphC => .lengthOfRelationship
+  | .paragraphD => .frequencyOfContact
+  | .paragraphE => .degreeOfIntimacy
+
+def dvaSection1CloseRelationshipSourceUnitForCriterion :
+    DVASection1CloseRelationshipCriterion → DVASection1CloseRelationshipSourceUnit
+  | .degreeOfTrust => .paragraphA
+  | .dependenceAndCommitment => .paragraphB
+  | .lengthOfRelationship => .paragraphC
+  | .frequencyOfContact => .paragraphD
+  | .degreeOfIntimacy => .paragraphE
+
+theorem dva_s1_close_relationship_source_unit_criterion_roundtrip
+    (unit : DVASection1CloseRelationshipSourceUnit) :
+    dvaSection1CloseRelationshipSourceUnitForCriterion
+      (dvaSection1CloseRelationshipCriterionForSourceUnit unit) = unit := by
+  cases unit <;> rfl
+
+theorem dva_s1_close_relationship_criterion_source_unit_roundtrip
+    (criterion : DVASection1CloseRelationshipCriterion) :
+    dvaSection1CloseRelationshipCriterionForSourceUnit
+      (dvaSection1CloseRelationshipSourceUnitForCriterion criterion) = criterion := by
+  cases criterion <;> rfl
+
+theorem dva_s1_close_relationship_source_unit_inventory_is_complete :
+    dvaSection1CloseRelationshipSourceUnits =
+      [.paragraphA,.paragraphB,.paragraphC,.paragraphD,.paragraphE] := by
+  rfl
+
+theorem dva_s1_close_relationship_source_unit_inventory_has_five_entries :
+    dvaSection1CloseRelationshipSourceUnits.length = 5 := by
+  decide
 
 def dvaSection1CloseRelationshipCriteria :
     List DVASection1CloseRelationshipCriterion :=
