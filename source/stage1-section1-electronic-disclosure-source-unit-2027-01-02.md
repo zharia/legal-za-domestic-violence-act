@@ -25,8 +25,8 @@ Added a one-entry source-unit inventory, canonical parent ID, exact three-route 
 - [x] Shared qualifying-service requirement preserved.
 - [x] Existing storage/link network and access-capability requirements unchanged.
 - [x] Exact route-image theorem and active-core/Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53278148369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278148369) passed, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53278261359](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278261359) passed.
 
 ## Boundary
 
