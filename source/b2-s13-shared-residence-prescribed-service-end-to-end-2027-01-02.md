@@ -27,7 +27,7 @@ The join is limited to the same statutory service record. It does not create a n
 
 The supporting-module implementation is at `e9955630e17290e1f2ff2b286e189c2bea778e78`; its full CI run [53218378387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218378387) passed, including executable model inventory.
 
-The active-core projection was added at `dc9ddea6728588f984a21ce120071e47fdc4ff33`. Exact-head CI for the projection is pending. Do not mark U-231 accepted until all exact-head gates pass.
+The active-core projection was added at `dc9ddea6728588f984a21ce120071e47fdc4ff33`; exact-head full CI [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490) passed every gate, including executable model inventory. **U-231 is accepted** for this bounded s 13 prescribed-service composition.
 
 ## Remaining scope
 
