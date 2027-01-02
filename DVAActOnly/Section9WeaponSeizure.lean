@@ -159,10 +159,6 @@ def DVASection9WeaponSeizureOrderRequired
     DVASection9WeaponSeizureGroundQualifies
       f.respondentIdentity f.complainantIdentity f.groundFacts
 
-def DVASection9SeizingMemberQualifies
-    (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
-  DVASection1MemberOfSAPSQualifies f.seizingMemberFacts
-
 def DVASection9WeaponSeizureOrderCompliant
     (f : DVASection9WeaponSeizureOrderFacts) : Prop :=
   (DVASection9WeaponSeizureOrderRequired f → f.seizureOrderMade) ∧
@@ -181,7 +177,7 @@ def DVASection9WeaponSeizureOrderCompliant
           f.respondentIdentity f.complainantIdentity f.groundFacts ∧
         f.orderDirectsSAPSMemberToSeize ∧
         f.seizureOrderNotLimitedByEmploymentRequirements ∧
-        DVASection9SeizingMemberQualifies f))
+        DVASection1MemberOfSAPSQualifies f.seizingMemberFacts))
 
 theorem dva_s9_1_order_requires_DVA_defined_SAPS_member
     (f : DVASection9WeaponSeizureOrderFacts)
