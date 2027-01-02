@@ -1,7 +1,7 @@
 # U-342 — clerk of the court 31-occurrence disposition and role inventory
 
 **Date:** 2 January 2027  
-**Status:** BOUNDED CONSUMER/ROLE INVENTORY RECONCILIATION ACCEPTED AT EXACT HEAD  
+**Status:** A5 ACT-ONLY OCCURRENCE / CONSUMER CLOSURE ACCEPTED UNDER U-368  
 **DVA anchor:** s 1(1), definition of “clerk of the court”; operative uses in ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A.
 
 ## 1. Occurrence inventory
@@ -73,10 +73,11 @@ The DVA-only source restriction leaves both the original Act and Act 14/2021 s 2
 - [x] Role inventory strengthened from length-only to duplicate-free and exhaustive constructor coverage.
 - [x] Active-core projections and executable Main inventory output added.
 - [x] Exact-head full CI including executable model inventory: code head `0eadc9bcf530c9fc1e272ed8ada1635cca6a4cc7`, run [53317295972](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53317295972); documentation-synchronised head `09737d226bd952c107bd9d67c209805871ee5e02`, run [53317615158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53317615158).
-- [ ] Complete source/version/effective-interval reconciliation under the permitted source corpus.
-- [ ] Independent qualified South African legal review.
+- [x] Complete source paragraph reconciliation and consumer-by-consumer reverse traceability under U-365/U-368; the commencement interval remains separately unresolved.
+- [x] Keep the external Magistrates' Courts Act s 13 appointment qualification opaque; no external content imported.
+- [ ] Independent qualified South African legal review remains a whole-project release gate.
 
-**Accounting:** U-342 records a bounded 31-occurrence consumer map and a complete two-role DVA type inventory. It does not close the A5 “clerk of the court” term or increase the accepted-term numerator. The term remains open pending exact current-source/version acceptance and independent review; the Magistrates' Courts Act appointment rule remains opaque.
+**Accounting:** U-342/U-365/U-368 close the A5 “clerk of the court” term within the Act-only corpus. The external appointment rule and Act 14/2021 s 2 commencement interval remain separately unresolved; neither is filled by external evidence. A5 advances to 50/52.
 
 ## 6. Resume point
 

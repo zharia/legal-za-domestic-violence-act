@@ -1,7 +1,7 @@
 # U-365 — clerk-of-the-court occurrence-to-statutory-paragraph reconciliation
 
 **Date:** 2 January 2027  
-**Status:** PARAGRAPH/ROLE RECONCILIATION ACCEPTED; A5 TERM CLOSURE REMAINS OPEN  
+**Status:** PARAGRAPH/ROLE RECONCILIATION ACCEPTED; A5 CLERK TERM CLOSED WITH U-368  
 **Related work:** U-342; B1 source hierarchy; A1 effective-interval register  
 **Term:** “clerk of the court” (DVA s 1(1)).
 
@@ -66,7 +66,7 @@ The duplicate-free/exhaustive proof for the two DVA role constructors establishe
 - [x] Existing B1 primary-source/version pointers attached to every section group.
 - [ ] Act 14/2021 s 2 effective interval remains unresolved under the permitted source boundary.
 - [ ] External Magistrates' Courts Act s 13 appointment qualification remains opaque.
-- [ ] Consumer-by-consumer reverse declaration/proof/test acceptance remains open where not already evidenced.
-- [ ] Independent qualified South African legal review remains open.
+- [x] Consumer-by-consumer reverse declaration/proof/test matrix completed in U-368; active model predicates and regressions are linked by source group.
+- [ ] Independent qualified South African legal review remains a whole-project release gate.
 
-**Accounting:** U-365 closes the paragraph/role classification layer for U-342. It does not close the A5 “clerk of the court” term and does not change the accepted numerator from **47/52**. External appointment and proclamation-dependent effective-interval questions remain separate holds.
+**Accounting:** U-365 closes the paragraph/role classification layer for U-342. U-368 closes the A5 “clerk of the court” term within the Act-only corpus. External appointment and proclamation-dependent effective-interval questions remain separate holds. A5 is **50/52 accepted; 2/52 open**.
