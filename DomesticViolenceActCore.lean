@@ -4221,6 +4221,30 @@ theorem act_only_core_s13_s5_no_order_alternative_service_prescribed_evidence_us
   dva_s13_s5_no_order_alternative_service_prescribed_evidence_uses_same_notice
     f h
 
+theorem act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant f)
+    (hDirected :
+      f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService) :
+    f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence ∧
+      f.ordinaryServiceFacts.servedPersonIdentity =
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence) ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.servicePrescribedLinkFacts.serviceFacts.clerkFacts :=
+  dva_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk
+    f h hDirected
+
+
 theorem act_only_core_s13_shared_residence_prescribed_service_uses_same_event_and_document
     (f : DVASection13SharedResidencePrescribedEndToEndFacts)
     (h : DVASection13SharedResidencePrescribedEndToEndCompliant f) :
