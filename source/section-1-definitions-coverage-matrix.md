@@ -1,6 +1,6 @@
 ## 2 January 2027 — U-241 working service-actor consumer extension — CI PENDING
 
-Working code head `54fe6903b51dc1e48f2ffbd7b96931ad912570f9`; exact-head full CI [53236166510](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53236166510) has passed the formalisation build and is executing the model inventory. U-241 joins s 5(7)(c) complainant-side service of the certified interim-order copy and original warrant to two distinct s 13(1)(a) ordinary-service records, bound to the same complainant and s 5(7)(c) event, with typed prescribed-manner evidence. U-241 remains **pending** until all exact-head gates pass.
+Working code head `1c3f2d8f9a07b60e9ed930ab55b3d34df0b546ff`; exact-head full CI [53236428227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53236428227) has passed the formalisation build and is executing the model inventory. U-241 joins s 5(7)(c) complainant-side service of the certified interim-order copy and original warrant to two distinct s 13(1)(a) ordinary-service records, bound to the same complainant and s 5(7)(c) event, with typed prescribed-manner evidence. U-241 remains **pending** until all exact-head gates pass.
 
 ---
 
