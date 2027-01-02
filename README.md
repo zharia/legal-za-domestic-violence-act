@@ -1,3 +1,15 @@
+## Quantified remaining-work checkpoint — 2 January 2027
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
+- Whole-Act source-path mapping: **720/720 accepted**.
+- Unit-level evidence ledger: **576/720 accounted as accepted; 144/720 remain** under the stated batch/unit acceptance rules. This is not a legal-completeness percentage.
+- ActRule review: **90/93 accepted; AR-091–AR-093 (3/93) remain** for final Batch 10 acceptance.
+- Section 1 detailed semantic tranches: **62/184 accepted; 122/184 remain**. The separate 184/184 mapping and 185/185 structural matrix are complete.
+- A5 candidate inventory: **52/52**; prescribed-use sites **72/72**. Exhaustive global per-occurrence consumer/proof/test/reverse-declaration acceptance still has no defensible consolidated numerator.
+- Batch 16A–16F global cross-section assurance remains open despite many accepted bounded increments.
+- Seven named legal interpretation holds (U-056/U-076/U-078/U-083/U-096/U-177/U-299), s 6A/other commencement holds, and independent qualified South African legal review remain outstanding.
+
 ## U-305 — weapon fifteen-occurrence disposition — 2 January 2027
 
 U-305 classifies 15/15 literal weapon occurrences: s 1 definition (1), s 7(2) (1), ss 9(1)–(3) (12) and s 18(1) (1). The DVA-only consumer groups retain weapon-definition qualification and identity continuity through the s 7 surrender, s 9 seizure/custody/forfeiture and s 18 optional weapon-threat routes. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed; documentation-synchronised acceptance pending.
