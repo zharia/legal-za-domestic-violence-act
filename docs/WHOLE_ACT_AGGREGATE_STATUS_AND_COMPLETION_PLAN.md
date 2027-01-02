@@ -143,7 +143,7 @@ Global Batch 16A–16F, U-157 substantive reverse traceability, retained legal i
 
 ---
 
-# Current authoritative status — 1 January 2027
+# Current authoritative status — 2 January 2027
 
 **Main code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). Current documentation/main head `89f7b827cad0d42dad11513adb62e5ff090b98b9` passed [53204519055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53204519055).
 
