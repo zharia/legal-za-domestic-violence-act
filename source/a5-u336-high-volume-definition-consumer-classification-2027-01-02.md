@@ -1,83 +1,65 @@
-# A5 U-336 — high-volume complainant, respondent, court and protection-order classification
+# A5 U-336 — high-volume complainant/respondent/court/protection-order occurrence classification
 
 **Date:** 2 January 2027  
-**Status:** STAGED — source-first occurrence reconciliation and exact-head CI remain outstanding  
-**Parent register:** `source/a5-remaining-29-term-occurrence-closure-register-2027-01-02.md`
+**Status:** SECTION-LEVEL CLASSIFICATION STAGED — primary-source per-occurrence acceptance pending  
+**Terms:** complainant, respondent, court, protection order.
 
-## Scope and denominator discipline
+## Source and denominator
 
-This batch targets four high-volume candidate terms: complainant, respondent, court and protection order. The secondary comparison-text index reports 210, 108, 196 and 83 raw exact-string hits respectively. **These are not accepted denominators.** They include arrangement/headings, definition text, repeated statutory references and possible non-operative hits. No 210/108/196/83 closure claim is made.
+Working occurrence locators: `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`, generated from `source/domestic-violence-act-116-of-1998.md` (repository consolidated transcription). The separate secondary index reports 210 complainant, 108 respondent, 196 court and 83 protection-order literal hits. These are raw exact-string hits, not a final operative denominator. The line-level locator includes front-matter/TOC and Schedule/Laws Amended text; both are non-operative DVA occurrences and must be excluded from the operative-use denominator after source verification.
 
-The purpose of this tranche is to consolidate the already-existing source-backed definition models and provision-specific consumer links, expose gaps requiring source-first disposition, and prevent lexical hits from being mistaken for operative uses.
+The consolidated transcription contains:
+- complainant: 210 raw hits = 2 TOC + 94 s 1 + 112 across operative sections + 2 Schedule/Laws Amended hits;
+- respondent: 108 raw hits = 108 in operative sections;
+- court: 196 raw hits = 3 TOC + 187 across operative sections + 6 Schedule/Laws Amended hits;
+- protection order: 83 raw hits = 6 TOC + 76 across operative sections + 1 Schedule/Laws Amended hit.
 
-## 1. Complainant
+The section-level counts below are locator counts. The line-level index contains every hit line and per-line multiplicity.
 
-**Current model:** `DVAActOnly/Complainant.lean`, with source mapping in `DVAActOnly/ComplainantSourceUnits.lean`.
+## Section-level locator and consumer classification
 
-**Definition semantics already represented:**
-- direct complainant: person subjected, or allegedly subjected, to an act of domestic violence; same complainant/respondent identities; DVA domestic-relationship qualification; and DVA domestic-violence qualification;
-- child-in-care extension: child under 18 and in the care of a qualifying primary complainant; the child is the complainant identity for the extension, while the relationship and alleged-act evidence remain tied to the primary complainant.
+| DVA section/context | Complainant | Respondent | Court | Protection order | Primary-source reconciliation / consumer family |
+|---|---:|---:|---:|---:|---|
+| s 1 | 94 | 11 | 6 | 4 | `source/b1-primary-source-reconciliation-section-1-2026-12-24.md`; definition and typed identity predicates |
+| s 2 | 6 | 0 | 0 | 0 | `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`; `Section2Assistance` |
+| s 2A | 2 | 0 | 0 | 0 | same source record; `Section2AFunctionaryReporting` |
+| s 3 | 8 | 4 | 0 | 2 | same source record; `Section3ArrestAssistance` |
+| s 4 | 8 | 2 | 18 | 4 | `source/b1-primary-source-reconciliation-sections-4-and-4a-2026-12-24.md`; `Section4Applications`, court destination/qualification |
+| s 4A | 12 | 7 | 14 | 5 | same source record; `Section4AResidenceDefinitionLink` and safety-monitoring notice |
+| s 5 | 9 | 12 | 21 | 16 | `source/b1-primary-source-reconciliation-sections-5-and-5a-2026-12-24.md`; interim-order application/decision |
+| s 5A | 0 | 0 | 5 | 0 | same source record; witness attendance and court role |
+| s 5B | 5 | 6 | 35 | 3 | `source/b1-primary-source-reconciliation-sections-5b-and-5c-2026-12-24.md`; `Section5BDirectedParticulars` |
+| s 5C | 2 | 1 | 7 | 5 | same source record; `Section5CExistingAndReciprocalOrders` |
+| s 6 | 16 | 19 | 23 | 14 | `source/b1-primary-source-reconciliation-section-6-2026-12-24.md`; final-order route and s 6 interim-order exclusion |
+| s 7 | 16 | 14 | 22 | 7 | `source/b1-primary-source-reconciliation-section-7-2026-12-24.md`; prohibition/relief and court powers |
+| s 8 | 9 | 12 | 6 | 6 | `source/b1-primary-source-reconciliation-section-8-2026-12-24.md`; warrant lifecycle |
+| s 9 | 0 | 9 | 11 | 1 | `source/b1-primary-source-reconciliation-section-9-2026-12-24.md`; seizure/custody and weapon links |
+| s 10 | 3 | 3 | 5 | 5 | `source/b1-primary-source-reconciliation-section-10-2026-12-24.md`; variation/setting aside |
+| s 11 | 2 | 1 | 5 | 0 | `source/b1-primary-source-reconciliation-section-11-2026-12-24.md`; attendance/publication; complainant is a class/attendee where no individual identity is prescribed |
+| s 12 | 1 | 1 | 1 | 2 | `source/b1-primary-source-reconciliation-section-12-2026-12-24.md`; territorial jurisdiction and party-specific connections |
+| s 13 | 3 | 3 | 3 | 0 | `source/b1-primary-source-reconciliation-section-13-2026-12-24.md`; service/fees and recipient/beneficiary roles |
+| s 15 | 0 | 1 | 2 | 1 | `source/b1-primary-source-reconciliation-section-15-2026-12-24.md`; costs/service directions |
+| s 18 | 2 | 0 | 0 | 0 | `source/b1-primary-source-reconciliation-section-18-2026-12-24.md`; `Section18Prosecution` and individual complainant identity |
+| s 18A | 0 | 0 | 3 | 0 | `source/b1-primary-source-reconciliation-section-18a-2026-12-24.md`; clerk directives |
+| s 18B | 6 | 0 | 0 | 0 | `source/b1-primary-source-reconciliation-section-18b-2026-12-24.md`; complainant as directive subject-matter class |
+| s 19 | 2 | 2 | 0 | 1 | `source/b1-primary-source-reconciliation-sections-19-and-19a-2026-12-24.md`; regulations and recipient categories |
+| Schedule/Laws Amended | 2 | 0 | 6 | 1 | `source/b1-primary-source-reconciliation-section-20-and-schedule-2026-12-24.md`; other-Act amendment text, not DVA operative use |
+| Front matter/TOC | 2 | 0 | 3 | 6 | `source/b1-primary-source-reconciliation-preamble-and-arrangement-2026-12-24.md`; non-operative contents headings |
 
-**Existing provision-level consumer map (not yet an exhaustive literal-hit list):**
-- ss 2–3: assistance, information, arrest and complainant support;
-- s 4: direct, representative/on-behalf and child-in-care application routes, lodgement and court links;
-- s 4A: joint-residence monitoring application/notice routes;
-- ss 5–6: interim/final order evidence and complainant/respondent identity continuity;
-- s 5B: electronic-service-provider direction and disclosure routes;
-- s 5C: existing/reciprocal applications between same parties;
-- s 7: prohibition, shared-residence, address, child and other order terms;
-- ss 8, 10, 12 and 13: warrant, variation, territorial connection and service/fees;
-- s 18: prosecution/offence-victim safeguard;
-- ss 11, 18B and 19: attendance/support-person class, directive subject-matter class and recipient category respectively; these are not all individual complainant-identity consumers.
+## Existing bounded consumer evidence
 
-Primary supporting audit: `source/a5-complainant-operative-consumer-audit-2026-12-29.md`. This audit itself records that its remaining source-first B1 nested-unit reconciliation and exhaustive per-occurrence verification were not closed. Do not mark complainant closed from the module search alone.
+- **Complainant:** `source/a5-complainant-operative-consumer-audit-2026-12-29.md` maps s 2, s 3, s 4, s 4A, ss 5–6, s 5B, s 7, s 8, s 10 and s 13; it also records s 5C, s 11, s 12, s 18, s 18B and s 19 boundaries. The note explicitly remains partial.
+- **Respondent:** `DVAActOnly/RespondentAttribution.lean`, `Section12RespondentLink.lean`, `RespondentDomesticViolenceEvidenceLink.lean` and the s 5/s 6, s 7–10, s 12 and s 13 consumer modules contain route-specific identity links. U-326 accepted the section 1 respondent parent and two routes; this does not close every term occurrence.
+- **Court:** `DVAActOnly/Court.lean`, `CourtConsumers.lean`, `Section12Jurisdiction.lean`, `Section4Applications.lean`, `Section5And6ProtectionOrders.lean`, `Section7CourtPowers.lean` and related modules carry DVA court qualification and section-specific court roles. The court definition is not a universal substitute for every reference to a court under another Act.
+- **Protection order:** `DVAActOnly/ProtectionOrder.lean` and section 4–10 consumer modules preserve the s 5/s 6 order lifecycle, with the s 6-specific interim-order exclusion. The same term in a heading, amendment schedule or external-Act reference is not an operative DVA order consumer.
 
-## 2. Respondent
+## Current disposition
 
-**Current model:** `DVAActOnly/RespondentAttribution.lean`; source mapping in `DVAActOnly/RespondentSourceUnits.lean`; downstream typed links include `RespondentComplainantLink.lean`, `RespondentDomesticViolenceEvidenceLink.lean`, `Section12RespondentLink.lean`, `ThirdPartyDeeming.lean` and section-specific order/service modules.
+The section-level locator map is complete for the four terms. This is not yet an accepted per-occurrence closure because:
+1. every line-level hit still needs a primary-source/source-manifest check, including the exact subsection/paragraph and any amendment/effective interval;
+2. each hit must be classified as definition, operative consumer, cross-reference, heading/metadata, Schedule/Laws Amended or annotation;
+3. the exact consumer predicate, identity join and proof/test must be recorded for each operative use;
+4. duplicate phrases and multiple term hits on one line must not be double-counted; and
+5. reverse traceability must connect each use to the exact source unit and each predicate/test back to that unit.
 
-**Definition semantics already represented:**
-- shared DVA domestic-relationship gateway for the complainant/respondent pair;
-- direct commission/alleged commission OR use/alleged use of a qualifying third-party actor;
-- third-party actor qualification remains separate: outsider status against all six DVA relationship routes, respondent nexus and actor participation/aiding alternatives.
-
-**Known consumer families:** ss 4–6 application/order evidence and attribution; s 5B provider directions/removal/notification; s 7 order terms; ss 8–10 warrant, breach and variation; s 12 territorial connection; s 13 service; s 17 offence attribution; s 18 prosecution safeguards; and other section-specific identity links. This is a family-level inventory, not a completed occurrence-by-occurrence schedule.
-
-Primary source record: `source/b1-primary-source-reconciliation-section-1-respondent-third-party-actor-2026-12-27.md`. The older issued-order note in `source/section-1-respondent-definition-issued-order-link-2026-12-25.md` refers to legacy mixed-scope modules and must not be used as proof of current DVA-only closure without revalidation.
-
-## 3. Court
-
-**Current model:** `DVAActOnly/Court.lean`. The current definition is a magistrates' court for a district as contemplated under the referenced Magistrates' Courts Act. External classification remains opaque; superseded family-court alternatives are not active.
-
-**Known consumer families:** sections 4, 4A, 5, 5A, 5B, 5C, 6–13 and 15. Section-specific authority, jurisdiction, identity and event triggers remain distinct. Examples include s 4 lodgement/jurisdiction; s 5 interim-order consideration; s 6 final-order decision; s 7 terms and safeguards; ss 8–10 warrant/breach/variation; s 11 direction-triggered exclusion; s 12 territorial jurisdiction; s 13 alternative service; and s 15 costs/directions.
-
-Primary source record: `source/b1-primary-source-reconciliation-section-1-court-2026-12-28.md`. The source record says all DVA-only consumers use the single current predicate, but this does not itself classify all lexical hits in the primary Act. A section-by-section occurrence schedule and non-operative/heading disposition are still required.
-
-## 4. Protection order
-
-**Current model:** `DVAActOnly/ProtectionOrder.lean`. The definition recognises an order issued under s 5 or s 6; the interim s 5 order is excluded only when the defined term is used in s 6. The contextual qualifier must not be generalised to every later section.
-
-**Known consumer families:**
-- s 6(5): final-order service route, with same final order identity and s 6 context;
-- s 8(1): warrant authorisation route, with both s 5(2) interim and s 6 final-order paths retained;
-- s 7: order-term and child-contact pathways must be separately traced to the lifecycle/source identity rather than inferred from a lexical search;
-- other occurrences must be classified as operative order reference, lifecycle event, cross-reference, heading/arrangement or non-operative text before any additional consumer is asserted.
-
-Primary source record: `source/b1-primary-source-reconciliation-section-1-protection-order-2026-12-25.md`. The s 8(1) correction is documented in `source/b2-s8-1-final-order-coverage-2027-01-01.md`; it demonstrates why each consumer must preserve the definition's context-sensitive semantics.
-
-## Acceptance gaps and next actions
-
-| Gate | Status |
-|---|---|
-| Definition model and canonical source-unit references | Existing evidence identified |
-| Complete primary-source literal occurrence denominator for these four terms | **Open** |
-| Each occurrence classified by section/subsection and operative/non-operative role | **Open** |
-| Each operative use linked to exact active DVA-only predicate/consumer | **Open** |
-| Every distinct route has positive, negative and boundary evidence | **Open; existing tests require per-use reconciliation** |
-| Reverse traceability from consumer/test to source occurrence | **Open** |
-| Superseded/legacy mixed-scope links excluded from accepted evidence | **Open reconciliation** |
-| Exact-head full CI after any repairs and documentation synchronisation | **Pending** |
-
-## Acceptance decision
-
-U-336 is **not accepted** and adds **zero** to the 23/52 accepted A5 term numerator. No raw-hit count is converted into an accepted denominator. The batch is a staged source/consumer reconciliation record and must be completed against the primary Act/amendment collations before closure.
+**Accounting:** U-336 closes no additional term in the 24/52 per-occurrence numerator. The four terms remain in the 28/52 open queue until the above gates pass. The 184/184 semantic source-node audit and 720/720 unit-level evidence ledger remain accepted independently.
