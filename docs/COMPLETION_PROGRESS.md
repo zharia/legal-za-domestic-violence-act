@@ -18,17 +18,17 @@ U-299 remains OPEN: the statutory scope of “a witness who is in a domestic rel
 
 The s 18(1)(b) other-offence class previously carried only an uncorrelated proposition that the offence was against a person in a domestic relationship. U-298 adds an offence-victim identity and requires it to be one of the parties in the DVA relationship carried by complainant evidence. For child-in-care complainants, the primary complainant/respondent pair is used, not the child's identity. Positive tests cover both relationship parties and child-in-care evidence; a negative test rejects an unrelated third-party victim. U-096's authorisation-scope question remains untouched.
 
-Source: `source/dva-section1-domestic-relationship-section18-offence-victim-link-2027-01-02.md`. Exact-head full CI pending; do not accept until executable model inventory passes.
+Source: `source/dva-section1-domestic-relationship-section18-offence-victim-link-2027-01-02.md`. Exact-head full CI [53297161329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297161329) passed, including executable model inventory. U-298 is accepted for this bounded identity link.
 
 ## 2 January 2027 — U-297 all seven functionary routes through s 18B(3) — ACCEPTED; exact-head full CI [53296897363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296897363) passed.
 
 Added positive end-to-end s 18B(3) consumer regressions for the five remaining DVA functionary routes: medical practitioner, social worker, public-health-establishment official, care giver and s 2A(1)-designated person. Existing health-care-personnel and U-293 educator consumer tests complete the seven-route positive matrix. The “any other person” route remains separate; external qualifications/directive designations remain opaque.
 
-Source: `source/dva-section1-functionary-seven-route-s18b-consumer-2027-01-02.md`. Exact-head full CI pending; do not accept until executable model inventory passes.
+Source: `source/dva-section1-functionary-seven-route-s18b-consumer-2027-01-02.md`. Exact-head full CI [53296897363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296897363) passed, including executable model inventory. U-297 is accepted for the seven-route consumer matrix.
 
-## 2 January 2027 — current accepted state after U-292 to U-295
+## 2 January 2027 — historical accepted-state snapshot after U-292 to U-295 (superseded by the U-292 to U-298 checkpoint above)
 
-**Latest implementation/repair head:** `ad3a661665543c206e50ba93875432bdb2239330`. Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all stages, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full 406-target Lean build and executable model inventory.
+**Historical implementation/repair head at that snapshot:** `ad3a661665543c206e50ba93875432bdb2239330`. Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all stages, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full 406-target Lean build and executable model inventory.
 
 **Accepted increments:** U-292 Director-General 13/13 literal hits classified (CI [53294934071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53294934071)); U-293 educator route functionary/s 18B(3) regressions (CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006)); U-294 s 9(2)(a)–(b) same-party domestic-relationship evidence; U-295 s 8(5)(d) same-pair prior-harm context and respondent continuity. All four bounded increments are accepted.
 
@@ -40,11 +40,11 @@ Source: `source/dva-section1-functionary-seven-route-s18b-consumer-2027-01-02.md
 
 ## U-295 proof repair — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
-Exact-head run 53295806078 exposed tuple projections that needed updating after the response gained a respondent-identity conjunct, plus missing unfolding of the relationship fixture in three positive regression proofs. Updated the extraction theorem projections and simp sets; no statutory predicate was weakened. Fresh exact-head full CI pending.
+Exact-head run 53295806078 exposed tuple projections that needed updating after the response gained a respondent-identity conjunct, plus missing unfolding of the relationship fixture in three positive regression proofs. Updated the extraction theorem projections and simp sets; no statutory predicate was weakened. The corrected combined U-294/U-295 head passed exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462), including executable model inventory.
 
 ## U-294 proof repair — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
-Exact-head run 53295586128 passed the 406-target formalisation build but failed executable model inventory at two positive section 9 examples because their simp sets did not unfold the new relationship evidence fixture. Both proof scripts now explicitly unfold DVASection1DomesticRelationshipEstablished and s9DomesticRelationshipEvidence. No qualification condition was relaxed. Fresh exact-head full CI pending.
+Exact-head run 53295586128 passed the 406-target formalisation build but failed executable model inventory at two positive section 9 examples because their simp sets did not unfold the new relationship evidence fixture. Both proof scripts now explicitly unfold DVASection1DomesticRelationshipEstablished and s9DomesticRelationshipEvidence. No qualification condition was relaxed. The corrected combined U-294/U-295 head passed exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462), including executable model inventory.
 
 ## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
