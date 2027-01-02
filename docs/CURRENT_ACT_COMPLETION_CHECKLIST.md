@@ -651,7 +651,7 @@ Latest code head: `6f8e389c203053b78d67155487f6f8e270f46725`. Exact-head full CI
 
 **Batch 5 AR-041–050 — NOT STARTED / GATED.** Begins at s 5C(3), then s 6 and s 6A. It starts only after Batch 4 acceptance.
 
-**Whole-Act gates still open:** 693 nested-unit reconciliation; 720-row reverse traceability; 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement and interpretation holds; independent South African legal review; then remaining AR-051–093 in ten-rule batches.
+**Whole-Act gates still open:** Stage 1 semantic/version/proof/test acceptance across 693 nested units plus 27 Preamble/Schedule units (structural source-path/reverse-ID mapping accepted); 52-term section 1 definition-consumer audit; semantic-vacuity/cross-section integrity; commencement and interpretation holds; independent South African legal review; then remaining AR-051–093 in ten-rule batches.
 
 
 ## 1 January 2027 — Batch 4 acceptance
@@ -878,7 +878,7 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Exact-head full CI passed at `08a704e2b9db985e949d18f26385493cdf276be4` ([workflow](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53107011196)).
 - [x] 676-row B1–B2 historical input membership/provenance reconstructed in `source/b1-b2-676-row-generator-input-manifest-2026-12-29.md`; kept distinct from the 693-row output and 720-row locator ledger.
 - [ ] Batch 10 AR-091–AR-093: 22 combined source units (13 nested-register units plus nine supplemental Schedule group/operation IDs).
-- [ ] Whole-Act 720-row semantic/693-row reverse traceability; 52-term s 1 definition-consumer audit; semantic-vacuity/cross-section integrity; U-096/U-076/s 5C timing; A1 source currency/visual review; commencement holds; independent South African legal review.
+- [ ] Whole-Act Stage 1 semantic/version/proof/test acceptance across 720 source units (structural source-path/reverse-ID mapping accepted); 52-term s 1 definition-consumer audit; semantic-vacuity/cross-section integrity; U-096/U-076/s 5C timing; A1 source currency/visual review; commencement holds; independent South African legal review.
 
 
 ## Batch 9 accepted — final semantic corrections
@@ -936,7 +936,7 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028`.
 - [x] AR-001–AR-093 batch-level source/model/test acceptance complete.
 - [ ] Batch 11 A5 52-term definition-consumer audit.
-- [ ] Global 720-row/693-unit semantic and reverse-traceability assurance.
+- [ ] Global 720-source-unit Stage 1 semantic/version/proof/test assurance (693 nested plus 27 Preamble/Schedule; structural mapping accepted).
 - [ ] Semantic-vacuity/cross-section identity and source-version consistency.
 - [ ] A1 source-currency/visual review; U-156/U-083/U-096; commencement holds; independent South African legal review.
 
@@ -949,7 +949,7 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] U-155 s 3A same-incident typed-evidence link; U-156 incident/report/suspicion procedural-stage disposition.
 - [x] Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028`.
 - [ ] A1/B1 source-currency/effective-interval and Gazette visual review.
-- [ ] 720-row/693-unit whole-Act source semantic/reverse-traceability assurance, including Preamble/Arrangement residuals.
+- [ ] 720-source-unit Stage 1 semantic/version/proof/test assurance (693 nested plus 27 Preamble/Schedule; structural mapping accepted), including Preamble/Arrangement residuals.
 - [ ] Semantic-vacuity/cross-section identity integrity.
 - [ ] U-083/U-096 interpretation; commencement holds; external/delegated content; independent South African legal review.
 
@@ -963,7 +963,7 @@ AR-041–AR-050 includes s 5C(3), s 6, s 6A **and s 7(1)–(2)**. The 82-unit ne
 - [x] Exact-head full CI passed at `085000b6a33b2141c6a8e10bb1ba8db727d0f794` ([53111730949](https://github.com/zharia/legal-za-domestic-violence-act)).
 - [x] Full 27-row Preamble/Schedule register reconciled with Batch 10's nine Schedule units.
 - [ ] A1 source currency/effective intervals and Gazette visual review.
-- [ ] Global 720-row/693-unit semantic/reverse-traceability and semantic-vacuity/cross-section integrity.
+- [ ] Global 720-source-unit Stage 1 semantic/version/proof/test acceptance (693 nested plus 27 Preamble/Schedule; structural mapping accepted) and semantic-vacuity/cross-section integrity.
 
 ## Batch 15B accepted — section 1 source hierarchy (1 January 2027)
 
