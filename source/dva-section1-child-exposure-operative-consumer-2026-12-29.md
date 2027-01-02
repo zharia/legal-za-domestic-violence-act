@@ -20,3 +20,7 @@ No external child-protection test, custody relationship, age rule or harm thresh
 ## Verification
 
 Code change: `DVAActOnly/Section5And6ProtectionOrders.lean`. Exact-head full CI [52412887822](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412887822) passed whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory at code head `7309b6770bc474caa2b38193c7900db72fe64d42`. Accepted.
+
+## A5 literal occurrence disposition
+
+The current repository consolidated transcription contains exactly **2/2** literal hits for the defined phrase: line 242, section 1(1)(hD) (“to expose a child to domestic violence”), and line 356, the section 1 definition head. Both are section 1 source-definition occurrences; there is no additional exact-phrase occurrence elsewhere in the DVA text. The operative consumer is the section 1 domestic-violence umbrella and the s 5(2) child-exposure regression described above. The two hits are therefore fully disposed; they are not two separate semantic nodes.
