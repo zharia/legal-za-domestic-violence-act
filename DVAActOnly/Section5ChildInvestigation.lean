@@ -106,6 +106,7 @@ structure DVASection5DesignatedSocialWorkerInvestigationFacts where
   childInvolvedOrAffectedByProceedings : Prop
   courtAppearsChildInNeedOfCareAndProtection : Prop
   designatedSocialWorkerIdentity : Nat
+  dvaSocialWorkerEvidence : DVASection1SocialWorkerFacts
   designatedSocialWorkerQualification : DVASection5DesignatedSocialWorkerQualificationFacts
   courtCausedInvestigation : Prop
 
@@ -118,6 +119,8 @@ def DVASection5DesignatedSocialWorkerInvestigationQualifies
   DVASection1Child f.childAgeInYears ∧
   f.childInvolvedOrAffectedByProceedings ∧
   f.courtAppearsChildInNeedOfCareAndProtection ∧
+  DVASection1SocialWorkerQualifies f.dvaSocialWorkerEvidence ∧
+  f.dvaSocialWorkerEvidence.personIdentity = f.designatedSocialWorkerIdentity ∧
   f.designatedSocialWorkerQualification.personIdentity = f.designatedSocialWorkerIdentity ∧
   f.designatedSocialWorkerQualification.qualifiesUnderReferencedActSection47 ∧
   f.courtCausedInvestigation ∧
@@ -129,7 +132,7 @@ theorem dva_s5_1a_b_designated_social_worker_qualification_is_same_person
     (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
     f.designatedSocialWorkerQualification.personIdentity =
       f.designatedSocialWorkerIdentity :=
-  h.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.2.1
 
 theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
@@ -192,6 +195,9 @@ private def section5DesignatedSocialWorkerFixture :
     childInvolvedOrAffectedByProceedings := True
     courtAppearsChildInNeedOfCareAndProtection := True
     designatedSocialWorkerIdentity := 31
+    dvaSocialWorkerEvidence := {
+      personIdentity := 31
+      qualifiesUnderReferencedDefinition := True }
     designatedSocialWorkerQualification := {
       personIdentity := 31
       qualifiesUnderReferencedActSection47 := True }
@@ -223,7 +229,7 @@ example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
 example : DVASection5DesignatedSocialWorkerInvestigationQualifies
     section5DesignatedSocialWorkerFixture := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
-    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies,DVASection1SocialWorkerQualifies]
 
 example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
@@ -245,7 +251,17 @@ example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
         personIdentity := 32
         qualifiesUnderReferencedActSection47 := True } } := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
-    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies,
+    DVASection1SocialWorkerQualifies]
+
+example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
+    { section5DesignatedSocialWorkerFixture with
+      dvaSocialWorkerEvidence := {
+        personIdentity := 32
+        qualifiesUnderReferencedDefinition := True } } := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies,
+    DVASection1SocialWorkerQualifies]
 
 example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
