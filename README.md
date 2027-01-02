@@ -1,3 +1,15 @@
+## Current verification checkpoint — 2 January 2027: U-242–U-246 accepted
+
+**Latest accepted code head:** `e442ec32c7f88d80d2c121bfab09726fc48be143`; exact-head full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) passed all gates, including executable model inventory. U-242's s 6(5)(b) prescribed-evidence composition passed separately at exact-head CI [53238935125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53238935125).
+
+**Accepted tranche:** U-242–U-246, five of five bounded s 5/s 6/s 13 ordinary-service prescribed-evidence corrections. Each record binds typed s 1 prescribed-manner evidence to the exact service facts, event and document. The s 5(4)(a) show-cause and application-packet paths preserve their conditional clerk-service trigger. Source records: `source/b2-s13-ordinary-s6-complainant-copy-warrant-prescribed-service-join-2027-01-02.md` and `source/b2-s13-s5-s6-ordinary-service-prescribed-evidence-sweep-2027-01-02.md`.
+
+**Documentation and source updates:** Batch 16B aggregate ledger, s 13 completion checklist, Section 1 clerk/sheriff/peace-officer consumer matrix and U-055 commencement recheck have been updated. Latest documentation synchronization CI is being run on the final documentation head; do not treat documentation verification as complete until it passes.
+
+**Remaining project gates:** global Batch 16A–16F assurance; A5/U-157 exhaustive per-use definition-consumer and semantic reverse traceability; source/version and commencement holds (including U-055/s 6A); interpretation holds U-056/U-076/U-078/U-083/U-096/U-177; independent qualified South African legal review; final exact-head CI. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — ACCEPTED
 
 Added `DVASection10Section13OutcomeNoticeServiceCompliant`. When a s 10(3) varied/set-aside outcome triggers the clerk's notice to both parties, each s 13(1)(a) ordinary-service record must use that exact notice and the correct complainant/respondent recipient. Each service record independently satisfies the s 13 actor qualification and prescribed-manner requirements. The s 10(3) prescribed-notice evidence is bound to the same notice facts. The clerk's s 10(3) responsibility to cause service is not misread as requiring the clerk personally to perform both s 13 services; the statutory clerk, sheriff or peace-officer service routes remain available. Separate service event identities are retained without imposing an unsupported same-event or distinct-event rule. No s 13 service requirement is imposed when the s 10(3) trigger is absent.
