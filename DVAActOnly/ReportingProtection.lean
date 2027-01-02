@@ -148,7 +148,8 @@ example : DVASection2AReportingProtectionProcedureLinked
         reportIdentity := 701
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -184,7 +185,8 @@ example : ¬ DVASection2AReportingProtectionProcedureLinked
         reportIdentity := 701
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -333,7 +335,8 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportIdentity := 501
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -361,7 +364,8 @@ example : ¬ DVASection2AReportingProtectionLinked
         reportIdentity := 501
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -390,7 +394,8 @@ example : ¬ DVASection2BReportingProtectionLinked
           reporterIdentity := 99
           functionaryEvidence := functionaryMedical 99 False
           informationObtainedInCourseOfDuties := False
-          protectedPersonEvidence := .child 12
+          protectedPersonIdentity := 1
+          protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
           protectedPersonMayBeComplainant := False
           reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
           reportCompletedWithoutDelay := False
@@ -398,7 +403,8 @@ example : ¬ DVASection2BReportingProtectionLinked
           furtherServicesProvided := False
           referralMade := False }
         reporterAgeInYears := 40
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -425,7 +431,8 @@ example : DVASection2AReportingProtectionLinked
         reportIdentity := 501
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -454,7 +461,8 @@ example : DVASection2BReportingProtectionLinked
           reporterIdentity := 99
           functionaryEvidence := functionaryMedical 99 False
           informationObtainedInCourseOfDuties := False
-          protectedPersonEvidence := .child 12
+          protectedPersonIdentity := 1
+          protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
           protectedPersonMayBeComplainant := False
           reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
           reportCompletedWithoutDelay := False
@@ -462,7 +470,8 @@ example : DVASection2BReportingProtectionLinked
           furtherServicesProvided := False
           referralMade := False }
         reporterAgeInYears := 40
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -489,7 +498,8 @@ example : DVASection2AReportingImmunity
         reportIdentity := 501
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -517,7 +527,8 @@ example : ¬ DVASection2AReportingImmunity
         reportIdentity := 501
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -630,7 +641,8 @@ example : DVASection2BReportingProtectionProcedureLinked
           reporterIdentity := 99
           functionaryEvidence := functionaryMedical 99 False
           informationObtainedInCourseOfDuties := False
-          protectedPersonEvidence := .child 12
+          protectedPersonIdentity := 1
+          protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
           protectedPersonMayBeComplainant := False
           reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
           reportCompletedWithoutDelay := False
@@ -638,7 +650,8 @@ example : DVASection2BReportingProtectionProcedureLinked
           furtherServicesProvided := False
           referralMade := False }
         reporterAgeInYears := 40
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -674,7 +687,8 @@ example : DVASection2BReportingProtectionProcedureLinked
           reporterIdentity := 99
           functionaryEvidence := functionaryMedical 99 False
           informationObtainedInCourseOfDuties := False
-          protectedPersonEvidence := .child 12
+          protectedPersonIdentity := 1
+          protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
           protectedPersonMayBeComplainant := False
           reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
           reportCompletedWithoutDelay := False
@@ -682,7 +696,8 @@ example : DVASection2BReportingProtectionProcedureLinked
           furtherServicesProvided := False
           referralMade := False }
         reporterAgeInYears := 40
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
