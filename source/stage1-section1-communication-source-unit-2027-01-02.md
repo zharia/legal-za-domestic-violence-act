@@ -4,7 +4,7 @@
 **Date:** 2 January 2027  
 **Canonical source unit:** `DVA:s1-def:L138:communication`  
 **Implementation:** `DVAActOnly/Harassment.lean`, `DVAActOnly/ElectronicCommunication.lean`, `DomesticViolenceActCore.lean`, `Main.lean`  
-**Status:** Implemented; exact-head verification pending.
+**Status:** Implementation/source exact-head full CI passed; documentation-synchronised verification pending.
 
 ## Source and scope
 
@@ -33,4 +33,4 @@ No external communications legislation, regulations, prescribed form or general 
 
 This tranche maps one definition parent and its harassment-specific consumer classes; it does not close the complete per-occurrence A5 audit or all section 1 source units. External source/version and commencement reconciliation and independent legal review remain open.
 
-Existing model/consumer exact-head full CI [52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544) passed the non-electronic/electronic cross-class regressions, harassment model and section 7 consumer. U-253's source-unit annotation and executable inventory commits are `7d779a3c` and `3eb55d64`; exact-head CI for these latest changes is pending.
+Existing model/consumer exact-head full CI [52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544) passed the non-electronic/electronic cross-class regressions, harassment model and section 7 consumer. U-253's source-unit annotation and executable inventory commits are `7d779a3c` and `3eb55d64`; exact-head full CI [53252134519](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53252134519) passed at source head `4da37cacc0866cb1ab883dfe6623c930cd36dc98`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-253 is accepted.
