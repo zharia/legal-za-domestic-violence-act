@@ -145,6 +145,7 @@ import DVAActOnly.Intimidation
 import DVAActOnly.Harassment
 import DVAActOnly.SexualHarassment
 import DVAActOnly.RelatedPersonAbuse
+import DVAActOnly.RelatedPersonAbuseSourceUnits
 import DVAActOnly.SpiritualAbuse
 import DVAActOnly.DamageToProperty
 import DVAActOnly.ElderAbuse
@@ -232,6 +233,12 @@ theorem act_only_core_s1_emotional_abuse_source_units_map_to_illustrations :
       dvaSection1EmotionalAbuseSourceUnits.map
         dvaSection1EmotionalAbuseIllustrationKindForSourceUnit :=
   dva_s1_emotional_abuse_source_units_are_exact_illustration_image
+
+theorem act_only_core_s1_related_person_abuse_source_units_map_to_routes :
+    dvaSection1RelatedPersonAbuseRouteKinds =
+      dvaSection1RelatedPersonAbuseSourceUnits.map
+        dvaSection1RelatedPersonAbuseRouteKindForSourceUnit :=
+  dva_s1_related_person_abuse_source_units_are_exact_route_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
