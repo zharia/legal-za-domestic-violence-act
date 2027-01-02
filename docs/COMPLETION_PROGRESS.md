@@ -1,3 +1,19 @@
+## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+
+The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
+
+Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279749467](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279749467) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+
+**Quantification:** U-284 adds one parent node under verification. Accepted detailed section 1 coverage is 148/184 (80.43%) after U-271–U-283; U-284 will bring it to 149/184 (80.98%) after documentation acceptance. This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — ACCEPTED
+
+The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
+
+Source record: `source/stage1-section1-electronic-identity-number-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279550103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279550103) and documentation-synchronised exact-head CI [53279616900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279616900) passed. U-283 is accepted.
+
+**Quantification:** U-283 adds one accepted parent node. Accepted detailed section 1 coverage is 148/184 (80.43%) after U-271–U-283. This is not the global A5 per-use consumer acceptance numerator.
+
 ## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTED; VERIFICATION PENDING
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
