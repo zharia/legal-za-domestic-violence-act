@@ -1,3 +1,9 @@
+## 2 January 2027 — U-293 educator route through functionary and s 18B(3) — IMPLEMENTED; CI PENDING
+
+The DVA educator definition is a constituent route of the seven-route functionary definition. The existing generic functionary and s 18B(3) consumer bridges did not have an educator-specific end-to-end regression. Added positive functionary educator evidence, wrong-person rejection, positive s 18B(3) educator-failure evidence, and negative s 18B(3) regressions for nested identity substitution and failed school qualification. No external education enactment content is imported.
+
+Source: `source/dva-section1-educator-functionary-consumer-2027-01-02.md`. Exact-head full CI is pending; do not accept until the executable model inventory passes.
+
 ## 2 January 2027 — U-292 Director-General per-occurrence disposition — ACCEPTED
 
 Reconciled all thirteen literal “Director-General” hits in the secondary comparison transcription. The s 1-defined Justice and Constitutional Development office is used by s 6A repository governance, s 18A directive issuance, s 18B(1)(b) consultation and s 19A(1)(b) failure reporting. The s 5B(8) Communications and Digital Technologies office, s 1 Director-General: Health, and the s 18B departmental offices remain distinct. Exact module and occurrence dispositions: `source/a5-director-general-per-use-disposition-2027-01-02.md`.

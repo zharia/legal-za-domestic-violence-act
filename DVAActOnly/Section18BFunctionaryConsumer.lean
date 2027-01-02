@@ -160,4 +160,62 @@ example : ¬ DVASection18BFunctionaryFailureLinked
   simp [DVASection18BFunctionaryFailureLinked,
     DVASection18BSubsection3Compliant]
 
+private def s18bEducatorFunctionaryEvidence : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 300
+    route := .educator
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := none
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := some {
+      personIdentity := 300
+      activity := .teaches
+      institution := .independentSchool
+      schoolQualifiesUnderReferencedDefinition := True }
+    careGiverEvidence := none
+    section2A1Designation := none }
+
+private def s18bEducatorFunctionaryFailure : DVASection18BFunctionaryFailureLinkFacts :=
+  { failureFacts := {
+      personIdentity := 300
+      failedToComplyWithAnyDirective := True
+      disciplinaryStepsAgainstPersonIdentity := 300
+      adequateDisciplinaryStepsTaken := True }
+    actorClass := .functionary
+    functionaryEvidence := some s18bEducatorFunctionaryEvidence }
+
+example : DVASection18BFunctionaryFailureLinked s18bEducatorFunctionaryFailure := by
+  simp [DVASection18BFunctionaryFailureLinked, DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies, DVASection1EducatorQualifies,
+    DVASection1EducatorInstitutionQualifies, s18bEducatorFunctionaryFailure,
+    s18bEducatorFunctionaryEvidence]
+
+example : ¬ DVASection18BFunctionaryFailureLinked
+    { s18bEducatorFunctionaryFailure with
+      functionaryEvidence := some {
+        s18bEducatorFunctionaryEvidence with
+        educatorEvidence := some {
+          personIdentity := 301
+          activity := .teaches
+          institution := .independentSchool
+          schoolQualifiesUnderReferencedDefinition := True } } } := by
+  simp [DVASection18BFunctionaryFailureLinked, DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies, DVASection1EducatorQualifies,
+    DVASection1EducatorInstitutionQualifies, s18bEducatorFunctionaryFailure,
+    s18bEducatorFunctionaryEvidence]
+
+example : ¬ DVASection18BFunctionaryFailureLinked
+    { s18bEducatorFunctionaryFailure with
+      functionaryEvidence := some {
+        s18bEducatorFunctionaryEvidence with
+        educatorEvidence := some {
+          personIdentity := 300
+          activity := .teaches
+          institution := .independentSchool
+          schoolQualifiesUnderReferencedDefinition := False } } } := by
+  simp [DVASection18BFunctionaryFailureLinked, DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies, DVASection1EducatorQualifies,
+    DVASection1EducatorInstitutionQualifies, s18bEducatorFunctionaryFailure,
+    s18bEducatorFunctionaryEvidence]
+
 end DomesticViolenceAct

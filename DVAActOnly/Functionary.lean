@@ -259,4 +259,33 @@ example : DVASection1FunctionaryDetailedQualifies
   simp [DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
     DVASection2A1DesignationValid]
 
+private def educatorFunctionaryFixture : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 88
+    route := .educator
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := none
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := some {
+      personIdentity := 88
+      activity := .educates
+      institution := .publicSchool
+      schoolQualifiesUnderReferencedDefinition := True }
+    careGiverEvidence := none
+    section2A1Designation := none }
+
+example : DVASection1FunctionaryDetailedQualifies educatorFunctionaryFixture := by
+  simp [educatorFunctionaryFixture, DVASection1FunctionaryDetailedQualifies,
+    DVASection1EducatorQualifies, DVASection1EducatorInstitutionQualifies]
+
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    { educatorFunctionaryFixture with
+      educatorEvidence := some {
+        personIdentity := 89
+        activity := .educates
+        institution := .publicSchool
+        schoolQualifiesUnderReferencedDefinition := True } } := by
+  simp [educatorFunctionaryFixture, DVASection1FunctionaryDetailedQualifies,
+    DVASection1EducatorQualifies, DVASection1EducatorInstitutionQualifies]
+
 end DomesticViolenceAct
