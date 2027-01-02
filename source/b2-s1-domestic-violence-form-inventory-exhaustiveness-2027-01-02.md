@@ -27,3 +27,10 @@ Implementation commit: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`. Exact-head fu
 ## Remaining scope
 
 Global Batch 16A–16F, U-157 substantive reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open. Whole-project status remains **IN PROGRESS — NOT COMPLETE**.
+
+
+## U-358 — A5 “domestic violence” 74-occurrence disposition — 2 January 2027
+
+U-358 classifies all 74 literal hits: 6 transcription header/title metadata, 7 Preamble, 4 Arrangement headings, 14 s 1 definition/cross-definition hits, 32 operative concept uses, 6 s 19A/s 22 Act-title references and 5 Laws Amended title references. The 32 operative concept uses map to DVA-only consumer families across ss 2, 2A, 2B, 3, 3A, 4A, 5, 5B, 5C, 6, 6A, 7, 18 and 18B.
+
+The 16-form inventory's internal length/no-duplicate/exhaustive-membership proofs are not treated as proof that the declared type is a legally exhaustive or correct transcription. U-157 substantive source-first correctness and reverse traceability, the residual conduct interpretation and independent legal review remain open. U-358 closes only the bounded 74-occurrence A5 term disposition.
