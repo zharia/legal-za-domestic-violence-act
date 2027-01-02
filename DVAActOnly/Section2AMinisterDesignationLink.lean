@@ -84,7 +84,7 @@ private def s2a1DesignationFixture
         route := .additionalPersonDesignatedUnderSection2A1
         medicalPractitionerEvidence := none
         healthCarePersonnelEvidence := none
-        socialWorkerQualifies := False
+        socialWorkerEvidence := none
         publicHealthEstablishmentOfficialEvidence := none
         educatorEvidence := none
         careGiverEvidence := none
