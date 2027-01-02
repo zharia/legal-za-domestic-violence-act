@@ -1,6 +1,6 @@
-## 2 January 2027 — U-290 remaining contextual and unnumbered source units — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-290 remaining contextual and unnumbered source units — ACCEPTED
 
-The final eleven non-component section 1 source nodes are mapped: s 1(1) context qualifier, prescribed, protection order and its s 6 interim exclusion, related person, residence and its two internal units, sheriff, social worker and “this Act”. Exact-head implementation CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed all stages; project-wide documentation-synchronised CI pending. Source: `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`.
+The final eleven non-component section 1 source nodes are mapped: s 1(1) context qualifier, prescribed, protection order and its s 6 interim exclusion, related person, residence and its two internal units, sheriff, social worker and “this Act”. Implementation exact-head CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) and documentation-synchronised exact-head CI [53284042983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53284042983) passed all stages, including executable model inventory. U-290 is accepted. Source: `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`.
 
 ## 2 January 2027 — U-289 institutional/professional definitions — ACCEPTED
 
@@ -14,7 +14,7 @@ The capture parent and two conjunctive children (directive manner AND format) ar
 
 The definition parent, two alternative limbs and seven nested compensation subparagraphs are mapped to ten source nodes. Implementation CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) and documentation-synchronised CI [53282428082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282428082) passed. Source: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`.
 
-**Detailed tranche quantification:** U-287–U-289 add 23 accepted nodes, taking the 184-node detailed source-unit worklist to 173/184 (94.02%). U-290 adds the final eleven nodes; its implementation CI passed and its final documentation-synchronised gate remains pending. This 184-node detailed tranche is distinct from Batch 15's already accepted 185/185 structural source-to-model matrix and from the 52-term A5 exhaustive per-use consumer audit.
+**Detailed tranche quantification:** U-287–U-289 add 23 accepted nodes, taking the 184-node detailed source-unit worklist to 173/184 (94.02%). U-290 adds the final eleven nodes; implementation and documentation-synchronised CI passed. The 184-node detailed source-unit tranche is 184/184 (100%). This 184-node detailed tranche is distinct from Batch 15's already accepted 185/185 structural source-to-model matrix and from the 52-term A5 exhaustive per-use consumer audit.
 
 ---
 

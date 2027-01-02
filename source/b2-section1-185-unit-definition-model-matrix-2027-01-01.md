@@ -341,4 +341,4 @@ The original Batch 15 acceptance remains the **185/185** structural source-to-mo
 - U-289 maps ten institutional/professional nodes; implementation and documentation CI passed.
 - U-290 maps eleven remaining contextual/definition nodes; implementation CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed; final documentation-synchronised CI pending.
 
-Accordingly, 173/184 detailed source-unit nodes are accepted (94.02%); U-290's eleven nodes are awaiting the final documentation gate. The new dedicated modules are imported by the active core and their exact source IDs are recorded above. This refinement does not close the A5 exhaustive per-use consumer audit, A1 currency/effective intervals, legal commencement holds or independent review.
+Accordingly, all 184/184 detailed source-unit nodes are accepted (100%) after U-287–U-290. The new dedicated modules are imported by the active core and their exact source IDs are recorded above. This refinement does not close the A5 exhaustive per-use consumer audit, A1 currency/effective intervals, legal commencement holds or independent review.
