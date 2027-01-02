@@ -1,7 +1,7 @@
 # Current execution checkpoint — 2 January 2027
 
 **Repository:** `zharia/legal-za-domestic-violence-act`  
-**Verified main head:** `2d0aeb994347165fb62ca0e6d59ee6252c514b21`; exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed.
+**Verified main head:** `6e71a7b9f781c0619141b35783a9b07a4edde888`; exact-head full CI [53355087351](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53355087351) passed.
 
 ## Current quantified position
 
@@ -21,7 +21,7 @@
 | Batch 16B order/court/proceeding continuity | 1/1 accepted | U-076 and U-055 remain open. |
 | Batch 16C incident/communication/evidence chronology | 1/1 accepted | U-078/U-083 and U-157 remain open. |
 | Batch 16D statutory alternatives/conditionality | 1/1 accepted | U-076/U-096 and other interpretation holds remain open. |
-| Batch 16E semantic-vacuity/unused-fact audit | 0/1 package accepted | U-374, U-375 and U-376 bounded sub-audits accepted; global 201-module audit remains open. |
+| Batch 16E semantic-vacuity/unused-fact audit | 0/1 package accepted | U-374–U-381 bounded sub-audits/dispositions accepted; global 201-module semantic-vacuity audit remains open. |
 | Batch 16F correction/final acceptance | 0/1 accepted | Final source-to-predicate/test/reverse reconciliation remains. |
 
 Batch 16 is **4/6 packages accepted (66.67%)**. U-374, U-375 and U-376 are accepted bounded corrections/audits inside 16E; they do not close the 16E package. The package denominator is not a whole-project completion percentage. All workstream denominators overlap and must not be summed.
