@@ -1,0 +1,45 @@
+# A5 / U-157 tranche — section 1 service-actor definition consumers (clerk, sheriff, peace officer)
+
+**Date:** 2 January 2027  
+**Definitions:** s 1(1) “clerk of the court”, “peace officer”, “sheriff”  
+**Consumers:** ss 5(3)(a), 5(4)(a), 6(5)(a)–(b), 13(1)(a)–(c)
+
+## Scope and method
+
+This tranche reconciles the three DVA-defined service-actor classes against the active DVA-only s 5/s 6/s 13 service models. It is not an attempt to formalise the external Sheriffs Act, Criminal Procedure Act, or other incorporated enactment. Those qualifications remain opaque evidence inputs under the DVA-only mandate.
+
+## Findings and active consumers
+
+### Clerk of the court
+
+- The s 5(4)(a) clerk-directed show-cause route consumes the DVA clerk qualification and binds the clerk facts to the clerk identity.
+- U-234 joins the triggered s 13(1)(a) ordinary-service record to the exact same clerk facts and actor identity. The no-directed-service branch remains conditional.
+- U-234 active-core projection: `act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk`.
+
+### Peace officer
+
+- The s 5(3)(a) and s 6(5)(a)–(b) service actor models retain the court-identification condition for the peace-officer route.
+- The s 13(1)(a)–(b) actor definition is separately typed; it does not import an additional court-identification condition absent from the s 13 text.
+- U-232 and U-233 map the s 6/s 5 peace-officer actor route to the corresponding s 13 peace-officer route while preserving the same actor identity. The two route predicates remain distinct; no external qualification is formalised.
+
+### Sheriff
+
+- The s 5(3)(a) and s 6(5)(a)–(b) service routes retain the DVA sheriff qualification and the same-actor identity.
+- U-232 and U-233 match the s 6/s 5 sheriff route to the s 13 sheriff route and preserve actor identity.
+- Appointed-sheriff and acting-sheriff routes remain separate evidence alternatives; actual appointment and external statutory status are opaque.
+
+## Identity and route evidence
+
+| Increment | Active-core theorem | Exact-head CI |
+|---|---|---|
+| U-232 s 6(5)(a) original-order ordinary service | `act_only_core_s13_s6_ordinary_service_uses_same_original_order_recipient_event_and_actor` | [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882) |
+| U-233 s 5(2)/(3)(a) interim-order ordinary service | `act_only_core_s13_s5_ordinary_service_uses_same_interim_order_respondent_event_and_actor` | [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) |
+| U-234 s 5(4)(a) show-cause ordinary service | `act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk` | [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) |
+
+All listed exact-head runs passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
+
+## Disposition
+
+**Accepted bounded consumer reconciliation:** s 5/s 6/s 13 ordinary service links for the clerk, sheriff and peace-officer actor routes now have explicit same-actor/route continuity where the source permits it. The section 1 matrix has been updated with the active consumer/theorem references.
+
+**Still open:** the full 52-term definition-consumer audit; complete 184-node section 1 definition-unit semantic/source-version/proof/test reconciliation; all other 693 nested-unit source-to-predicate/test and reverse mapping; cross-section semantic-vacuity and chronology; retained legal/commencement holds; and independent qualified South African legal review. This tranche does not close A5 or U-157 globally.
