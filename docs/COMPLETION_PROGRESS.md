@@ -1,3 +1,31 @@
+# Execution update — 2 January 2027, 17:36 SAST
+
+**Current main:** documentation update in progress; exact-head CI will be recorded after commit.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **28/52 (53.85%)**.
+- Remaining term dispositions: **24/52 (46.15%)**.
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-344 — electronic-disclosure parent and three-route A5 closure — ACCEPTED
+
+U-344 closes the single literal occurrence of “disclose by means of an electronic communications service” at s 1(1), line 168, by joining the accepted parent source-unit mapping (U-278), the three child route mappings (U-318), and the parent semantic tranche (U-334).
+
+The exact source parent is `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service`. Its three routes are: (a) send to the intended recipient or another person; (b) store on a qualifying DVA electronic communications network with at least one view/copy/download capability; and (c) send or otherwise make available a link to a stored communication on a qualifying network with at least one such capability. All routes require a qualifying DVA electronic communications service. The active predicate is `DVASection1DisclosureQualifies` in `DVAActOnly/DiscloseByMeansOfElectronicCommunicationsService.lean`; the electronic-communication parent consumes it and binds the same communication identity.
+
+The parent and child source-unit mappings prove the exact three-route image; positive and negative regressions cover send, store, link, qualifying service/network, access capability and stored-communication identity. The source-unit/semantic records report documentation-synchronised exact-head full CI: U-318 [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780), U-334 [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250), and the electronic-definition consumer tranche U-319 [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492).
+
+- [x] One literal parent occurrence located and reconciled to the current s 1 source unit.
+- [x] Three child routes mapped distinctly and exhaustively.
+- [x] Common DVA service requirement and route-specific network/access conditions retained.
+- [x] Electronic-communication consumer requires the disclosure predicate and same communication identity.
+- [x] Positive/negative regressions and exact-head CI evidence recorded.
+- [x] External telecommunications-law content remains opaque; no outside definition imported.
+
+**Accounting:** U-344 closes this bounded A5 term. It advances the accepted-term count from **27/52 to 28/52** and the remaining queue from **25/52 to 24/52**. It does not close global A1 source/effective-interval questions or independent Act-wide legal review.
+
 # Execution update — 2 January 2027, 17:34 SAST
 
 **Current main:** `625776455b4a4b613f1d21807af0c1e74e942c9e`  
