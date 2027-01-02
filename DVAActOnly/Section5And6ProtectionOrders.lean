@@ -1068,6 +1068,7 @@ example : ¬ DVASection6CrossExaminationRestrictionPermitted
       respondentMustPutQuestionsToCourt := True
       courtRepeatsQuestionAccurately := True } := by
   simp [DVASection6CrossExaminationRestrictionPermitted,
+    DVASection6CrossExaminationRestrictionPermittedUnder,
     s6DomesticRelationshipWitnessFacts,
     DVASection1DomesticRelationshipEstablished]
 
@@ -1099,7 +1100,8 @@ example : ¬ DVASection6CrossExaminationRestrictionPermitted
       respondentDirectCrossExaminationPermitted := True
       respondentMustPutQuestionsToCourt := False
       courtRepeatsQuestionAccurately := False } := by
-  simp [DVASection6CrossExaminationRestrictionPermitted]
+  simp [DVASection6CrossExaminationRestrictionPermitted,
+    DVASection6CrossExaminationRestrictionPermittedUnder]
 
 example : ¬ DVASection6CrossExaminationRestrictionPermitted
     { complainantIdentity := 20
@@ -1113,7 +1115,8 @@ example : ¬ DVASection6CrossExaminationRestrictionPermitted
       respondentDirectCrossExaminationPermitted := False
       respondentMustPutQuestionsToCourt := True
       courtRepeatsQuestionAccurately := True } := by
-  simp [DVASection6CrossExaminationRestrictionPermitted]
+  simp [DVASection6CrossExaminationRestrictionPermitted,
+    DVASection6CrossExaminationRestrictionPermittedUnder]
 
 structure DVASection6NoDisputePaperDecisionFacts where
   respondentAppearsAndOpposesApplication : Prop
