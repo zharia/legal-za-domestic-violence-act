@@ -41,7 +41,7 @@ Code commits:
 - `1c3f2d8f9a07b60e9ed930ab55b3d34df0b546ff` — bound the existing section 1 capture fixture into the positive end-to-end witness.
 - `68e5384c91f5f3fb82cc0d45ba44573d0769494b` — active-core projection.
 
-Corrected exact-head full CI is pending. Do not mark U-241 accepted until the latest module and active-core exact-head workflows pass every gate, including executable model inventory.
+Corrected exact-head full CI [53236428227](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53236428227) has completed the formalisation build and is executing the model inventory. Do not mark U-241 accepted until this exact-head run and final documentation-synchronised CI pass every gate, including executable model inventory.
 
 ## Remaining scope
 
