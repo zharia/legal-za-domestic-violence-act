@@ -11,6 +11,10 @@ Earlier 0/6, 1/6, 2/6 and 3/6 package-count statements below are historical chec
 
 Batch 16E bounded correction: removed implicit `True` qualification defaults from the s 2A medical-practitioner/social-worker fixture constructors, replaced route scaffolding with an all-empty `functionaryBase`, required explicit qualification arguments, and added negative unqualified-route examples. Removed the default-`True` s 5(7)(b) prescribed-notification field and made the lifecycle fixture state it explicitly. The full prescribed-link wrapper and its negative regression remain intact. Source: `source/b2-u374-explicit-fixture-qualification-and-prescribed-notification-inputs-2027-01-02.md`. Package 16E remains open pending the 201-module global audit.
 
+## U-375 — explicit capture-consumer fixture assumptions — 2 January 2027
+
+Batch 16E bounded correction: `captureConsumerFixture` no longer defaults clerk qualification to `True` or stored-repository identity to the repository identity. All positive fixtures now state both facts explicitly; the unqualified-clerk and wrong-repository negative fixtures remain explicit. No statutory predicate changed. Source: `source/b2-u375-explicit-capture-fixture-assumptions-2027-01-02.md`. Exact-head CI pending.
+
 ---
 
 ## U-373 — s 5B/s 9 Lean warning cleanup — 2 January 2027
