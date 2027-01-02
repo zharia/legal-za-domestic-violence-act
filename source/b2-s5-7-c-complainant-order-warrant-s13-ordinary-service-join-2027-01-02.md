@@ -38,6 +38,7 @@ Code commits:
 - `b12f72c2ab7538eb3e03361b6da977f359718ec1` — extraction repair.
 - `9fe160ce049d9ca8da634802c96753d4114d32eb` — initial proof/fixture repair.
 - `54fe6903b51dc1e48f2ffbd7b96931ad912570f9` — completed positive-fixture reductions and corrected the source predicate extraction.
+- `1c3f2d8f9a07b60e9ed930ab55b3d34df0b546ff` — bound the existing section 1 capture fixture into the positive end-to-end witness.
 - `68e5384c91f5f3fb82cc0d45ba44573d0769494b` — active-core projection.
 
 Corrected exact-head full CI is pending. Do not mark U-241 accepted until the latest module and active-core exact-head workflows pass every gate, including executable model inventory.
