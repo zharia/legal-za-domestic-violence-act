@@ -1,7 +1,7 @@
 ## Current execution — 2 January 2027
 
-**Current main:** `09737d226bd952c107bd9d67c209805871ee5e02`  
-**Exact-head full CI:** [53317615158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53317615158) — passed, including DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory.
+**Current main:** `625776455b4a4b613f1d21807af0c1e74e942c9e`  
+**Exact-head full CI:** [53317850781](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53317850781) — running; previous code and documentation heads passed, including full Lean build and executable model inventory.
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
