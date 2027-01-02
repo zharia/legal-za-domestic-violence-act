@@ -120,9 +120,9 @@ A new bounded service-actor consumer tranche is recorded in `source/a5-section1-
 
 ---
 
-## Superseding continuation — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
+## Historical checkpoint — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
 
-**Latest accepted code head:** `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. U-219–U-230 are accepted bounded technical corrections.
+Historical U-219–U-230 checkpoint: code head `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. Subsequent accepted U-239–U-241 are recorded in the current checkpoints above.
 
 **U-225 — s 10(1)(a) prescribed application evidence:** wrappers for variation-application, court-decision and clerk-notice routes require the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction binds use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included. Exact-head CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed at `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`.
 
@@ -229,7 +229,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 
 **Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
 
-**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; complete Stage 1 semantic/version/proof/test acceptance across all 720 source units; structural source-path and reverse-ID mapping is already accepted; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
 
 # Current-Act completion progress
 
@@ -690,7 +690,7 @@ Batch 9 AR-081–AR-090 is accepted for all 62 nested source units, semantic mod
 
 ## Batch 11 released — A5 section 1 definition-consumer audit (1 January 2027)
 
-The final ActRule batches (AR-001–AR-093) are accepted for their batch-level source/model/test and reverse-traceability work. The next increment is the 52-term section 1 definition-consumer audit. The existing A5 table has 52 rows; this pass corrected stale records for complainant/respondent territorial links and social-worker/SAPS reporting recipients against exact-head full CI, corrected the prescribed consumer count from 27 to 72/72, and completed the source-first functionary occurrence disposition across ss 2A, 4(3) and 18B(1), (2)(b), (2)(e) and (3). The current DVA-only exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
+The final ActRule batches (AR-001–AR-093) are accepted for their batch-level source/model/test and reverse-traceability work. The next increment at that historical checkpoint was the 52-term section 1 definition-consumer audit; the candidate inventory is now accepted, while exhaustive per-use closure remains open. The existing A5 table has 52 rows; this pass corrected stale records for complainant/respondent territorial links and social-worker/SAPS reporting recipients against exact-head full CI, corrected the prescribed consumer count from 27 to 72/72, and completed the source-first functionary occurrence disposition across ss 2A, 4(3) and 18B(1), (2)(b), (2)(e) and (3). The current DVA-only exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 
 **Batch 11 remains active** for the complete 52/52 source-first occurrence scan, explicit disposition of every operative/literal/external/no-use occurrence, active-core predicate/test mapping, and reverse term-to-consumer traceability. The detailed domestic-violence umbrella consumer inventory remains a named gap. Program increment: `docs/PROGRAM_INCREMENT_BATCH_11_A5_DEFINITION_CONSUMERS.md`.
 
@@ -715,7 +715,7 @@ The previously open semantic tranches are now closed at batch level:
 
 ## Batch 11 accepted — A5 52-term definition-consumer audit (1 January 2027)
 
-Batch 11 A5 is accepted for all 52 section 1 definition candidates. Each term has a source-first occurrence disposition and a consumer-to-active-module/predicate/test or explicit class-level/external/no-use disposition. The prescribed-use sub-inventory is 72/72 exact, duplicate-free, complete and operationally joined. The functionary source scan is complete; the 46-hit domestic-violence consumer scan is complete; U-155 closes the s 3A typed-evidence/same-incident identity gap; U-156 closes the incident/report/suspicion procedural-stage disposition.
+Batch 11 A5 is accepted for the 52-term candidate inventory and candidate-level source-first dispositions. Exhaustive per-occurrence consumer-to-active-module/predicate/test or explicit class-level/external/no-use closure remains open across the 184 definition-unit nodes. The prescribed-use sub-inventory is 72/72 exact, duplicate-free, complete and operationally joined. The functionary source scan is complete; the 46-hit domestic-violence consumer scan is complete; U-155 closes the s 3A typed-evidence/same-incident identity gap; U-156 closes the incident/report/suspicion procedural-stage disposition.
 
 Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)). U-083 and U-096 remain explicit interpretive holds. A1/B1 source-currency/effective-interval and Gazette visual review, external/delegated content, commencement intervals, semantic-vacuity/cross-section integrity and Stage 10 independent South African legal review remain open.
 
