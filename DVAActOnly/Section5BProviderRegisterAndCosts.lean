@@ -156,18 +156,19 @@ theorem dva_s5b8d_availability_requires_every_DVA_qualified_court
     (h : DVASection5BProviderRegisterAvailabilityDutySatisfied f)
     (courtFacts : DVASection1CourtFacts)
     (hCourt : DVASection1CourtQualifies courtFacts) :
-    f.listAvailableToCourt courtFacts :=
-  f.allDvaCourtsHaveList courtFacts hCourt
+    f.listAndSubsequentAmendmentsAvailableToAllCourts ∧
+      f.listAvailableToCourt courtFacts :=
+  ⟨h.2.1, f.allDvaCourtsHaveList courtFacts hCourt⟩
 
 example (f : DVASection5BProviderRegisterAvailabilityFacts)
     (h : DVASection5BProviderRegisterAvailabilityDutySatisfied f)
     (courtFacts : DVASection1CourtFacts)
     (hCourt : DVASection1CourtQualifies courtFacts) :
-    f.listAvailableToCourt courtFacts :=
+    f.listAndSubsequentAmendmentsAvailableToAllCourts ∧
+      f.listAvailableToCourt courtFacts :=
   dva_s5b8d_availability_requires_every_DVA_qualified_court f h courtFacts hCourt
 
 example (f : DVASection5BProviderRegisterAvailabilityFacts)
-    (h : DVASection5BProviderRegisterAvailabilityDutySatisfied f)
     (courtFacts : DVASection1CourtFacts)
     (hNotCourt : ¬ DVASection1CourtQualifies courtFacts) :
     ¬ (DVASection1CourtQualifies courtFacts ∧
