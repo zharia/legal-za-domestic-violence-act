@@ -539,8 +539,7 @@ private def u233OrderFacts : DVASection5InterimProtectionOrderFacts :=
     interimProtectionOrderInPrescribedForm := True }
 
 private def u233OrderCaptureConsumer : DVASection1CaptureConsumerFacts :=
-  { consumerKind := .section5InterimProtectionOrder
-    documentIdentity := 600
+  { documentIdentity := 600
     capturingClerkIdentity := 50
     clerkFacts := {
       personIdentity := 50

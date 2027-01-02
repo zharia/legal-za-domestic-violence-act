@@ -201,7 +201,6 @@ theorem dva_s1_capture_every_consumer_has_source_use_site
   exact dva_s1_capture_consumer_kind_is_in_inventory kind
 
 structure DVASection1CaptureConsumerFacts where
-  consumerKind : DVASection1CaptureConsumerKind
   documentIdentity : Nat
   capturingClerkIdentity : Nat
   clerkFacts : DVASection1ClerkOfCourtFacts
@@ -239,13 +238,11 @@ theorem dva_s1_capture_consumer_requires_defined_capture
   h.2.2.2
 
 private def captureConsumerFixture
-    (kind : DVASection1CaptureConsumerKind)
     (documentIdentity clerkIdentity repositoryIdentity : Nat)
     (clerkQualified : Prop)
     (storedRepositoryIdentity : Nat) :
     DVASection1CaptureConsumerFacts :=
-  { consumerKind := kind
-    documentIdentity := documentIdentity
+  { documentIdentity := documentIdentity
     capturingClerkIdentity := clerkIdentity
     clerkFacts :=
       { personIdentity := clerkIdentity
@@ -263,53 +260,53 @@ private def captureConsumerFixture
         formatProvidedForInDVASection6A3iDirective := True } }
 
 example : DVASection1CaptureConsumerLinked
-    (captureConsumerFixture .section4Application 100 1 10 True 10) := by
+    (captureConsumerFixture 100 1 10 True 10) := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : DVASection1CaptureConsumerLinked
-    (captureConsumerFixture .section4AMonitoringNotice 101 2 10 True 10) := by
+    (captureConsumerFixture 101 2 10 True 10) := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : DVASection1CaptureConsumerLinked
-    (captureConsumerFixture .section5InterimProtectionOrder 102 3 10 True 10) := by
+    (captureConsumerFixture 102 3 10 True 10) := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : DVASection1CaptureConsumerLinked
-    (captureConsumerFixture .section6FinalProtectionOrder 103 4 10 True 10) := by
+    (captureConsumerFixture 103 4 10 True 10) := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : ¬ DVASection1CaptureConsumerLinked
-    { (captureConsumerFixture .section5InterimProtectionOrder 104 5 10 True 10) with
+    { (captureConsumerFixture 104 5 10 True 10) with
       captureFacts := {
-        (captureConsumerFixture .section5InterimProtectionOrder 104 5 10 True 10).captureFacts with
+        (captureConsumerFixture 104 5 10 True 10).captureFacts with
         documentIdentity := 999 } } := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : ¬ DVASection1CaptureConsumerLinked
-    { (captureConsumerFixture .section5NoInterimOrderReturnOfService 105 6 10 True 10) with
+    { (captureConsumerFixture 105 6 10 True 10) with
       capturingClerkIdentity := 7 } := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : ¬ DVASection1CaptureConsumerLinked
-    (captureConsumerFixture .section6WarrantOfArrest 106 8 10 False 10) := by
+    (captureConsumerFixture 106 8 10 False 10) := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]
 
 example : ¬ DVASection1CaptureConsumerLinked
-    (captureConsumerFixture .section4SupportingAffidavit 107 9 10 True 11) := by
+    (captureConsumerFixture 107 9 10 True 11) := by
   simp [DVASection1CaptureConsumerLinked,captureConsumerFixture,
     DVASection1ClerkOfCourtQualifies,DVASection1CaptureQualifies,
     DVASection1IntegratedElectronicRepositoryQualifies]

@@ -23,6 +23,11 @@ U-376 ACCEPTED: bounded 16E review of 11/11 high-risk sentinel-zero event identi
 
 The active-core civil-judgment-effect projection previously accepted the local relief-component predicate without the complete s 5/s 6 lifecycle join. The projection now requires `DVASection7EmergencyMonetaryReliefLifecycleCompliant`, which binds the same protection order, court and parties; the lower-level theorem is explicitly named as a component result. Source: `source/b2-u378-s7-4-civil-effect-requires-lifecycle-2027-01-02.md`. Exact-head CI pending.
 
+## U-379 — remove unconsumed capture-consumer kind metadata — 2 January 2027
+
+Removed `DVASection1CaptureConsumerFacts.consumerKind`, which was populated in fixtures but never read by `DVASection1CaptureConsumerLinked`. The enclosing s 4/s 5/s 6 lifecycle fields already supply consumer context; the separate consumer-kind enum and exact source-use-site inventory remain intact. Removed the redundant fixture parameter/record assignment and retained all substantive clerk/document/repository/prescribed-capture conditions. Source: `source/b2-u379-remove-unused-capture-consumer-kind-field-2027-01-02.md`. Exact-head CI pending.
+
+
 
 
 
