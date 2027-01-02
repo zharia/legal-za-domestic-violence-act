@@ -14,13 +14,13 @@ U-299 remains OPEN: the statutory scope of “a witness who is in a domestic rel
 
 **Still open:** exhaustive A5/U-157 per-occurrence consumer/proof/test/reverse-declaration closure; Stage 1 semantic/version/proof/test acceptance across 720 units; global Batch 16A–16F semantic-vacuity, identity, chronology and reverse traceability; U-056/U-076/U-078/U-083/U-096/U-177, U-299 and s 6A source/commencement holds; independent qualified South African legal review. Project remains **IN PROGRESS — NOT COMPLETE**.
 
-## 2 January 2027 — U-298 section 18(1)(b) offence-victim relationship identity — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-298 section 18(1)(b) offence-victim relationship identity — ACCEPTED; exact-head full CI [53297161329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297161329) passed.
 
 The s 18(1)(b) other-offence class previously carried only an uncorrelated proposition that the offence was against a person in a domestic relationship. U-298 adds an offence-victim identity and requires it to be one of the parties in the DVA relationship carried by complainant evidence. For child-in-care complainants, the primary complainant/respondent pair is used, not the child's identity. Positive tests cover both relationship parties and child-in-care evidence; a negative test rejects an unrelated third-party victim. U-096's authorisation-scope question remains untouched.
 
 Source: `source/dva-section1-domestic-relationship-section18-offence-victim-link-2027-01-02.md`. Exact-head full CI pending; do not accept until executable model inventory passes.
 
-## 2 January 2027 — U-297 all seven functionary routes through s 18B(3) — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-297 all seven functionary routes through s 18B(3) — ACCEPTED; exact-head full CI [53296897363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296897363) passed.
 
 Added positive end-to-end s 18B(3) consumer regressions for the five remaining DVA functionary routes: medical practitioner, social worker, public-health-establishment official, care giver and s 2A(1)-designated person. Existing health-care-personnel and U-293 educator consumer tests complete the seven-route positive matrix. The “any other person” route remains separate; external qualifications/directive designations remain opaque.
 
@@ -38,27 +38,27 @@ Source: `source/dva-section1-functionary-seven-route-s18b-consumer-2027-01-02.md
 
 **Project status: IN PROGRESS — NOT COMPLETE.** Green CI proves the encoded model and acceptance gates, not the correctness of unresolved statutory interpretations or external facts.
 
-## U-295 proof repair — 2 January 2027 — IMPLEMENTED; CI PENDING
+## U-295 proof repair — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 Exact-head run 53295806078 exposed tuple projections that needed updating after the response gained a respondent-identity conjunct, plus missing unfolding of the relationship fixture in three positive regression proofs. Updated the extraction theorem projections and simp sets; no statutory predicate was weakened. Fresh exact-head full CI pending.
 
-## U-294 proof repair — 2 January 2027 — IMPLEMENTED; CI PENDING
+## U-294 proof repair — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 Exact-head run 53295586128 passed the 406-target formalisation build but failed executable model inventory at two positive section 9 examples because their simp sets did not unfold the new relationship evidence fixture. Both proof scripts now explicitly unfold DVASection1DomesticRelationshipEstablished and s9DomesticRelationshipEvidence. No qualification condition was relaxed. Fresh exact-head full CI pending.
 
-## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 The s 8(5)(d) prior-harm assessment previously had no respondent identity or section 1 domestic-relationship evidence, and the breach-response wrapper could not bind its context to the respondent in the warrant handover. U-295 adds same-pair typed relationship evidence to the harm-assessment record, requires the DVA six-route relationship predicate, and binds its respondent to the handover respondent. Negative regressions reject a substituted respondent and a detached assessment. All four s 8(5) factors remain required.
 
 Source: `source/dva-section1-domestic-relationship-section8-prior-harm-link-2027-01-02.md`. Exact-head full CI pending; do not accept before executable model inventory passes.
 
-## 2 January 2027 — U-294 section 9 domestic-relationship target binding — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-294 section 9 domestic-relationship target binding — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 The s 9(2)(a) threat-target and s 9(2)(b) best-interests-subject branches for a “person in the domestic relationship” previously accepted complainant identity alone, with no DVA-defined relationship evidence. U-294 now requires typed relationship evidence matching the same complainant/respondent pair and satisfying the six-route DVA relationship predicate. Positive fixtures were migrated; negative regressions reject absent evidence and respondent substitution. Respondent-self, related-person and other-person alternatives remain distinct.
 
 Source: `source/dva-section1-domestic-relationship-section9-target-link-2027-01-02.md`. Exact-head full CI pending; do not accept before executable model inventory passes.
 
-## 2 January 2027 — U-293 educator route through functionary and s 18B(3) — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-293 educator route through functionary and s 18B(3) — ACCEPTED; exact-head full CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006) passed.
 
 The DVA educator definition is a constituent route of the seven-route functionary definition. The existing generic functionary and s 18B(3) consumer bridges did not have an educator-specific end-to-end regression. Added positive functionary educator evidence, wrong-person rejection, positive s 18B(3) educator-failure evidence, and negative s 18B(3) regressions for nested identity substitution and failed school qualification. No external education enactment content is imported.
 
