@@ -5,7 +5,7 @@
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 42/52 accepted; 10/52 open**.
+- A5 candidate terms: **52/52 inventoried; 43/52 accepted; 9/52 open**.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
@@ -27,6 +27,7 @@
 - U-356: all 108 “respondent” hits classified across 17 operative sections, with primary-source and consumer/role crosswalk; bounded A5 term closure accepted.
 - U-357: all 88 “protection order” hits classified: 8 TOC, 79 operative DVA and 1 Schedule/Laws Amended; s 5/s 6 context and order identity preserved; bounded A5 term closure accepted.
 - U-358: all 74 “domestic violence” hits classified by statutory context, distinguishing 32 operative concept uses from preamble, headings, metadata and Act-title references; bounded A5 term closure accepted.
+- U-359: all 67 “prescribed” literal hits reconciled to the 72-site master use inventory, with event/matter identity joins and s 19 non-consumer dispositions; bounded A5 term closure accepted.
 - Legal/source holds U-056, U-076, U-078, U-083, U-096, U-177 and U-299, s 6A/commencement questions, and independent qualified South African legal review remain outstanding.
 
 The exact acceptance denominators are separate; they must not be added into a single completion percentage. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` and `docs/ACTIVE_EXECUTION_HANDOFF.md` for the controlling task queue and resume instructions.
