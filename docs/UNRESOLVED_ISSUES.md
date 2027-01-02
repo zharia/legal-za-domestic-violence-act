@@ -1,3 +1,27 @@
+## U-299 — section 6(3)(b) witness and “domestic relationship” definition scope — OPEN
+
+Section 1 defines “domestic relationship” as a relationship between a complainant and respondent. Section 6(3)(b) permits a request by a witness who is in a domestic relationship with the respondent. The scope of the defined term when the requester is a witness distinct from the complainant is unresolved. The current model represents the requester as the complainant party in typed relationship evidence; this is provisional, not a legal determination.
+
+**Required:** qualified South African legal interpretation of the witness wording in its s 6 context. If the witness can be a distinct person, revise the model without falsely assigning complainant status. Do not close this issue by compilation.
+
+Source: `source/dva-section6-3-b-witness-domestic-relationship-definition-scope-hold-2027-01-02.md`.
+
+## 2 January 2027 — U-292 to U-298 technical closures; U-299 legal hold
+
+U-292 Director-General: 13/13 literal occurrences classified; exact-head CI [53294934071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53294934071) passed.
+
+U-293/U-297 functionary consumer: all seven section 1 functionary routes now have positive end-to-end s 18B(3) coverage; U-293 educator-specific and U-297 five remaining route regressions passed exact-head CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006) and [53296897363](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296897363).
+
+U-294/U-295 domestic relationship: s 9(2)(a)–(b) and s 8(5)(d) now bind same-party typed DVA relationship evidence; combined full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
+
+U-298 s 18(1)(b): offence-victim identity is bound to one of the DVA relationship parties; child-in-care cases use the primary complainant/respondent pair. Exact-head CI [53297161329](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297161329) passed.
+
+U-299 remains OPEN: the statutory scope of “a witness who is in a domestic relationship with the respondent” in s 6(3)(b) requires qualified legal interpretation. Current formalisation is not treated as a final legal determination.
+
+**Quantified boundary:** Director-General 13/13 and domestic relationship 10/10 literal hits classified; functionary consumer 7/7 routes exercised through s 18B(3). The global A5 per-use acceptance numerator is not asserted. 52/52 candidate inventory, 72/72 prescribed-use inventory, 184/184 detailed section 1 source-unit mapping, 185/185 structural section 1 hierarchy, 720/720 whole-Act source-path mappings and 93/93 ActRule batch acceptance remain the accepted bounded inventories.
+
+**Still open:** exhaustive A5/U-157 per-occurrence consumer/proof/test/reverse-declaration closure; Stage 1 semantic/version/proof/test acceptance across 720 units; global Batch 16A–16F semantic-vacuity, identity, chronology and reverse traceability; U-056/U-076/U-078/U-083/U-096/U-177, U-299 and s 6A source/commencement holds; independent qualified South African legal review. Project remains **IN PROGRESS — NOT COMPLETE**.
+
 ## 2 January 2027 — current accepted state after U-292 to U-295
 
 **Latest implementation/repair head:** `ad3a661665543c206e50ba93875432bdb2239330`. Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all stages, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full 406-target Lean build and executable model inventory.
