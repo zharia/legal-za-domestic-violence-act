@@ -2,7 +2,7 @@
 
 U-238 adds three regression witnesses distinguishing the s 11(2)(a) identity-publication restriction from the conditional s 11(2)(b) court-direction route. The tests establish no-direction/no-extra-court-gate, no-publication/no-identity-breach, and identity restriction independent of a court direction. Existing compliance predicates are unchanged. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`.
 
-Implementation head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running at checkpoint time. U-238 is pending. The s 11(2) commencement interval and U-096 remain open; this technical regression is not a resolution of that hold. The other statutory interpretation/commencement holds, global Batch 16A–16F, A5/U-157 and independent qualified South African legal review remain open.
+Implementation head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) completed successfully, including executable model inventory. U-238 is accepted for this bounded regression. The s 11(2) commencement interval and U-096 remain open; this technical regression is not a resolution of that hold. The other statutory interpretation/commencement holds, global Batch 16A–16F, A5/U-157 and independent qualified South African legal review remain open.
 
 ## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
 
