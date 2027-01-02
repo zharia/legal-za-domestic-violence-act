@@ -124,6 +124,7 @@ import DVAActOnly.Section13FeeBeneficiaryDefinitionLink
 import DVAActOnly.Section13SharedResidenceEndToEnd
 import DVAActOnly.Section13Section6LifecycleJoin
 import DVAActOnly.Section13Section5LifecycleJoin
+import DVAActOnly.Section13OrdinaryServicePrescribedLifecycleSweep
 import DVAActOnly.Section13ResidenceDefinitionLink
 import DVAActOnly.Section14LegalRepresentation
 import DVAActOnly.Section7AdditionalConditions
@@ -2716,6 +2717,54 @@ theorem act_only_core_s13_s6_complainant_ordinary_service_requires_prescribed_ma
       f h hCopyImmediate,
     dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evidence
       f h hWarrantImmediate⟩
+
+
+theorem act_only_core_s13_s6_respondent_ordinary_service_requires_prescribed_manner_evidence
+    (f : DVASection13Section6RespondentOrdinaryPrescribedLifecycleFacts)
+    (h : DVASection13Section6RespondentOrdinaryPrescribedLifecycleCompliant f)
+    (hImmediate : f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    f.prescribedFacts.prescribedMannerEvidence.useSite = .section13OrdinaryServiceManner ∧
+      f.prescribedFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.prescribedFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.documentIdentity :=
+  dva_s13_s6_respondent_ordinary_requires_prescribed_manner_evidence f h hImmediate
+
+theorem act_only_core_s13_s5_respondent_ordinary_service_requires_prescribed_manner_evidence
+    (f : DVASection13Section5RespondentOrdinaryPrescribedLifecycleFacts)
+    (h : DVASection13Section5RespondentOrdinaryPrescribedLifecycleCompliant f)
+    (hImmediate : f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    f.prescribedFacts.prescribedMannerEvidence.useSite = .section13OrdinaryServiceManner ∧
+      f.prescribedFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.prescribedFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.documentIdentity :=
+  dva_s13_s5_respondent_ordinary_requires_prescribed_manner_evidence f h hImmediate
+
+theorem act_only_core_s13_s5_no_order_notice_requires_prescribed_manner_evidence
+    (f : DVASection13Section5NoOrderNoticePrescribedLifecycleFacts)
+    (h : DVASection13Section5NoOrderNoticePrescribedLifecycleCompliant f)
+    (hDirected : f.lifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hImmediate : f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    f.prescribedFacts.prescribedMannerEvidence.useSite = .section13OrdinaryServiceManner ∧
+      f.prescribedFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.prescribedFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.ordinaryServiceFacts.serviceFacts.documentIdentity :=
+  dva_s13_s5_no_order_notice_requires_prescribed_manner_evidence f h hDirected hImmediate
+
+theorem act_only_core_s13_s5_no_order_application_packet_requires_prescribed_manner_evidence
+    (f : DVASection13Section5NoOrderApplicationPacketPrescribedLifecycleFacts)
+    (h : DVASection13Section5NoOrderApplicationPacketPrescribedLifecycleCompliant f)
+    (hDirected : f.lifecycleFacts.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hImmediate : f.lifecycleFacts.applicationPacketServiceFacts.serviceFacts.serviceEffectedImmediately) :
+    f.prescribedFacts.prescribedMannerEvidence.useSite = .section13OrdinaryServiceManner ∧
+      f.prescribedFacts.prescribedMannerEvidence.eventIdentity =
+        f.lifecycleFacts.applicationPacketServiceFacts.serviceFacts.serviceEventIdentity ∧
+      f.prescribedFacts.prescribedMannerEvidence.matterIdentity =
+        f.lifecycleFacts.applicationPacketServiceFacts.serviceFacts.documentIdentity :=
+  dva_s13_s5_no_order_application_packet_requires_prescribed_manner_evidence
+    f h hDirected hImmediate
 
 
 theorem act_only_core_s13_1_b_shared_residence_definition_link_requires_positive_event_identity
