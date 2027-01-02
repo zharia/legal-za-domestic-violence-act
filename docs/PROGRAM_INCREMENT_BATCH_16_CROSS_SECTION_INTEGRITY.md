@@ -1,3 +1,17 @@
+## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
+
+**Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
+
+Additional positive satisfiability witnesses now complement the U-233/U-234 extraction and negative regressions:
+- U-233 `u233PositiveFixture` proves the s 5(2) interim-order lifecycle and s 13(1)(a) ordinary-service record can be satisfied with the same sheriff identity/route, respondent, order document and event. Exact-head CI [53221398693](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221398693) passed.
+- U-234 `u234PositiveFixture` proves the triggered s 5(4)(a) clerk-service and s 13(1)(a) record can be satisfied with the same notice, respondent, event and DVA clerk facts. Exact-head CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed.
+
+U-231–U-234 remain accepted. The A5/U-157 clarification also stands: the 52-term candidate inventory, source-first dispositions, 185-node section 1 source map and 72/72 prescribed-use slice are accepted bounded outputs; exhaustive per-use definition-consumer, proof/test, source-version and reverse declaration mapping remains open. See `source/a5-section1-service-actor-definition-consumer-reconciliation-2027-01-02.md`.
+
+Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F, U-157, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231–U-234 accepted; Section 13 ordinary/shared/alternative service lifecycle integrity
 
 **Latest accepted code head:** `30c2caa18b7ec101d3779429d951faeffcc8a7c2`; exact-head full CI [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) passed all gates, including the executable model inventory. U-231 [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), U-232 [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882), and U-233 [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) also passed exact-head CI. U-231–U-234 are accepted bounded corrections.
