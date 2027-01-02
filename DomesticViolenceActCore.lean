@@ -987,6 +987,15 @@ theorem act_only_core_s5b8_provider_register_requires_qualified_entries
       DVASection5BProviderRegisterEntryQualifies entry :=
   fun entry hEntry => (h.2.2.1 entry hEntry).1
 
+theorem act_only_core_s5b8_provider_register_entry_supports_every_DVA_court
+    (entry : DVASection5BProviderRegisterEntryFacts)
+    (h : DVASection5BProviderRegisterEntryQualifies entry)
+    (courtFacts : DVASection1CourtFacts)
+    (hCourt : DVASection1CourtQualifies courtFacts) :
+    entry.canProvideInformationToCourt courtFacts :=
+  dva_s5b8_register_entry_requires_information_for_every_DVA_court
+    entry h courtFacts hCourt
+
 theorem act_only_core_s5b8_provider_register_includes_every_eligible_provider
     (f : DVASection5BProviderRegisterFacts)
     (h : DVASection5BProviderRegisterQualifies f)
