@@ -1,4 +1,15 @@
-# Execution update — 2 January 2027, 16:57 SAST
+# Execution update — 2 January 2027, 17:19 SAST
+
+**Current main:** `54b7ca35bf31a6980b8e2a65d80adec315ac442d`  
+**Exact-head full CI:** [53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997) — passed, including full Lean build and executable model inventory.
+
+## U-340 — capture nine-occurrence disposition — bounded mapping accepted; U-082 remains open
+
+U-340 assigns all nine located “capture” occurrences to the s 1 definition and the operative s 4, s 4A, s 5 and s 6 consumer families. The existing typed model uses `CaptureQualification`, `IsDvaCapture` and document-specific `DvaCaptureEventEvidence`; section-specific wrappers preserve the statutory event, responsible clerk, document identity and conditional trigger. The definition's manner and format requirements remain cumulative. No universal capture duty or s 6A commencement/operability fact is inferred.
+
+Source record: `source/a5-u340-capture-nine-occurrence-disposition-2027-01-02.md`. The current main head `54b7ca35bf31a6980b8e2a65d80adec315ac442d` passed exact-head full CI [53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997), including the executable model inventory. This accepts the bounded occurrence map only; the A5 “capture” term remains open under U-082 for complete document-universe/omission-duplication assurance, provenance and s 6A repository/directive establishment/availability evidence. A5 remains **27/52 accepted; 25/52 open**.
+
+# Previous execution update — 2 January 2027, 16:57 SAST
 
 **Latest verified code head:** `161507c27fd289a2d46d2dc7d98b732e8e03bae7`  
 **Exact-head full CI:** [53313680974](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53313680974) — **passed**, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.  
