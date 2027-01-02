@@ -1,3 +1,12 @@
+## U-301 — 2 January 2027 — Minister ten-occurrence A5 disposition
+
+**Status:** source-first occurrence classification complete; documentation-synchronised CI pending.  
+**Source record:** `source/a5-minister-ten-occurrence-disposition-2027-01-02.md`.
+
+The current consolidated Act transcription contains exactly ten literal occurrences of “Minister” at lines 456, 629, 1206, 1715, 1956, 2008, 2070, 2087, 2122 and 2127. The first is the s 1 definition; the other nine are operative occurrences across ss 2A(1), 5B(9), 9(3)(b)(i), 18(2), 18A(2), 19(1) opening and paragraph (e), and 19A(2)(a)–(b). Each occurrence is classified against the current consolidated text and linked to its DVA-only model consumer. The second s 19(1) occurrence is a separate subject-matter limb, not a second Minister or a separate regulation-making power. The two s 19A(2) occurrences retain distinct submission and failure-reporting duties; failure reporting does not cure late submission.
+
+**Quantification:** Minister 10/10 literal occurrences classified; 9/9 operative occurrences linked. This is one bounded term-specific result, not a global A5 acceptance numerator. Existing model code is covered by exact-head full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000), which passed the DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory at code head `3f2dc781afb837beecd9dca10f8b78e79c11e4f8`. The current documentation head must pass the same full workflow before U-301 is accepted.
+
 ## U-300 — 2 January 2027 — stale acceptance-status reconciliation
 
 Reconciled active increment headings against exact Actions evidence for U-271, U-282–U-285, U-293–U-295 and U-297–U-298. Initial failure/repair history remains intact; current acceptance labels no longer claim pending verification after successful later runs. The source record is `source/documentation-status-reconciliation-2027-01-02.md`.
