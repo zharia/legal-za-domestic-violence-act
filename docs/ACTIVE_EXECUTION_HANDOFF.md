@@ -1,3 +1,15 @@
+## 2 January 2027 — U-238 active: s 11 publication trigger independence
+
+Added three named regressions in `DVAActOnly/Section11AttendancePublication.lean`:
+- no s 11(2)(b) direction: no extra qualified-court or interests-of-justice gate;
+- no publication: no s 11(2)(a) identity-publication breach;
+- identity-revealing publication: prohibited independently of any s 11(2)(b) direction.
+
+The existing predicates are unchanged. The s 11(2) commencement interval remains unresolved; U-096 is not closed. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`.
+
+Implementation head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running when recorded. U-238 is pending. After CI acceptance, continue Batch 16F trigger/chronology audit and A5/U-157 definition-consumer reverse mapping. Do not represent this bounded test tranche as project completion.
+
+---
 ## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
 
 **Accepted code head:** `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed every gate, including executable model inventory. The declared 16-form s 1 domestic-violence inventory is now proved duplicate-free and exhaustive over the declared form type. The section 1 matrix and source record were updated; the proof's limits are explicit: it does not establish that the declared type is legally exhaustive or close every definition consumer.
