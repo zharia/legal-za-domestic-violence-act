@@ -1,3 +1,7 @@
+## U-305 — weapon fifteen-occurrence disposition — 2 January 2027
+
+U-305 classifies 15/15 literal weapon occurrences: s 1 definition (1), s 7(2) (1), ss 9(1)–(3) (12) and s 18(1) (1). The DVA-only consumer groups retain weapon-definition qualification and identity continuity through the s 7 surrender, s 9 seizure/custody/forfeiture and s 18 optional weapon-threat routes. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed; documentation-synchronised acceptance pending.
+
 ## 2 January 2027 — U-301–U-304 A5 occurrence checkpoint — ACCEPTED
 
 U-301 Minister: 10/10 literal occurrences classified, 9/9 operative uses linked. U-302 nested functionary roles: 19/19 occurrences classified across six terms, seven functionary routes represented and tested. U-303 peace officer: 14/14 literal occurrences classified, 10/10 operative uses typed. U-304 sheriff: 6/6 literal occurrences classified, with three operative section groups consuming identity-bound sheriff evidence. Documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed all gates, including executable model inventory. Source records are linked in the A5 audit and execution handoff.
