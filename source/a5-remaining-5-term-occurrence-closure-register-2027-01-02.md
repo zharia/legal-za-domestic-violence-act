@@ -4,23 +4,23 @@ U-366 completes the statutory source-use-site to consumer bijection for capture.
 
 **Capture/U-082 is accepted within the binding Act-only scope.** Actual repository establishment, directive publication/content and external operational availability are not acceptance requirements. The DVA's s 6A reference remains represented; its commencement boundary is unresolved and no date is inferred.
 
-The accepted numerator is now **49/52**, with **4/52 open**: child, clerk of the court, close relationship and harassment. The three remaining terms have 47 raw secondary-index hits; that is a discovery count, not a legal denominator.
+The accepted numerator is now **49/52**, with **3/52 open**: clerk of the court, close relationship and harassment. The three remaining terms have 47 raw secondary-index hits; that is a discovery count, not a legal denominator.
 
 # A5 U-335 — remaining 5-term per-occurrence closure register
 
 **Date:** 2 January 2027  
-**Status:** INVENTORY ACCEPTED; 4 TERM-LEVEL DISPOSITIONS REMAIN OPEN — U-366 UPDATE, 2 JANUARY 2027  
+**Status:** INVENTORY ACCEPTED; 3 TERM-LEVEL DISPOSITIONS REMAIN OPEN — U-367 UPDATE, 2 JANUARY 2027  
 **Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305 and U-338/U-344/U-345/U-346/U-347/U-348/U-349/U-350/U-351/U-352/U-353/U-354/U-355/U-356/U-357/U-358/U-359/U-360/U-361/U-362/U-363.
 
 ## Quantified position
 
 - Candidate term inventory: **52/52**.
-- Terms with a bounded, accepted per-occurrence disposition: **48/52**.
+- Terms with a bounded, accepted per-occurrence disposition: **49/52**.
 - Terms still requiring complete per-occurrence disposition: **3/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **72 raw singular exact-string hits** across the four remaining terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **47 raw singular exact-string hits** across the three remaining terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 48 terms
+## Accepted per-occurrence disposition baseline — 49 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 

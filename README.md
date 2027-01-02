@@ -1,11 +1,17 @@
+## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
+
+U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
+
+The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 advances to 49/52 accepted (94.23%); 3/52 remain open** (clerk of the court, close relationship, harassment). Exact-head CI for this documentation synchronisation is pending.
+
 ## Latest execution — 2 January 2027
 
 **HEAD:** `54906bf8cf5292f73aed5de107c8612fed430f37`; exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed.
 
-- A5 per-occurrence term dispositions: **48/52 accepted; 4/52 open**.
+- A5 per-occurrence term dispositions: **49/52 accepted; 3/52 open**.
 - U-366 accepts the capture source-use-site/consumer bijection: 17 statutory source-use-site classes map exactly to 17 consumer kinds, with completeness, uniqueness and reverse-coverage proofs.
 - U-082 Act-only formalisation accepted. The s 6A commencement boundary remains unresolved; actual repository/directive operation is outside the project scope and acceptance denominator.
-- Remaining A5 terms: child, clerk of the court, close relationship and harassment.
+- Remaining A5 terms: clerk of the court, close relationship and harassment.
 - Whole-Act Batch 16A–16F global sweeps remain **0/6 accepted**; U-157 reverse acceptance and independent qualified South African legal review remain outstanding.
 - The legal subject remains the current DVA text only. See `docs/DVA_SCOPE_MANDATE.md` and the quantified ledger.
 
@@ -20,7 +26,7 @@
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340/U-366: nine “capture” occurrences mapped to 17 statutory source-use-site classes and 17 consumer kinds; U-082 accepted within Act-only scope. s 6A commencement remains unresolved.
-- U-341: 25 singular “child” hits plus four “children” inflection matches classified; primary-source/effective-interval and per-use acceptance remain open.
+- U-341/U-364/U-367: child locators reconciled to 19 statutory source-use-site classes, active consumers and proof/test anchors; s 1 commencement interval remains separately unresolved.
 - U-342: 31 “clerk of the court” occurrences mapped to DVA-only consumer families; role inventory has duplicate-free and exhaustive proofs; exact-head CI passed.
 - U-343: all four “close relationship” hits mapped to the definition, domestic-relationship and related-person contexts; U-083 remains open.
 - U-344: the single “disclose by means of an electronic communications service” parent occurrence and all three child routes reconciled to the active DVA-only model; bounded A5 term closure accepted.

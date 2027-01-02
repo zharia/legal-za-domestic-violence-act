@@ -1,3 +1,9 @@
+## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
+
+U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
+
+The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 advances to 49/52 accepted (94.23%); 3/52 remain open** (clerk of the court, close relationship, harassment). Exact-head CI for this documentation synchronisation is pending.
+
 # Current execution checkpoint — 2 January 2027, after U-366
 
 **HEAD:** `882e2357faabb08d09ecd1857c3f31ffe7da05be`; exact-head full CI for the preceding implementation head [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed. This commit synchronises documentation only; its own exact-head CI must be checked before treating the documentation head as verified.
@@ -12,7 +18,7 @@
 
 **Controlling status:** `docs/EXECUTION_STATUS_2027-01-02.md`. Repository HEAD `aa26272d8843361c6124fa6745c2504a67fd2f72`; exact-head full CI [53327152110](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53327152110) passed all gates, including full Lean build and executable model inventory.
 
-**Current A5:** 48/52 accepted (92.31%); 4/52 remain open. The residual secondary index records 72 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed mapping 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, named interpretation/commencement holds and independent qualified South African legal review remain open.
+**Current A5:** 49/52 accepted (94.23%); 3/52 remain open. The residual secondary index records 47 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed mapping 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, named interpretation/commencement holds and independent qualified South African legal review remain open.
 
 > This checkpoint supersedes older progress headers below. Historical entries are retained for audit chronology and must not be read as current status.
 

@@ -1,8 +1,14 @@
+## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
+
+U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
+
+The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 advances to 49/52 accepted (94.23%); 3/52 remain open** (clerk of the court, close relationship, harassment). Exact-head CI for this documentation synchronisation is pending.
+
 ## Current checkpoint — U-366 accepted — 2 January 2027
 
 Implementation HEAD `54906bf8cf5292f73aed5de107c8612fed430f37`; exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed. U-366 completes the capture statutory source-use-site/consumer bijection (17/17), including completeness, uniqueness, exact mapping and reverse coverage. U-082 and the A5 capture term are accepted within the Act-only corpus.
 
-A5 is **48/52 accepted; 4/52 open**: child, clerk of the court, close relationship, harassment. External repository/directive operation is excluded from the acceptance denominator; s 6A commencement remains an unresolved statutory boundary. Whole-Act Batch 16A–16F remains 0/6 globally accepted; U-157, named statutory interpretation holds and independent legal review remain outstanding.
+A5 is **49/52 accepted; 3/52 open**: clerk of the court, close relationship, harassment. External repository/directive operation is excluded from the acceptance denominator; s 6A commencement remains an unresolved statutory boundary. Whole-Act Batch 16A–16F remains 0/6 globally accepted; U-157, named statutory interpretation holds and independent legal review remain outstanding.
 
 
 

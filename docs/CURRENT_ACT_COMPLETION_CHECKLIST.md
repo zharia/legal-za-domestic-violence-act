@@ -1,3 +1,9 @@
+## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
+
+U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
+
+The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 advances to 49/52 accepted (94.23%); 3/52 remain open** (clerk of the court, close relationship, harassment). Exact-head CI for this documentation synchronisation is pending.
+
 ## U-366 current update — 2 January 2027
 
 Capture/U-082 is accepted within the Act-only corpus. The 17 statutory source-use-site classes map exactly to the 17 consumer kinds; Lean proves constructor completeness, uniqueness, identifier uniqueness, exact mapping and reverse consumer coverage. Exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed at implementation head `54906bf8cf5292f73aed5de107c8612fed430f37`.

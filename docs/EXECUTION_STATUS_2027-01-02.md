@@ -1,3 +1,9 @@
+## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
+
+U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
+
+The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 advances to 49/52 accepted (94.23%); 3/52 remain open** (clerk of the court, close relationship, harassment). Exact-head CI for this documentation synchronisation is pending.
+
 ## U-366 — capture source-use-site bijection accepted — 2 January 2027
 
 **Implementation HEAD:** `54906bf8cf5292f73aed5de107c8612fed430f37`  
@@ -5,7 +11,7 @@
 
 U-366 adds a 17-entry statutory source-use-site inventory, a total map to the existing 17 consumer kinds, uniqueness/completeness proofs, exact mapped-list equality, reverse consumer coverage, active-core projections and executable inventory output. Existing ss 4, 4A, 5 and 6 lifecycle modules and regressions remain in force.
 
-**U-082 Act-only formalisation: ACCEPTED.** A5 advances to **48/52 (92.31%)**, with **4/52 open** (child, clerk of the court, close relationship, harassment). Actual repository/directive establishment and availability are excluded by the binding Act-only scope; s 6A commencement remains a separate unresolved statutory boundary. Independent legal review remains a whole-project release gate.
+**U-082 Act-only formalisation: ACCEPTED.** A5 advances to **49/52 (94.23%)**, with **4/52 open** (child, clerk of the court, close relationship, harassment). Actual repository/directive establishment and availability are excluded by the binding Act-only scope; s 6A commencement remains a separate unresolved statutory boundary. Independent legal review remains a whole-project release gate.
 
 
 
@@ -40,8 +46,8 @@ U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B
 | Workstream | Accepted / inventoried | Outstanding | Interpretation |
 |---|---:|---:|---|
 | A5 candidate terms | 52/52 inventoried | 0 inventory gaps | Inventory complete; disposition is a separate gate. |
-| A5 per-occurrence term dispositions | **48/52 (92.31%)** | **4/52 (7.69%)** | Five terms remain open; see the canonical five-term register. |
-| A5 residual secondary-index hits | 72 raw hits | Not an acceptance denominator | Discovery count only; terms can overlap and non-operative matches exist. |
+| A5 per-occurrence term dispositions | **48/52 (92.31%)** | **3/52 (5.77%)** | Five terms remain open; see the canonical five-term register. |
+| A5 residual secondary-index hits | 47 raw hits | Not an acceptance denominator | Discovery count only; terms can overlap and non-operative matches exist. |
 | Prescribed-use inventory | 72/72 | 0 inventory gaps | Consumer/proof/reverse-traceability assurance remains part of the wider work. |
 | Section 1 detailed source-unit mapping | 184/184 | 0 mapping gaps | Mapping does not itself prove every semantic consumer. |
 | Section 1 structural mapping | 185/185 | 0 mapping gaps | Structural completeness is not semantic acceptance. |
@@ -49,7 +55,7 @@ U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B
 | ActRule inventory | 93/93 | 0 inventory gaps | The inventory count must not be described as a complete independent legal review. |
 | Batch 16 global assurance | 0/6 packages globally accepted | 6 packages | Existing bounded fixes do not constitute a completed global sweep. |
 
-The 48/52 A5 accepted count is taken from the current canonical register, which explicitly lists 47 accepted terms and five outstanding terms. The 81 raw hits are the secondary-index locator total for those five terms; do not treat 81 as the legal occurrence denominator.
+The 49/52 A5 accepted count is taken from the current canonical register, which explicitly lists 47 accepted terms and five outstanding terms. The 81 raw hits are the secondary-index locator total for those five terms; do not treat 81 as the legal occurrence denominator.
 
 ## 2. Remaining A5 closure queue
 
