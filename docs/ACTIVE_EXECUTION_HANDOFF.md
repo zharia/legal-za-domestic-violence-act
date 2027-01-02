@@ -7,7 +7,7 @@ Added three named regressions in `DVAActOnly/Section11AttendancePublication.lean
 
 The existing predicates are unchanged. The s 11(2) commencement interval remains unresolved; U-096 is not closed. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`.
 
-Implementation head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running when recorded. U-238 is pending. After CI acceptance, continue Batch 16F trigger/chronology audit and A5/U-157 definition-consumer reverse mapping. Do not represent this bounded test tranche as project completion.
+Implementation head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) completed successfully, including executable model inventory. U-238 is accepted for this bounded regression. Continue Batch 16F trigger/chronology audit and A5/U-157 definition-consumer reverse mapping. Do not represent this bounded test tranche as project completion.
 
 ---
 ## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
