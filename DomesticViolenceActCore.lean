@@ -133,6 +133,7 @@ import DVAActOnly.Section7OtherRemedies
 import DVAActOnly.Section7SubstanceAbuseEnquiry
 import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
+import DVAActOnly.DomesticViolenceSourceUnits
 import DVAActOnly.EconomicAbuse
 import DVAActOnly.SexualAbuse
 import DVAActOnly.EmotionalVerbalPsychologicalAbuse
@@ -207,6 +208,21 @@ theorem act_only_core_reporting_liability_inventory :
 theorem act_only_core_s1_domestic_violence_form_inventory :
     dvaSection1DomesticViolenceForms.length = 16 :=
   dva_s1_domestic_violence_has_sixteen_forms
+
+theorem act_only_core_s1_domestic_violence_source_units_map_bijectively_to_forms :
+    dvaSection1DomesticViolenceForms.length = 16 ∧
+      dvaSection1DomesticViolenceSourceUnits.length = 16 ∧
+      dvaSection1DomesticViolenceForms =
+        dvaSection1DomesticViolenceSourceUnits.map
+          dvaSection1DomesticViolenceFormForSourceUnit :=
+  ⟨by decide, dva_s1_domestic_violence_source_unit_inventory_has_sixteen_entries,
+    dva_s1_domestic_violence_source_units_are_exact_form_image⟩
+
+theorem act_only_core_s1_unauthorised_entry_nested_source_units_preserve_premises :
+    dvaSection1UnauthorisedEntryPremisesKinds =
+      dvaSection1UnauthorisedEntrySourceUnits.flatMap
+        dvaSection1UnauthorisedEntryPremisesForSourceUnit :=
+  dva_s1_unauthorised_entry_source_units_are_exact_premises_image
 
 theorem act_only_core_s1_third_party_actor_nexus_inventory :
     dvaSection1ThirdPartyActorNexusRoutes.length = 3 :=
