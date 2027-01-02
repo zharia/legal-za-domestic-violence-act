@@ -81,7 +81,7 @@ example : DVASection1CareGiverQualifies
         impairment := .sensory
         limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } } }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } } }
       takesResponsibilityForMeetingDailyNeeds := False
       isInSubstantialContact := True } := by
   simp [DVASection1CareGiverQualifies,
