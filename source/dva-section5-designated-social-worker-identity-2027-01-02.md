@@ -25,7 +25,7 @@ Introduced `DVASection5DesignatedSocialWorkerQualificationFacts` with `personIde
 
 Both external qualification standards remain uninterpreted; only their common subject identity is joined.
 
-Added `dva_s5_1a_b_designated_social_worker_qualification_is_same_person` and `dva_s5_1a_b_designated_social_worker_DVA_registration_is_same_person`, extracting both identity equalities from the complete section 5(1A)(b) predicate. `DomesticViolenceActCore.lean` exposes both joins through `act_only_core_s5_1a_b_designated_social_worker_requires_same_person_for_s17_and_s47`.
+Added `dva_s5_1a_b_designated_social_worker_qualification_is_same_person` and `dva_s5_1a_b_designated_social_worker_DVA_registration_is_same_person`, extracting both identity equalities from the complete section 5(1A)(b) predicate. `DomesticViolenceActCore.lean` exposes both joins through `act_only_core_s5_1a_b_designated_social_worker_requires_same_person_for_s17_and_s47`. The core-projection commit `ed91162c53477526a14586e59f8a610ff9b90b3d` passed exact-head full CI [53250348734](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250348734).
 
 ## Regression evidence
 
