@@ -2131,6 +2131,22 @@ theorem act_only_core_s1_capture_statutory_use_site_ids_are_nodup :
     dvaSection1CaptureStatutoryUseSiteIds.Nodup :=
   dva_s1_capture_statutory_use_site_ids_are_nodup
 
+theorem act_only_core_s1_capture_statutory_use_site_inventory_is_complete
+    (site : DVASection1CaptureStatutoryUseSite) :
+    site ∈ dvaSection1CaptureStatutoryUseSites :=
+  dva_s1_capture_statutory_use_site_is_in_inventory site
+
+theorem act_only_core_s1_capture_statutory_use_site_consumer_kinds_are_nodup :
+    dvaSection1CaptureStatutoryUseSiteConsumerKinds.Nodup :=
+  dva_s1_capture_statutory_use_site_consumer_kinds_are_nodup
+
+theorem act_only_core_s1_capture_every_consumer_has_source_use_site
+    (kind : DVASection1CaptureConsumerKind) :
+    kind ∈ dvaSection1CaptureStatutoryUseSiteConsumerKinds :=
+  dva_s1_capture_every_consumer_has_source_use_site kind
+
+
+
 theorem act_only_core_s1_capture_consumer_binds_same_clerk_document_and_capture
     (f : DVASection1CaptureConsumerFacts)
     (h : DVASection1CaptureConsumerLinked f) :

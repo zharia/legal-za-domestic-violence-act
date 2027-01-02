@@ -184,6 +184,22 @@ theorem dva_s1_capture_statutory_use_site_consumer_map_is_exact :
 theorem dva_s1_capture_statutory_use_site_ids_are_nodup :
     dvaSection1CaptureStatutoryUseSiteIds.Nodup := by decide
 
+theorem dva_s1_capture_statutory_use_site_is_in_inventory
+    (site : DVASection1CaptureStatutoryUseSite) :
+    site ∈ dvaSection1CaptureStatutoryUseSites := by
+  cases site <;> decide
+
+theorem dva_s1_capture_statutory_use_site_consumer_kinds_are_nodup :
+    dvaSection1CaptureStatutoryUseSiteConsumerKinds.Nodup := by
+  rw [dva_s1_capture_statutory_use_site_consumer_map_is_exact]
+  exact dva_s1_capture_consumer_kinds_are_nodup
+
+theorem dva_s1_capture_every_consumer_has_source_use_site
+    (kind : DVASection1CaptureConsumerKind) :
+    kind ∈ dvaSection1CaptureStatutoryUseSiteConsumerKinds := by
+  rw [dva_s1_capture_statutory_use_site_consumer_map_is_exact]
+  exact dva_s1_capture_consumer_kind_is_in_inventory kind
+
 structure DVASection1CaptureConsumerFacts where
   consumerKind : DVASection1CaptureConsumerKind
   documentIdentity : Nat
