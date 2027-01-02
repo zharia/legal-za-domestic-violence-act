@@ -1,3 +1,11 @@
+## U-157 / A5 status clarification — 2 January 2027
+
+The 52 section 1 definition candidates have been inventoried and given source-first, candidate-level dispositions; the 185-node section 1 source hierarchy is mapped; and the 72/72 prescribed-use slice is operationally joined. These are accepted bounded outputs, **not proof that every definition has every active consumer linked**. The section 1 coverage matrix correctly remains marked **A5 PARTIAL**. The remaining U-002/U-157 work is exhaustive per-use consumer reconciliation for the definition units, active DVA-only predicate/proof/test mapping, source/version disposition and reverse declaration-to-source coverage, together with global cross-section semantic-vacuity/identity assurance.
+
+A new bounded service-actor consumer tranche is recorded in `source/a5-section1-service-actor-definition-consumer-reconciliation-2027-01-02.md`: the clerk, sheriff and peace-officer service routes are reconciled across ss 5, 6 and 13 (U-232–U-234). This does **not** close A5 or U-157 globally.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231–U-234 accepted; Section 13 ordinary/shared/alternative service lifecycle integrity
 
 **Latest accepted code head:** `30c2caa18b7ec101d3779429d951faeffcc8a7c2`; exact-head full CI [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) passed all gates, including the executable model inventory. U-231 [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), U-232 [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882), and U-233 [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) also passed exact-head CI. U-231–U-234 are accepted bounded corrections.
@@ -138,7 +146,8 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 ## Accepted programme work
 
 - [x] AR-001–AR-093: all ten source/semantic batches accepted with per-unit source/model/test and reverse-traceability matrices.
-- [x] A5: all 52 section 1 definition candidates scanned and dispositioned; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
+- [x] A5 bounded inventory: 52 section 1 definition candidates inventoried with source-first candidate dispositions; 185 section 1 source units mapped; 72/72 prescribed-use sites joined; 46-hit domestic-violence umbrella scan accepted.
+- [ ] A5/U-157 exhaustive consumer closure: every operative use of each definition linked to its active DVA-only predicate, proof/test and source/version record, with reverse declaration-to-source coverage. Candidate inventory and prescribed-use closure are not full consumer closure.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
 - [x] Batch 16 focused closures U-158–U-223, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
@@ -193,7 +202,7 @@ The structural 720/720 locator mapping is accepted. Remaining work is substantiv
 
 **Batch 16 focused closures:** U-180 structural inventories; U-181 conditional s 4A(9)(a) notification/forwarding event identities; U-182 conditional s 4(2) clerk-information event identity; U-183 positive s 8(3) affidavit/existing-warrant/further-warrant correlation identities on the triggered branch; and U-184 positive s 4A(8) service-event identities for both mandatory recipients. These identifiers are internal correlation metadata, not real-world identity/authentication proofs or additional statutory duties. The s 4A(8) model permits the two recipients' services to share an event token.
 
-**Accepted foundation:** AR-001–AR-093; A5's 52 definition candidates and 72 prescribed-use joins; AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
+**Accepted foundation:** AR-001–AR-093; A5's 52-term candidate inventory/source-first dispositions and 72 prescribed-use joins (bounded slices; exhaustive consumer closure remains open); AR-011–AR-030; 18 Preamble/Arrangement units; 185 section 1 source units; and 720/720 source-path mappings.
 
 **Still open:** Batch 16A–16F global actor/protected-person, order/court/proceeding, event/document chronology, statutory alternatives/conditionality, semantic-vacuity and reverse-traceability review; U-157 assurance; retained legal/commencement holds; and independent qualified South African legal review. The project remains **IN PROGRESS — NOT COMPLETE**.
 
