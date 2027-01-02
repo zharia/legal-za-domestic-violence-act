@@ -1,12 +1,20 @@
-## 2 January 2027 — U-253 communication definition parent source-unit reconciliation — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-254 controlling-behaviour parent and four illustration source units — IMPLEMENTED; VERIFICATION PENDING
+
+The section 1 controlling-behaviour parent `DVA:s1-def:L146:controlling-behaviour` and its four nested units (a)–(d) are now mapped explicitly. The parent retains the dependence OR subservience effect gateway; the four child source units map bijectively to the four enacted “includes” illustrations. Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_controlling_behaviour_source_units_map_bijectively_to_illustrations`, and Main inventory output listing all four canonical IDs. The examples remain illustrative, not mandatory; the existing predicate and positive/negative semantic tests are unchanged.
+
+Source record: `source/stage1-section1-controlling-behaviour-source-units-2027-01-02.md`. Implementation commits: `fff9f8ec`, `f9ef2b81`, `f2e23648`. Exact-head full CI pending.
+
+**Quantification:** 14/184 definition-unit nodes (7.61%) are covered by the four accepted detailed semantic tranches. U-253 adds one parent and U-254 adds five parent/child nodes under verification; if both are accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
+
+## 2 January 2027 — U-253 communication definition parent source-unit reconciliation — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
 
 The section 1 source unit `DVA:s1-def:L138:communication` is now explicitly identified in `DVAActOnly/Harassment.lean` and `Main.lean`. The existing model distinguishes the DVA's non-electronic “communication” class from the separately defined electronic-communication class and preserves the typed harassment event alternatives in paragraphs (c), (d), (h) and (i). Cross-class substitution is rejected and event identity is preserved. The residual “other means” medium is explicitly typed as `otherNonElectronicMeansOfImpartingInformationOrIdeas`, with positive and negative regressions.
 
 The definition expressly applies to harassment; it is not extended to s 7(1)(gA), whose “communication” order term remains opaque. Source record: `source/stage1-section1-communication-source-unit-2027-01-02.md`. Implementation commits: `7d779a3c`, `3eb55d64`, `6b27c2a8`, `666fbde1`. Existing model CI [52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544) passed the typed-class regressions; exact-head CI for the strengthened residual-medium classification is pending.
 
-**Quantification:** the three accepted detailed semantic tranches cover 13/184 definition-unit nodes (7.07%). U-252 and U-253 each add one definition parent under verification; if both are accepted, the explicit tranche count will be 15/184 (8.15%). This is not the global A5 accepted numerator.
+**Quantification:** the four accepted detailed semantic tranches cover 14/184 definition-unit nodes (7.61%). U-253 adds one definition parent and U-254 adds five parent/child nodes under verification; if both are accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
 
-## 2 January 2027 — U-252 coercive-behaviour parent source-unit reconciliation — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
+## 2 January 2027 — U-252 coercive-behaviour parent source-unit reconciliation — ACCEPTED
 
 The section 1 source unit `DVA:s1-def:L135:coercive-behaviour` is now explicitly identified in the active module and executable inventory. The existing DVA-only model preserves the two direction-specific routes, common compulsion/force condition and route-matched lawful-right condition. The active core exposes the two-route inventory and the no-invented-actor boundary. The form is consumed through the domestic-violence umbrella and typed complainant/respondent links in the s 4 allegation, s 5 interim-order and s 6 capture/final-order routes; a textual search miss outside s 1 is not treated as absence of typed use.
 
