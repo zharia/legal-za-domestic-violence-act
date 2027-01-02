@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-324 — domestic relationship parent and six routes
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53307041335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307041335) passed at `ba9c75296453b701308f6df7937f2e4125696b31`, including executable model inventory.  
 **Scope:** Seven detailed source units: one unnumbered parent and six numbered route units.
 
 ## Source-unit inventory
@@ -48,7 +48,7 @@ Whether “with regard to” requires broader collective consideration remains u
 - [x] Shared-residence condition confined to route (f).
 - [x] Parent/child same-child identity and under-18 boundary recorded.
 - [x] U-083 provisional interpretation and unresolved boundary retained.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53307041335.
+- [x] Documentation-synchronised exact-head full CI — CI 53307041335.
 
 **Accounting:** U-324's seven nodes are not counted in the accepted 184-node semantic or 720-unit evidence numerators until exact-head full CI passes. U-083 and all source/effective-interval and independent legal-review holds remain open.
