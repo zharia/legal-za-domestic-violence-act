@@ -6,7 +6,7 @@ Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 - Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
 - Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
 - ActRule inventory: **93/93**.
-- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **24/52**; **28/52 remain open** under U-335.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **25/52**; **27/52 remain open** under U-335.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
 - Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
 - Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
