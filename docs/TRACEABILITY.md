@@ -1,3 +1,19 @@
+## 2 January 2027 — U-279 Director-General parent source-unit mapping — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L180:director-general` maps to the existing `.justiceAndConstitutionalDevelopment` office constructor. The mapping does not identify an incumbent or import appointment/public-service law, and it keeps the defined title distinct from the separately named health and communications Director-General offices.
+
+Source record: `source/stage1-section1-director-general-source-unit-2027-01-02.md`. Implementation commit: `6879e60ab16b6b55018ef189926792fe6beba1c3`. Exact-head full CI is pending.
+
+**Quantification:** U-279 adds one parent node under verification. Accepted detailed section 1 coverage remains 142/184 (77.17%) after U-271–U-277; U-278 and U-279 would raise it to 144/184 (78.26%) after both documentation-synchronised acceptance gates. This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-278 electronic-disclosure parent and three statutory routes — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+
+The single unnumbered parent `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` maps to the three existing send, store and link route kinds. The shared qualifying-service condition is preserved; store/link routes retain their qualifying-network and view/copy/download capability requirements. The model does not invent a same-network identity condition between the service's singular “electronic communication network” wording and the separately defined storage network.
+
+Source record: `source/stage1-section1-electronic-disclosure-source-unit-2027-01-02.md`. Implementation exact-head full CI [53278148369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278148369) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+
+**Quantification:** U-278 adds one parent node under verification. Accepted detailed section 1 coverage remains 142/184 (77.17%) after U-271–U-277. If U-278's documentation-synchronised gate passes, it becomes 143/184 (77.72%).
+
 ## 2 January 2027 — U-278 electronic-disclosure parent and three statutory routes — IMPLEMENTED; VERIFICATION PENDING
 
 The single unnumbered parent `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` maps to the three existing send, store and link route kinds. The shared qualifying-service condition is preserved; store/link routes retain their qualifying-network and view/copy/download capability requirements. The model does not invent a same-network identity condition between the service's singular “electronic communication network” wording and the separately defined storage network.
