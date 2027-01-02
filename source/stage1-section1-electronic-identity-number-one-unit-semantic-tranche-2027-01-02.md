@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-331 — electronic communications identity number
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION REPAIRED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`, including executable model inventory.
 **Scope:** One unnumbered definition parent.
 
 ## Canonical source unit
@@ -26,7 +26,7 @@ The active-core projection `act_only_core_s1_electronic_identity_number_requires
 - [x] Empty technical identifier rejected.
 - [x] Positive and negative regressions added.
 - [x] Active-core projection and executable inventory updated.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53309086250.
+- [x] Documentation-synchronised exact-head full CI — CI 53309086250.
 
-**Accounting:** U-331 adds one new node to the 184-node semantic denominator only after exact-head full CI passes. It is not yet counted.
+**Acceptance:** U-331's one node is accepted at exact-head full CI 53309086250.
