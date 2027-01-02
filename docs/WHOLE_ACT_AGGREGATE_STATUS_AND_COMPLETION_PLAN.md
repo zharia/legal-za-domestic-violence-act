@@ -1,3 +1,15 @@
+## 2 January 2027 — current accepted state after U-292 to U-295
+
+**Latest implementation/repair head:** `ad3a661665543c206e50ba93875432bdb2239330`. Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all stages, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full 406-target Lean build and executable model inventory.
+
+**Accepted increments:** U-292 Director-General 13/13 literal hits classified (CI [53294934071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53294934071)); U-293 educator route functionary/s 18B(3) regressions (CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006)); U-294 s 9(2)(a)–(b) same-party domestic-relationship evidence; U-295 s 8(5)(d) same-pair prior-harm context and respondent continuity. All four bounded increments are accepted.
+
+**A5 quantified boundary:** Director-General 13/13 and domestic relationship 10/10 literal hits have bounded per-use dispositions. U-293 adds five route/consumer regression examples. The global 52-term per-use acceptance numerator is deliberately not asserted. The 52-term candidate inventory is 52/52; prescribed-use inventory 72/72; detailed section 1 definition-unit mapping 184/184; structural section 1 hierarchy 185/185; whole-Act source-path mappings 720/720; ActRule batch acceptance 93/93.
+
+**Still open:** exhaustive A5/U-157 per-occurrence consumer/proof/test/reverse-declaration closure across the 52 candidates and 184 definition units; Stage 1 semantic/version/proof/test acceptance across all 720 source units; global Batch 16A–16F semantic-vacuity, actor/protected-person, order/court/proceeding, chronology and reverse-traceability assurance; U-056/U-076/U-078/U-083/U-096/U-177 and s 6A source/commencement holds; independent qualified South African legal review.
+
+**Project status: IN PROGRESS — NOT COMPLETE.** Green CI proves the encoded model and acceptance gates, not the correctness of unresolved statutory interpretations or external facts.
+
 ## 2 January 2027 — U-290 remaining contextual and unnumbered definition source units — ACCEPTED
 
 The remaining eleven nodes are mapped: the s 1(1) interpretive lead-in; prescribed; protection order and its s 6-specific interim exclusion; related person; residence, its inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. External appointment/registration qualifications and regulation content remain opaque.
