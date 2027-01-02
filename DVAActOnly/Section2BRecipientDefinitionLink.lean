@@ -130,6 +130,7 @@ def DVASection2BRecipientDefinitionLinked
     (link : DVASection2BRecipientDefinitionLinkFacts) : Prop :=
   link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
   link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+  DVASection2BProtectedPersonEvidenceLinked link.reportFacts ∧
   (link.reportFacts.reportMadeToPermittedSection2B1Recipient →
     (link.initialRecipientFacts.reportIdentity = link.reportFacts.reportIdentity ∧
       link.procedureFacts.reportMade ∧
@@ -147,7 +148,7 @@ theorem dva_s2b_initial_recipient_uses_DVA_social_worker_or_SAPS_institution
       link.procedureFacts.reportMade ∧
       DVASection2BReportProcedureCompliant link.procedureFacts ∧
       DVASection2BInitialRecipientQualifies link.initialRecipientFacts :=
-  h.2.2.1 hInitialReport
+  h.2.2.2.1 hInitialReport
 
 theorem dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
     (link : DVASection2BRecipientDefinitionLinkFacts)
@@ -155,7 +156,7 @@ theorem dva_s2b_submission_recipient_uses_DVA_social_worker_or_SAPS_member
     (hSubmission : link.procedureFacts.reportMade) :
     link.submissionRecipientFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
       DVASection2BSubmissionRecipientQualifies link.submissionRecipientFacts :=
-  h.2.2.2 hSubmission
+  h.2.2.2.2 hSubmission
 
 theorem dva_s2b_recipient_stages_do_not_require_same_individual
     (link : DVASection2BRecipientDefinitionLinkFacts)
@@ -163,6 +164,12 @@ theorem dva_s2b_recipient_stages_do_not_require_same_individual
     link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
     link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity :=
   ⟨h.1,h.2.1⟩
+
+theorem dva_s2b_recipient_link_requires_protected_person_identity
+    (link : DVASection2BRecipientDefinitionLinkFacts)
+    (h : DVASection2BRecipientDefinitionLinked link) :
+    DVASection2BProtectedPersonEvidenceLinked link.reportFacts :=
+  h.2.2.1
 
 private def s2RecipientSocialWorker (identity : Nat) :
     DVASection1FunctionaryDetailedEvidence :=
@@ -275,7 +282,7 @@ example : DVASection2BRecipientDefinitionLinked
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
         sapsMemberEvidence := s2RecipientMember 51 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -316,7 +323,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         sapsMemberEvidence := {
           personIdentity := 52
           qualifiesAsMemberUnderReferencedDefinition := False } } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -355,7 +362,7 @@ example : DVASection2BRecipientDefinitionLinked
         recipientIdentity := 53
         socialWorkerEvidence := s2RecipientSocialWorker 53
         sapsMemberEvidence := s2RecipientMember 53 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -419,7 +426,7 @@ example : DVASection2BRecipientDefinitionLinked
         recipientIdentity := 52
         socialWorkerEvidence := s2RecipientSocialWorker 52
         sapsMemberEvidence := s2RecipientMember 52 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -484,7 +491,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
         sapsMemberEvidence := s2RecipientMember 51 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -523,7 +530,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
         sapsMemberEvidence := s2RecipientMember 51 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -563,7 +570,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
         sapsMemberEvidence := s2RecipientMember 51 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
@@ -602,7 +609,7 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         recipientIdentity := 51
         socialWorkerEvidence := s2RecipientSocialWorker 51
         sapsMemberEvidence := s2RecipientMember 51 } } := by
-  simp [DVASection2BRecipientDefinitionLinked,
+  simp [DVASection2BRecipientDefinitionLinked,DVASection2BProtectedPersonEvidenceLinked,
     DVASection2BReportProcedureCompliant,
     DVASection2BInitialRecipientQualifies,
     DVASection2BSubmissionRecipientQualifies,
