@@ -37,9 +37,9 @@ The definition was substituted in Act 14 of 2021, s 2. Section 28(1) makes the r
 | ss 2A–2B | `DVAActOnly/Reporting.lean` | Protected child status does not identify or qualify the reporter by itself; reporter, protected person and recipient remain distinct. |
 | s 4 | `DVAActOnly/Complainant.lean` and the section 4 application model | Distinguish child-in-care complainant route from s 4(4) “any child” capacity; the latter permits personal application or application by another person on the child's behalf without importing s 4(1)'s complainant test. |
 | s 5 | `DVAActOnly/Section5ChildInvestigation.lean` | Child identity and age are linked to the investigation subject only when the statutory investigation trigger is present. |
-| s 7 | `DVAActOnly/ProtectionOrders.lean` | Child age and protected-address subject identity are joined only when the child route is asserted. |
-| s 18B | `DVAActOnly/DepartmentalDirectives.lean` | Child-service class corresponds to the DVA child predicate; no individual child record is required to prove the class. |
-| s 19 | `DVAActOnly/LegalAidScope.lean` | The child recipient branch requires same-recipient age evidence; other recipient alternatives do not inherit the child test. |
+| s 7 | `DVAActOnly/Section7ChildSafeguards.lean` | Child age and protected-address subject identity are joined only when the child route is asserted. |
+| s 18B | `DVAActOnly/Section18BDirectives.lean` | Child-service class corresponds to the DVA child predicate; no individual child record is required to prove the class. |
+| s 19 | `DVAActOnly/Section19Regulations.lean` | The child recipient branch requires same-recipient age evidence; other recipient alternatives do not inherit the child test. |
 
 ## 4. Primary-source reconciliation
 
