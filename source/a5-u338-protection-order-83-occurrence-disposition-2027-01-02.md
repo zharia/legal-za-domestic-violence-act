@@ -1,4 +1,4 @@
-# A5 U-338 — protection order 83-occurrence disposition
+# A5 U-338 — protection order 88-occurrence disposition
 
 **Date:** 2 January 2027  
 **Status:** STAGED — final exact-head CI pending  
@@ -6,11 +6,11 @@
 
 ## Occurrence inventory
 
-The repository consolidated transcription records **83** raw exact-string hits: **6** front-matter/TOC hits, **76** operative DVA section hits, and **1** appended Schedule/Laws Amended hit. The TOC and Schedule hit are non-operative DVA text. The exact line-level locators, nearest subsection/paragraph marker paths, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
+The repository consolidated transcription records **88** singular/plural hits: **8** front-matter/TOC hits, **79** operative DVA section hits, and **1** appended Schedule/Laws Amended hit. The TOC and Schedule hit are non-operative DVA text. The exact line-level locators, nearest subsection/paragraph marker paths, singular/plural forms, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
 
 | DVA section | Hits | Per-use consumer/role disposition |
 |---|---:|---|
-| s 1 | 4 | Definition parent; s 5/s 6 order-source and context-sensitive qualification is accepted under the 184/184 semantic audit. |
+| s 1 | 5 | Definition parent; s 5/s 6 order-source and context-sensitive qualification is accepted under the 184/184 semantic audit. |
 | s 3 | 2 | Arrest without warrant/assistance conditions in `Section3ArrestAssistance`; order existence and peace-officer authority remain separate predicates. |
 | s 4 | 4 | Application and order issue lifecycle in `Section4Applications` and related s 4 modules. |
 | s 4A | 5 | Monitoring notice and residence conditions in `Section4AResidenceDefinitionLink` / issuance lifecycle. |
@@ -18,6 +18,7 @@ The repository consolidated transcription records **83** raw exact-string hits: 
 | s 5B | 3 | Provider-directed particulars in `Section5BDirectedParticulars`; order identity and provider direction remain distinct. |
 | s 5C | 5 | Existing/reciprocal-order inquiry, consolidation and order identity in `Section5CExistingAndReciprocalOrders`. |
 | s 6 | 14 | Final-order route in `Section5And6ProtectionOrders`; s 6 context excludes an interim s 5 order and requires the final s 6 order identity. |
+| s 6A | 2 | Integrated electronic repository's protection-order record purpose in `IntegratedElectronicRepository.lean`; no commencement inference |
 | s 7 | 7 | Prohibition/additional-condition and relief consumers; DVA court power, order source and conditional terms remain separate. |
 | s 8 | 6 | Warrant authorisation/suspension in `Section8WarrantLifecycle`; order identity is bound to the warrant facts. |
 | s 9 | 1 | Weapon seizure/custody/return in `Section9WeaponSeizure`; the order and weapon identities remain distinct. |
@@ -37,8 +38,8 @@ The section-level B1 source reconciliations are cross-referenced in `source/a5-u
 ## Acceptance gates
 
 - [x] All 83 raw hits line-indexed with nearest subsection/paragraph marker paths.
-- [x] 6 TOC and 1 Schedule/Laws Amended hits classified as non-operative DVA text.
-- [x] All 76 operative section hits assigned to a DVA section and typed consumer family.
+- [x] 8 TOC and 1 Schedule/Laws Amended hits classified as non-operative DVA text.
+- [x] All 79 operative section hits assigned to a DVA section and typed consumer family.
 - [x] s 5 interim/general context and s 6 final-order/exclusion distinction preserved.
 - [x] Same-order identity continuity retained in s 6 and s 8.
 - [ ] Exact primary-source/effective-interval verification of every line-level occurrence.
