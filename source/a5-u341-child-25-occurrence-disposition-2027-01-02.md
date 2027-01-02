@@ -6,7 +6,7 @@
 
 ## 1. Occurrence inventory
 
-The secondary consolidated-text locator records 25 exact-string occurrences:
+The secondary consolidated-text locator records 25 exact singular-string occurrences. A separate inflection scan found four additional “children” matches (29 lexical locators in total):
 
 | Context | Hits | Disposition |
 |---|---:|---|
@@ -17,8 +17,10 @@ The secondary consolidated-text locator records 25 exact-string occurrences:
 | s 4 | 4 | Child-in-care complainant extension and independent child application-capacity route; preserve the distinction between primary complainant qualification and the child applicant's own capacity. |
 | s 5 | 2 | Child-welfare investigation routes; the affected child and investigation subject must be the same child and under 18 only when the court orders the relevant investigation. |
 | s 7 | 4 | Child-related protection/address/contact routes; age evidence is conditional on the child route and identity-bound to the protected child. |
-| s 18B | 2 | Child-service class in departmental directives; class-level definition correspondence, not an individual child's case record. |
+| s 18B | 2 singular + 1 plural | Child-service class in departmental directives; the plural “affected children” in s 18B(2)(d) is also an operative child-class use and is covered by the three-topic child-class link, not a separate individual case record. |
 | s 19 | 1 | Child recipient alternative in the legal-aid scope model; recipient identity and age evidence are linked only on the child branch. |
+
+The four additional plural-form matches are: (1) the Preamble's “women and children” (non-operative context); (2) s 5(1A)(b)'s “Children's Act” (opaque external-Act reference, not a DVA-defined-term use); (3) s 7(5)(c)'s “children's court inquiry” (institutional reference, not a new child-age condition); and (4) s 18B(2)(d)'s “affected children” (operative child class, already included in the three child-related minimum topics and covered by `DVASection18BChildTopicCoverageForDVAChildClass` in `DVAActOnly/Section18BDirectives.lean`).
 
 The locator counts are discovery evidence, not an authoritative legal denominator. The current consolidated text remains a locator; each statutory context is reconciled through the primary-source section collations listed below.
 
@@ -55,11 +57,11 @@ The source notes provide section-level Gazette reconciliation. The 25 lexical hi
 
 ## 5. Acceptance and residuals
 
-- [x] All 25 located hits assigned to a DVA context or non-operative preamble category.
+- [x] All 25 singular exact-string hits and four additional plural-form matches assigned to their statutory or non-operative contexts.
 - [x] Existing definition predicate and strict age boundary identified.
 - [x] Operative consumer families mapped without collapsing distinct statutory roles.
 - [x] Conditional s 5 and s 7 child routes distinguished from unconditional definition use.
-- [x] s 18B class-level use distinguished from individual case evidence.
+- [x] s 18B class-level use, including “affected children” in s 18B(2)(d), distinguished from individual case evidence.
 - [x] s 19 recipient branch distinguished from the other recipient alternatives.
 - [ ] Reconcile each hit to the exact current primary-source paragraph and record any discrepancy against the permitted source manifest.
 - [ ] Resolve the Act 14/2021 s 2 effective-interval question without importing the excluded proclamation.
