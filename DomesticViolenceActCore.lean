@@ -30,6 +30,7 @@ import DVAActOnly.Section5CourtDefinitionLink
 import DVAActOnly.Court
 import DVAActOnly.DirectorGeneral
 import DVAActOnly.CareGiver
+import DVAActOnly.CareGiverSourceUnits
 import DVAActOnly.Offences
 import DVAActOnly.Schedule
 import DVAActOnly.ReportingProtection
@@ -319,6 +320,12 @@ theorem act_only_core_s1_complainant_source_unit_has_two_distinct_routes :
       dvaSection1ComplainantSourceUnits.flatMap
         dvaSection1ComplainantRouteKindsForSourceUnit :=
   dva_s1_complainant_source_unit_is_exact_two_route_image
+
+theorem act_only_core_s1_care_giver_source_unit_preserves_two_alternatives :
+    dvaSection1CareGiverRouteKinds =
+      dvaSection1CareGiverSourceUnits.flatMap
+        dvaSection1CareGiverRouteKindsForSourceUnit :=
+  dva_s1_care_giver_source_unit_maps_to_two_alternatives
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
