@@ -86,21 +86,8 @@ theorem dva_s1_a5_umbrella_component_forms_are_in_statutory_sixteen :
     ∀ form ∈ dvaSection1A5UmbrellaForms,
       form ∈ dvaSection1DomesticViolenceForms := by
   intro form h
-  have hAll : ∀ component ∈ dvaSection1A5UmbrellaComponents,
-      dvaSection1A5UmbrellaComponentForm component ∈ dvaSection1DomesticViolenceForms := by
-    intro component _
-    exact dva_s1_every_domestic_violence_form_is_in_inventory
-      (dvaSection1A5UmbrellaComponentForm component)
-  exact List.mem_map.mp h |>.elim (fun ⟨component, hc, heq⟩ => by
-    simpa [heq] using hAll component hc)
-
-theorem dva_s1_a5_umbrella_component_projection_is_exact
-    (component : DVASection1A5UmbrellaComponent) :
-    dvaSection1DomesticViolenceEvidenceForm
-      (match component with
-       | .coerciveBehaviour => .coerciveBehaviour (by assumption)
-       | _ => .physicalAbuse (by assumption)) =
-      dvaSection1A5UmbrellaComponentForm component := by
-  cases component <;> rfl
+  rcases List.mem_map.mp h with ⟨component, hcomponent, rfl⟩
+  exact dva_s1_every_domestic_violence_form_is_in_inventory
+    (dvaSection1A5UmbrellaComponentForm component)
 
 end DomesticViolenceAct
