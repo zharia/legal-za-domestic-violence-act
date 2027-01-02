@@ -1,3 +1,9 @@
+## U-344 — electronic-disclosure parent and three-route A5 closure — ACCEPTED
+
+U-344 closes the single literal s 1 parent occurrence by joining the accepted U-278 parent source mapping, U-318's three child route mappings, U-334's semantic tranche and U-319's electronic-communication consumer. All three routes require a qualifying DVA electronic communications service; store/link additionally require a qualifying DVA network and access capability; the direct consumer binds the same communication identity.
+
+Source: `source/a5-u344-electronic-disclosure-parent-three-route-a5-closure-2027-01-02.md`. Documentation-synchronised exact-head full CI passed for U-318 [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780), U-334 [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250), and U-319 [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492). A5 advances to **28/52 accepted; 24/52 open**. Global A1 source/effective-interval and independent Act-wide legal-review gates remain open.
+
 # Execution update — 2 January 2027, 17:36 SAST
 
 **Current main:** documentation update in progress; exact-head CI will be recorded after commit.
