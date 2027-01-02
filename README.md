@@ -1,3 +1,13 @@
+## 2 January 2027 — U-249 section 5(1A)(b) designated social-worker identity continuity — IMPLEMENTED; VERIFICATION PENDING
+
+The s 5(1A)(b) designated-social-worker investigation route previously carried a worker identity and an uncorrelated qualification proposition under Children's Act s 47. The route now carries both the canonical DVA s 17 social-worker registration evidence and identity-bearing opaque s 47 designation evidence. Both evidence identities must equal the same designatedSocialWorkerIdentity. This preserves the existing cumulative s 17 + s 47 treatment recorded in the section 1 coverage matrix; neither external Act is formalised.
+
+Added extraction theorems for both identity joins. Positive fixture updated; negative regressions reject a mismatched s 17 identity, a mismatched s 47 identity, and failed s 47 qualification. The source record is `source/dva-section5-designated-social-worker-identity-2027-01-02.md`.
+
+Implementation commits: `d30d67ba`, `418b545b`, `885165d2`. The first implementation run exposed a proof projection mismatch; it is retained as repair history. Corrected exact-head full CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) is the verification gate for code head `885165d276c7d343f91ebce43dd588d74e1bd519`; final acceptance requires executable model inventory and a passing documentation-synchronised exact-head run.
+
+**Boundary:** this closes neither the 52-term/184-node A5 audit nor whole-Act Stage 1, Batch 16A–16F, source/commencement holds or independent qualified South African legal review.
+
 ## 2 January 2027 — U-248 protected-person identity continuity — ACCEPTED
 
 The DVA-only model now binds protected-person status evidence to the identity of the person who is the subject of the relevant reporting, care or maintenance facts. Added DVASection1ProtectedPersonFacts and the canonical disability-evidence constructor. The identity equality is enforced in the section 2A and section 2B reporting predicates, the section 2B procedure and recipient links, care-recipient qualification, and section 7(4)(b) emergency-maintenance qualification. Section 2A protection/recipient links inherit the identity check through DVASection2AReportingTrigger. Section 4 on-behalf and functionary care-giver consumers were migrated. Main.lean's executable inventory now reports the identity-bound protected-person and social-worker paths.
