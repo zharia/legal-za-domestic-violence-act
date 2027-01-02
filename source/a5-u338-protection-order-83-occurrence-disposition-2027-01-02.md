@@ -46,4 +46,4 @@ The section-level B1 source reconciliations are cross-referenced in `source/a5-u
 - [ ] Exact-head full CI including executable model inventory.
 - [ ] Documentation-synchronised exact-head full CI.
 
-**Accounting:** U-338 stages protection order for per-occurrence closure but does not yet increase the 25/52 accepted-term numerator. The term remains in the 25/52 open queue until all acceptance gates pass.
+**Accounting:** U-338 stages protection order for per-occurrence closure but does not yet increase the 27/52 accepted-term numerator. The term remains in the 25/52 open queue until all acceptance gates pass.
