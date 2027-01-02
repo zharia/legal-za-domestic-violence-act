@@ -1,4 +1,4 @@
-## 2 January 2027 — U-249/U-250 section 5(1A) professional identity and jurisdiction joins — CODE ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-249/U-250 section 5(1A) professional identity and jurisdiction joins — ACCEPTED
 
 **U-249 — designated social worker, s 5(1A)(b):** the investigation predicate now requires both the DVA-defined s 17 social-worker registration evidence and the Children's Act s 47 designated-worker evidence to identify the same designated worker. Both external tests remain opaque. Positive, failed-qualification and two distinct wrong-person regressions are present. Active-core projection: `act_only_core_s5_1a_b_designated_social_worker_requires_same_person_for_s17_and_s47`. Source: `source/dva-section5-designated-social-worker-identity-2027-01-02.md`. Implementation CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) and documentation-synchronised CI [53249826336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249826336) passed; U-249 accepted.
 
