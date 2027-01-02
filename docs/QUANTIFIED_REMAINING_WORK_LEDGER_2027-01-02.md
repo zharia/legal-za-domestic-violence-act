@@ -1,26 +1,20 @@
+## U-315 — ACCEPTED; five related-person abuse source units
+
+U-315 is accepted after strengthened regression coverage for all four routes. Documentation-synchronised exact-head full CI [53305993210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305993210) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory at `f31d32472b53757e587595275f35c4218c815b4e`. The model now tests complementary violence/property-damage alternatives in every route, missing-threat negatives for each threat route, absence of both completed-act alternatives and a related-person identity mismatch.
+
+**Quantified update:** section 1 detailed semantic evidence advances to **131/184**, leaving **53/184**. Whole-Act unit-level evidence advances to **667/720**, leaving **53/720**. See `source/stage1-section1-related-person-abuse-semantic-tranche-2027-01-02.md`.
+
+## U-316/U-317 — STAGED; two definition-parent nodes; exact-head CI pending
+
+U-316 coercive behaviour and U-317 communication each cover one definition-parent node. Existing DVA-only source/model/consumer evidence is consolidated in `source/stage1-section1-coercive-behaviour-and-communication-semantic-tranche-2027-01-02.md`. These two nodes are not yet included in the accepted numerator; the current final documentation-synchronised exact-head CI must pass first. Current accepted count remains 131/184 and 667/720.
+
 ## U-313/U-314 — ACCEPTED; eight detailed section 1 nodes
 
 U-313 controlling behaviour (five source nodes) and U-314 damage to property (three source nodes) are accepted. Documentation-synchronised exact-head full CI [53305869624](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305869624) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory at `91396ab1f016512ce7fe303e9f03a8026d456823`. Source/proof/test record: `source/stage1-section1-controlling-and-property-damage-semantic-tranche-2027-01-02.md`.
 
 **Quantified update:** section 1 detailed semantic evidence advances from 118/184 to **126/184 (68.48%)**, leaving **58/184**. Whole-Act unit-level evidence advances from 654/720 to **662/720**, leaving **58/720**. The 720/720 locator mapping remains a separate structural result. These are evidence-accounting counts, not legal-completeness percentages.
 
-## U-315/U-316/U-317 — STAGED; exact-head CI pending
 
-U-315 related person abuse covers five nodes and has added complementary positive cases for each violence/property-damage disjunction, negative missing-threat cases for each threat route, and related-person identity mismatch rejection. Source record: `source/stage1-section1-related-person-abuse-semantic-tranche-2027-01-02.md`.
-
-U-316 coercive behaviour and U-317 communication each cover one definition-parent node, with source/model/consumer evidence recorded in `source/stage1-section1-coercive-behaviour-and-communication-semantic-tranche-2027-01-02.md`. The current combined documentation-synchronised exact-head full CI must pass before any of these eight nodes are counted. Current accepted denominator remains 126/184 and 662/720.
-
-## U-313/U-314 — STAGED; eight source units; exact-head CI pending
-
-The next bounded batch is U-313 controlling behaviour (five source nodes: parent plus four “includes” illustrations) and U-314 damage to property (three source nodes: parent plus two mechanisms). Source/proof/test reconciliation is recorded in `source/stage1-section1-controlling-and-property-damage-semantic-tranche-2027-01-02.md`.
-
-Existing active modules: `DVAActOnly/ControllingBehaviour.lean` and `DVAActOnly/DamageToProperty.lean`. The staged audit records source-unit bijections, exact-image proofs, positive/negative regression coverage, actor/respondent and complainant/property identity joins, and the non-exhaustive status of controlling-behaviour illustrations. No code was changed in this tranche; the source record is an audit of existing model evidence and awaits exact-head CI before acceptance.
-
-**Accounting before acceptance:** unit-level evidence 654/720 accepted, 66 outstanding; detailed section 1 semantic tranches 118/184 accepted, 66 outstanding. U-313/U-314's eight nodes are not yet included in either accepted numerator. If exact-head full CI passes, the bounded denominators advance to 662/720 and 126/184, leaving 58/720 and 58/184 respectively. These are work-accounting measures, not legal-completeness percentages.
-
-The last accepted documentation-synchronised tranche is U-311/U-312 at CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571). The prior current-head CI [53305602395](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305602395) had completed the Lean build and was still running the executable model inventory at last inspection. This new documentation commit requires its own exact-head full CI.
-
-**Next execution:** (1) verify the new exact-head full CI; (2) accept or repair U-313/U-314 based on the executable inventory; (3) select the next enacted-order section 1 semantic tranche from the remaining 58+ nodes; (4) continue the global A5 per-occurrence and Batch 16A–16F audits. Do not declare project completion while legal/source holds or independent review remain open.
 
 ## U-311/U-312 — ACCEPTED; current section 1 semantic count 118/184
 
@@ -50,14 +44,14 @@ The reconciled denominator is 720 source paths:
 |---|---:|---:|---:|
 | AR-001–AR-090 nested source units | 494 unique IDs | 494 | 0 in the accepted Batch 1–9 source/model/test and reverse-traceability slices |
 | AR-091–AR-093 nested source units | 13 unique IDs | 13 | 0 — Batch 10 accepted after exact-head full CI |
-| Section 1 detailed definition units | 184 | 126 in accepted detailed semantic tranches | 58 pending detailed semantic/proof/test acceptance |
+| Section 1 detailed definition units | 184 | 131 in accepted detailed semantic tranches | 53 pending detailed semantic/proof/test acceptance |
 | Section 1 structural component node | 1 | 1 | 0 |
 | Preamble/Arrangement content units | 18 | 18 | 0 |
 | Preamble component node | 1 | 1 | 0 |
 | Supplemental Schedule source units | 9 | 9 | 0 — Batch 10 accepted after exact-head full CI |
-| **Total** | **720** | **662** | **58** |
+| **Total** | **720** | **667** | **53** |
 
-**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 126 accepted detailed semantic tranches and 58 still outstanding; U-306 accepts the 21-node harassment parent/paragraph/nested-unit slice. The component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
+**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 131 accepted detailed semantic tranches and 53 still outstanding; U-306 accepts the 21-node harassment parent/paragraph/nested-unit slice. The component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
 
 The 720/720 source-path locator mapping is accepted. The 662/720 figure above is a unit-level evidence accounting across the specifically documented acceptance slices, not a claim that the whole Act is legally complete or that all work packages use identical acceptance criteria. Do not collapse it into a single “legal correctness percentage”.
 
@@ -99,7 +93,7 @@ Independent qualified South African legal review has not been obtained and remai
 
 ## 6. Next execution order — refreshed 2 January 2027
 
-1. Continue U-315/U-316/U-317 (seven detailed section 1 nodes) through exact-head full CI, including executable model inventory; do not count staged nodes before that gate.
+1. Complete U-316/U-317 (two detailed section 1 nodes) through exact-head full CI, including executable model inventory; do not count staged nodes before that gate.
 2. Continue the remaining 58 detailed section 1 semantic nodes in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
 3. Reconcile every occurrence of all 52 A5 candidate terms against the current Act source, active predicate, proof/test, reverse source ID and effective interval. Maintain a defensible global denominator; do not infer one from candidate or prescribed-use inventories.
 4. Complete Batch 16A–16F global cross-section sweeps for actor/protected-person, order/court/proceeding, incident/communication/evidence, statutory alternatives, semantic vacuity and reverse traceability.
