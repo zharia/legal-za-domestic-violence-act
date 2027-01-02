@@ -1,3 +1,21 @@
+## Superseding continuation — 2 January 2027: U-231–U-234 accepted; Section 13 ordinary/shared/alternative service lifecycle integrity
+
+**Latest accepted code head:** `30c2caa18b7ec101d3779429d951faeffcc8a7c2`; exact-head full CI [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) passed all gates, including the executable model inventory. U-231 [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), U-232 [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882), and U-233 [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) also passed exact-head CI. U-231–U-234 are accepted bounded corrections.
+
+**U-231 — s 13(1)(a)–(b) shared-residence prescribed service:** prescribed-manner evidence is tied to the exact affected-recipient facts consumed by the complete shared-residence route; extraction binds use-site, service event and document; detached-recipient rejection and active-core projection included. Source: `source/b2-s13-shared-residence-prescribed-service-end-to-end-2027-01-02.md`.
+
+**U-232 — s 13(1)(a) service of the s 6(5)(a) original order:** ordinary service is joined to the same s 6 final-order lifecycle, respondent, document, event and actor identity/route. Negative regressions reject substituted document, recipient, event and actor. Source: `source/b2-s13-ordinary-s6-original-order-service-lifecycle-join-2027-01-02.md`.
+
+**U-233 — s 13(1)(a) service of the s 5(2) interim order:** ordinary service is joined to the full s 5 interim-order lifecycle, respondent, order, event and actor. Negative regressions reject substituted order, respondent, event and actor. Source: `source/b2-s13-ordinary-s5-interim-order-service-lifecycle-join-2027-01-02.md`.
+
+**U-234 — s 13(1)(a) service of the s 5(4)(a) show-cause notice:** when the court-directed clerk-service trigger is present, ordinary service is tied to the same show-cause notice, respondent, event and clerk facts. The no-service branch remains conditional; court-authorised alternative service remains separate under U-230. First CI exposed a projection error; corrected without weakening the predicate. Source: `source/b2-s13-ordinary-s5-no-order-show-cause-service-lifecycle-join-2027-01-02.md`.
+
+**Accepted bounded work:** U-219–U-234. This is not whole-Act completion.
+
+**Remaining project gates:** Batch 16A–16F global assurance; U-157 substantive reverse assurance of every operative source unit to an active predicate/test or reasoned non-formalisation, plus cross-section semantic-vacuity/identity/source-version audit; statutory interpretation/commencement holds U-056/U-076/U-078/U-083/U-096/U-177 and s 6A; independent qualified South African legal review; and exact-head CI after this documentation synchronization. Project status remains **IN PROGRESS — NOT COMPLETE**.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231–U-232 accepted; s 13/s 6 service lifecycle integrity
 
 **Latest accepted code head:** `db96693d98a139183ff09aabf9a87f8dfc3480cd`; exact-head full CI [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882) passed all gates, including executable model inventory. U-231’s supporting implementation and active-core projection passed [53218378387](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218378387) and [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), respectively. U-231 and U-232 are accepted bounded corrections.
