@@ -75,6 +75,12 @@ structure DVASection1ProtectedPersonFacts where
   personIdentity : Nat
   statusEvidence : DVASection1ProtectedPersonEvidence
 
+@[simp] def DVASection1ProtectedPersonFacts.ofDisability
+    (personIdentity : Nat) (facts : DVASection1DisabilityFacts) :
+    DVASection1ProtectedPersonFacts :=
+  { personIdentity := personIdentity
+    statusEvidence := .personWithDisability facts }
+
 def DVASection1ProtectedPersonFactsQualifies
     (facts : DVASection1ProtectedPersonFacts) : Prop :=
   DVASection1ProtectedPersonQualifies facts.statusEvidence
