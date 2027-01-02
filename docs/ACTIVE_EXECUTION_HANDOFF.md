@@ -1,3 +1,9 @@
+## 2 January 2027 — U-237 active: s 1 domestic-violence form inventory
+
+U-237 adds duplicate-free and exhaustive-membership proofs for the 16 declared s 1 domestic-violence form constructors. The previous length theorem did not independently exclude a repeated form replacing an omitted form. The typed umbrella and its active consumers remain unchanged; the section 1 coverage matrix now names the active predicates and consumers.
+
+Implementation head: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`. Code CI workflow 53223416421 is running; keep U-237 pending until its complete result is successful. Next work remains source-first U-157 consumer/reverse mapping and global Batch 16 semantic-vacuity/identity audit, not another inventory count.
+
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
 **Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
