@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:51 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **33/52 (63.46%)**.
+- Remaining term dispositions: **19/52 (36.54%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **826** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-349 — emergency monetary relief two-occurrence A5 closure — ACCEPTED
+
+U-349 maps the s 1 compensation/maintenance definition and the s 7(4) court-order use. It preserves the compensation loss/timing/causation conjunction, seven named categories and open residual scope, together with the maintenance beneficiary/care/duty/pending-proceedings conjunction. The s 7(4) consumer binds the same court and parties and keeps the court's discretion separate from the conditions under which an order may be made.
+
+Source: `source/a5-u349-emergency-monetary-relief-two-occurrence-a5-closure-2027-01-02.md`. A5 advances to **33/52 accepted; 19/52 open**.
+
 # Execution update — 2 January 2027, 17:49 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  

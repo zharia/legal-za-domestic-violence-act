@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:51 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **33/52 (63.46%)**.
+- Remaining term dispositions: **19/52 (36.54%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **826** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-349 — emergency monetary relief two-occurrence A5 closure — ACCEPTED
+
+U-349 maps the s 1 compensation/maintenance definition and the s 7(4) court-order use. It preserves the compensation loss/timing/causation conjunction, seven named categories and open residual scope, together with the maintenance beneficiary/care/duty/pending-proceedings conjunction. The s 7(4) consumer binds the same court and parties and keeps the court's discretion separate from the conditions under which an order may be made.
+
+Source: `source/a5-u349-emergency-monetary-relief-two-occurrence-a5-closure-2027-01-02.md`. A5 advances to **33/52 accepted; 19/52 open**.
+
 # Execution update — 2 January 2027, 17:49 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
@@ -292,10 +311,10 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 
 ## U-336 — STAGED; four high-volume A5 terms
 
-U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **27/52 accepted; 25/52 outstanding**.
+U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Current A5 term disposition remains **33/52 accepted; 19/52 outstanding**.
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **31/52 terms have accepted bounded per-occurrence dispositions and 21/52 remain open**. The remaining 21 are enumerated with existing evidence and required closure in `source/a5-remaining-21-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **33/52 terms have accepted bounded per-occurrence dispositions and 19/52 remain open**. The remaining 19 are enumerated with existing evidence and required closure in `source/a5-remaining-19-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 886 raw exact-string hits across the 27 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
