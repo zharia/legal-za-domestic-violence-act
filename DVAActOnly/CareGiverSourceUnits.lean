@@ -51,8 +51,11 @@ theorem dva_s1_care_giver_source_unit_preserves_age_and_recipient_identity
     (facts : DVASection1CareGiverFacts)
     (qualifies : DVASection1CareGiverQualifies facts) :
     18 < facts.personAgeInYears ∧
-      facts.careRecipientFacts.personIdentity = facts.careRecipientIdentity :=
+      facts.careRecipientFacts.personIdentity = facts.careRecipientIdentity ∧
+      facts.careRecipientFacts.statusEvidence.personIdentity =
+        facts.careRecipientFacts.personIdentity :=
   ⟨dva_s1_care_giver_must_be_older_than_18 facts qualifies,
+   qualifies.2.1,
    dva_s1_care_giver_recipient_status_evidence_belongs_to_same_person facts qualifies⟩
 
 end DomesticViolenceAct
