@@ -34,19 +34,19 @@ Exact-head run 53295806078 exposed tuple projections that needed updating after 
 
 Exact-head run 53295586128 passed the 406-target formalisation build but failed executable model inventory at two positive section 9 examples because their simp sets did not unfold the new relationship evidence fixture. Both proof scripts now explicitly unfold DVASection1DomesticRelationshipEstablished and s9DomesticRelationshipEvidence. No qualification condition was relaxed. Fresh exact-head full CI pending.
 
-## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 The s 8(5)(d) prior-harm assessment previously had no respondent identity or section 1 domestic-relationship evidence, and the breach-response wrapper could not bind its context to the respondent in the warrant handover. U-295 adds same-pair typed relationship evidence to the harm-assessment record, requires the DVA six-route relationship predicate, and binds its respondent to the handover respondent. Negative regressions reject a substituted respondent and a detached assessment. All four s 8(5) factors remain required.
 
 Source: `source/dva-section1-domestic-relationship-section8-prior-harm-link-2027-01-02.md`. Exact-head full CI pending; do not accept before executable model inventory passes.
 
-## 2 January 2027 — U-294 section 9 domestic-relationship target binding — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-294 section 9 domestic-relationship target binding — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 The s 9(2)(a) threat-target and s 9(2)(b) best-interests-subject branches for a “person in the domestic relationship” previously accepted complainant identity alone, with no DVA-defined relationship evidence. U-294 now requires typed relationship evidence matching the same complainant/respondent pair and satisfying the six-route DVA relationship predicate. Positive fixtures were migrated; negative regressions reject absent evidence and respondent substitution. Respondent-self, related-person and other-person alternatives remain distinct.
 
 Source: `source/dva-section1-domestic-relationship-section9-target-link-2027-01-02.md`. Exact-head full CI pending; do not accept before executable model inventory passes.
 
-## 2 January 2027 — U-293 educator route through functionary and s 18B(3) — IMPLEMENTED; CI PENDING
+## 2 January 2027 — U-293 educator route through functionary and s 18B(3) — ACCEPTED; exact-head full CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006) passed.
 
 The DVA educator definition is a constituent route of the seven-route functionary definition. The existing generic functionary and s 18B(3) consumer bridges did not have an educator-specific end-to-end regression. Added positive functionary educator evidence, wrong-person rejection, positive s 18B(3) educator-failure evidence, and negative s 18B(3) regressions for nested identity substitution and failed school qualification. No external education enactment content is imported.
 
@@ -103,7 +103,7 @@ The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service`
 
 Source record: `source/stage1-section1-electronic-service-source-unit-2027-01-02.md`. Implementation exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) and documentation-synchronised exact-head CI [53280021455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280021455) passed. U-285 is accepted.
 
-## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-285 electronic-service parent and five cumulative conditions — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L293:electronic-communications-service` maps to five conditions: wholly OR mainly conveyance; conveyance by any means; conveys electronic communication; over an electronic communication network; and exclusion of a broadcasting service under the opaque referenced definition. The singular network wording is preserved; no unsupported equivalence is imposed.
 
@@ -123,7 +123,7 @@ The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity
 
 Source record: `source/stage1-section1-electronic-identity-number-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279550103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279550103) and documentation-synchronised exact-head CI [53279616900](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279616900) passed. U-283 is accepted.
 
-## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-284 electronic-network parent and two alternative routes — ACCEPTED; documentation-synchronised CI [53279897061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279897061) passed.
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
 
@@ -139,7 +139,7 @@ Source record: `source/stage1-section1-electronic-identity-number-source-unit-20
 
 **Quantification:** U-283 adds one accepted parent node. Accepted detailed section 1 coverage is 148/184 (80.43%) after U-271–U-283. This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-284 electronic-network parent and two alternative routes — ACCEPTED; documentation-synchronised CI [53279897061](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279897061) passed.
 
 The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
 
@@ -147,7 +147,7 @@ Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02
 
 **Quantification:** U-284 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-283; if U-284 passes both acceptance gates, it will become 148/184 (80.43%). This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
 
@@ -155,7 +155,7 @@ Source record: `source/stage1-section1-electronic-identity-number-source-unit-20
 
 **Quantification:** U-283 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-282; if U-283 passes documentation acceptance, it will become 148/184 (80.43%).
 
-## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
 
@@ -171,7 +171,7 @@ Source record: `source/stage1-section1-electronic-communication-source-unit-2027
 
 **Quantification:** U-282 adds one accepted parent node. Accepted detailed section 1 coverage is 147/184 (79.89%) after U-271–U-282. This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-282 electronic-communication parent and open representation inventory — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-282 electronic-communication parent and open representation inventory — ACCEPTED; latest exact-head documentation CI [53297530698](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53297530698) passed.
 
 The single unnumbered parent `DVA:s1-def:L281:electronic-communication` maps to the existing 13-entry explicit/open representation inventory. The “in any form” and “includes without limitation” wording remains open-textured; the list is not treated as exhaustive. The information-representation condition and same disclosed-communication identity are preserved.
 
@@ -297,7 +297,7 @@ Source record: `source/stage1-section1-weapon-source-units-2027-01-02.md`. Imple
 
 ---
 
-## 2 January 2027 — U-271 weapon parent and two alternatives — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-271 weapon parent and two alternatives — ACCEPTED; documentation-synchronised CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed.
 
 Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed; documentation CI pending. Three nodes added; accepted coverage 133/184 (72.28%).
 
