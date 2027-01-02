@@ -63,10 +63,10 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
 | member of the South African Police Service | 11 | U-289/U-333 | classify definition, actor, peace-officer and other operative references |
 | prescribed | 67 | U-290/U-329; 72/72 prescribed-use inventory | classify all 72 prescribed-use entries by prescribed instrument, actor, information, manner and proof/consumer path |
-| protection order | 83 | U-290/U-329 | classify application, interim/final order, issue, variation, service, enforcement and exclusions |
+| protection order | 83 | U-290/U-329/U-338 | U-338 line-indexes 83 hits, classifies 76 operative section hits and separates 6 TOC + 1 Schedule hit; final per-occurrence closure pending CI |
 
 | residence | 29 | U-290/U-329 | classify residence/private residence, shared residence, place identity and each section-specific use |
-| respondent | 108 | U-269/U-326 | classify direct, third-party, application, order, service, breach, variation and identity-bound uses |
+| respondent | 108 | U-269/U-326/U-337 | U-337 line-indexes and section-classifies all 108 operative hits; final per-occurrence closure pending CI |
 | third party actor | 5 | U-270/U-325 | classify actor, outsider, respondent nexus, participation/aiding and attribution uses |
 | this Act | 39 | U-290/U-329 | classify each reference and distinguish DVA-only references from other enactments/regulations |
 
