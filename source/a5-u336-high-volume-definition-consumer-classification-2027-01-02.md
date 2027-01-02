@@ -20,7 +20,7 @@ The section-level counts below are locator counts. The line-level index contains
 
 | DVA section/context | Complainant | Respondent | Court | Protection order | Primary-source reconciliation / consumer family |
 |---|---:|---:|---:|---:|---|
-| s 1 | 94 | 11 | 6 | 4 | `source/b1-primary-source-reconciliation-section-1-2026-12-24.md`; definition and typed identity predicates |
+| s 1 | 94 | 11 | 6 | 4 | `source/b2-section1-185-unit-definition-model-matrix-2027-01-01.md` and the per-definition B1 records in `source/`; definition and typed identity predicates |
 | s 2 | 6 | 0 | 0 | 0 | `source/b1-primary-source-reconciliation-sections-2-to-3a-2026-12-24.md`; `Section2Assistance` |
 | s 2A | 2 | 0 | 0 | 0 | same source record; `Section2AFunctionaryReporting` |
 | s 3 | 8 | 4 | 0 | 2 | same source record; `Section3ArrestAssistance` |
