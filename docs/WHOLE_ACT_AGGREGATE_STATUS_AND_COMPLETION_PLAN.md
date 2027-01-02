@@ -478,7 +478,7 @@ This closes two bounded consumer links only. The full 63-unit s 5B source/versio
 
 ## 17. Stage 1 — disposition of remaining component roots (29 December 2026)
 
-The 26 unattached component roots are explicitly classified as structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are all section 1 definition units for A5 consumer closure. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. The 26 structural roots remain in the raw output denominator but are no longer unexplained omissions or candidates for forced AR attachment. The remaining substantive unattached work is the 184 section 1 definition units, to be closed through A5 consumer/source/version analysis. Stage 1 remains open.
+The 26 unattached component roots are structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are section 1 definition units. Their candidate-level A5 dispositions and 185-node source hierarchy mapping are accepted; exhaustive per-use consumer/source-version/predicate/proof/test and reverse-declaration reconciliation remains open. The raw 693-node relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown. Disposition ledger: `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. The 26 structural roots are not candidates for forced AR attachment. Stage 1 remains open.
 
 
 ## 18. Section 5B(8) named-office semantic correction — 29 December 2026
