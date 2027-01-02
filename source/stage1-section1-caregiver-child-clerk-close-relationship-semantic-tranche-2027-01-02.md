@@ -13,7 +13,7 @@ This tranche enriches the 185-row section 1 source-unit matrix with source, pred
 
 The prior functionary/social-worker tranche covers four other definition-unit nodes. These two detailed semantic-evidence tranches therefore cover 8/184 definition-unit nodes (4.35%) in this explicit sequence; 176/184 are not yet covered by these two tranches. This is **not** a global accepted numerator: the 185-row matrix already provides structural source-to-module mapping, while the 184-node A5 per-use semantic/proof/test audit remains open. Many remaining nodes have partial model coverage but not this level of evidence.
 
-The five close-relationship child units (a)–(e) are represented by five criterion constructors in the active model, but are not separately source-unit audited in this parent tranche. They remain for the next nested-unit batch.
+The five close-relationship child units (a)–(e) are represented by five criterion constructors in the active model. They are separately mapped in U-251, `source/stage1-section1-close-relationship-child-units-2027-01-02.md`; that five-node increment is independently verified and does not resolve U-083.
 
 ## Source and commencement
 
@@ -60,4 +60,4 @@ No B1–B2 AR attachment count changes: 693 nested-register units remain structu
 
 **Acceptance boundary:** A5 rows 2–5 remain Partial pending complete per-use consumer closure, source/effective-interval reconciliation and independent review. The overall 184-node A5 audit and whole-Act Stage 1 remain open. U-083, external appointment/older-person qualifications and proclamation-dependent commencement holds remain open.
 
-**Next batch:** separately audit the five nested close-relationship child units (a)–(e), then continue the remaining section 1 parent and nested units in enacted order.
+**Next batch:** continue the remaining section 1 parent and nested units in enacted order after U-251's exact-head verification.
