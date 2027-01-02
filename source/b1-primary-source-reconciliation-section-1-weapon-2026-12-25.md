@@ -28,3 +28,8 @@ The Firearms Control Act section 1 classifications remain an external input for 
 The weapon definition parent has two alternatives: paragraph (a) enumerates six weapon classes whose classification remains opaque under the Firearms Control Act; paragraph (b) is the residual-object route, excludes paragraph (a) objects, and requires likelihood of grievous bodily harm OR a dangerous wound if used to commit an assault.
 
 Implementation: `DVAActOnly/WeaponSourceUnits.lean`, two-entry source inventory, exact-image theorem, active-core projection and executable Main inventory. Exact-head full CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed at implementation head `fa853103c15e99b47e4df47d4fcdb6f9236bede0`, including executable model inventory. Documentation-synchronised exact-head CI is pending.
+
+
+## Documentation acceptance supersession — 2 January 2027
+
+The U-271 source-unit mapping is accepted. Documentation-synchronised exact-head CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed. Any earlier “documentation CI pending” statement in this source lineage is superseded by this acceptance record.

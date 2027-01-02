@@ -21,7 +21,7 @@ Added a one-entry source-unit inventory, canonical parent ID, exact parent-to-fo
 - [x] Information-representation condition preserved.
 - [x] Same disclosed communication identity preserved.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53279355795](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279355795) passed, including executable model inventory.
 - [x] Documentation-synchronised exact-head CI [53279400676](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279400676) passed.
 
 ## Boundary

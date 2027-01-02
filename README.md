@@ -26,11 +26,11 @@ U-299 remains OPEN: the statutory scope of “a witness who is in a domestic rel
 
 **Project status: IN PROGRESS — NOT COMPLETE.** Green CI proves the encoded model and acceptance gates, not the correctness of unresolved statutory interpretations or external facts.
 
-## U-295 proof repair — 2 January 2027 — IMPLEMENTED; CI PENDING
+## U-295 proof repair — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 Exact-head run 53295806078 exposed tuple projections that needed updating after the response gained a respondent-identity conjunct, plus missing unfolding of the relationship fixture in three positive regression proofs. Updated the extraction theorem projections and simp sets; no statutory predicate was weakened. Fresh exact-head full CI pending.
 
-## U-294 proof repair — 2 January 2027 — IMPLEMENTED; CI PENDING
+## U-294 proof repair — ACCEPTED; exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed.
 
 Exact-head run 53295586128 passed the 406-target formalisation build but failed executable model inventory at two positive section 9 examples because their simp sets did not unfold the new relationship evidence fixture. Both proof scripts now explicitly unfold DVASection1DomesticRelationshipEstablished and s9DomesticRelationshipEvidence. No qualification condition was relaxed. Fresh exact-head full CI pending.
 
