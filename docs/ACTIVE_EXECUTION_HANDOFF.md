@@ -1,3 +1,9 @@
+## U-336 — STAGED; four high-volume A5 occurrence locators
+
+U-336 line-indexed complainant (210), respondent (108), court (196) and protection order (83) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 597 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
+
+U-336 closes no additional A5 term yet. The four terms remain in the 28/52 open queue until each line is reconciled to the current primary source, subsection, typed consumer, proof/test and reverse source traceability.
+
 ## U-336 — STAGED; four high-volume A5 terms
 
 U-336 has consolidated existing DVA-only definition models and consumer evidence for complainant, respondent, court and protection order. Its staged record is `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`.
