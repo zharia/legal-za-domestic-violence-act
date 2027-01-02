@@ -44,3 +44,7 @@ The A5 term status remains **Partial** until the enacted source hierarchy, amend
 ## Verification
 
 The latest code increment is `5e3f8d04a9ee7a7f098676aa5dc2092840138ea3`, correcting a negative s 8(3) regression: without the statutory affidavit/warrant-status trigger, no further-warrant duty is activated. Exact-head full CI [52227331310](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52227331310) passed, including whitespace validation, proof-hole scan, Lake resolution, full Lean build and executable model inventory.
+
+## Current source-unit and verification disposition — 2 January 2027
+
+Canonical source unit: `DVA:s1-def:L117:clerk-of-the-court`. The active DVA-only model and consumer modules bind clerk qualification evidence to the same clerk/actor identity across the identified operative provisions. The detailed predicate/proof/test map is in `source/stage1-section1-caregiver-child-clerk-close-relationship-semantic-tranche-2027-01-02.md`. The Magistrates' Courts Act appointment test remains opaque. Both historical and Act 14/2021 effective intervals remain unresolved because proclamation-derived dates are outside the permitted source corpus. Exact-head full CI [53250587463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250587463) passed the full Lean build and executable model inventory; the A5 term remains Partial pending source/version reconciliation and independent review.

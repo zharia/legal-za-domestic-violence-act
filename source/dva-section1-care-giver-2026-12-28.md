@@ -40,3 +40,10 @@ The older-person definition remains opaque. The model does not impose appointmen
 ## Verification
 
 Exact-head full CI [52193812557](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52193812557) passed at `8530ceb03aefb0284bdda952318436147ef74632`, including the full DVA-only Lean build and executable inventory.
+
+
+## U-248 and binding commencement scope — 2 January 2027
+
+U-248 now binds the nested child/disability/older-person status evidence to the same care-recipient identity used by `DVASection1CareRecipientFacts`. The functionary and section 4 consumers use the identity-bound wrapper. The canonical source unit is `DVA:s1-def:L111:care-giver`; detailed source/predicate/proof/test mapping is in `source/stage1-section1-caregiver-child-clerk-close-relationship-semantic-tranche-2027-01-02.md`.
+
+The earlier 14 April 2023 commencement assertion under Proclamation R.117 is superseded. Proclamations are excluded from the permitted substantive source corpus; Act 14/2021 s 28(1) makes s 2 commencement proclamation-dependent, so the effective date is unresolved. Do not import R.117. Exact-head full CI [53250587463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250587463) passed the complete build and executable model inventory at documentation head d0cea6d; the source tranche update receives its own exact-head verification.
