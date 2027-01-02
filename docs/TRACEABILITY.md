@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:55 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **35/52 (67.31%)**.
+- Remaining term dispositions: **17/52 (32.69%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **777** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-351 — “this Act” 39-occurrence referent closure — ACCEPTED
+
+U-351 classifies all 39 literal hits: 36 references to the DVA itself, two references to the Protection from Harassment Act within the Laws Amended material, and one non-operative repository-header metadata hit. It preserves the s 1 inclusion of regulations and does not invent a domain predicate for a generic cross-reference.
+
+Source: `source/a5-u351-this-act-39-occurrence-referent-closure-2027-01-02.md`. A5 advances to **35/52 accepted; 17/52 open**.
+
 # Execution update — 2 January 2027, 17:53 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
