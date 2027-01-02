@@ -1,6 +1,6 @@
 ## U-337 — STAGED; related-person 20-hit disposition
 
-U-337 records all 20 located related-person hits and the associated active consumer families. Primary Gazette paragraph/page crosswalk, source-version register and consumer/proof evidence are reconciled; documentation-synchronised exact-head full CI [53311126591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53311126591) passed. U-337 is accepted at 20/20. U-083 remains a separate interpretation hold. Current A5 term accounting is **27/52 accepted; 27/52 outstanding**.
+U-337 records all 20 located related-person hits and the associated active consumer families. Primary Gazette paragraph/page crosswalk, source-version register and consumer/proof evidence are reconciled; documentation-synchronised exact-head full CI [53311126591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53311126591) passed. U-337 is accepted at 20/20. U-083 remains a separate interpretation hold. Current A5 term accounting is **27/52 accepted; 25/52 outstanding**.
 
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
@@ -16,7 +16,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 - Section 1 structural source/model matrix: **185/185 accepted; 0 mapping gaps**.
 - Whole-Act source-path mappings: **720/720; 0 mapping gaps**.
 - ActRule inventory: **93/93; 0 mapping gaps**. Global semantic assurance remains separate.
-- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **27/52**. Outstanding: **27/52**. U-335 records the remaining 26; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
+- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **27/52**. Outstanding: **27/52**. U-335 records the remaining 25; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
 - Prescribed-use inventory: **72/72**. Per-use consumer/proof/reverse-traceability acceptance remains open; the 72 inventory is not itself closure.
 - Batch 16A–16F: **6/6 packages defined; 0/6 global package sweeps accepted**. Bounded corrections exist, but global whole-Act assurance is outstanding.
 - Legal/source interpretation holds: **7 named holds U-056/U-076/U-078/U-083/U-096/U-177/U-299**, plus s 6A and commencement/effective-interval questions. Independent qualified South African legal review: **not obtained**.
