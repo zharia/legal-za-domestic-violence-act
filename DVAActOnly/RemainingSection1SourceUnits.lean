@@ -82,6 +82,26 @@ theorem dva_remaining_section1_residence_parent_has_two_internal_units :
       [ .residenceExamples, .residenceUseCondition ] := by
   rfl
 
+def dvaRemainingSection1ThisActReferenceForSourceUnit :
+    DVARemainingSection1SourceUnit →
+      Option DVASection1ThisActExternalReference
+  | .thisAct => some .regulations
+  | _ => none
+
+theorem dva_remaining_section1_prescribed_keeps_section19_regulation_condition
+    (evidence : DVASection1PrescribedEvidence)
+    (qualifies : DVASection1PrescribedQualifies evidence) :
+    evidence.providedForBySection19Regulation :=
+  qualifies
+
+theorem dva_remaining_section1_this_act_maps_only_to_regulations :
+    dvaRemainingSection1ThisActReferenceForSourceUnit .thisAct =
+      some .regulations := rfl
+
+theorem dva_remaining_section1_residence_examples_reuse_ten_kinds :
+    dvaSection1ResidenceKinds.length = 10 :=
+  dva_s1_residence_examples_inventory
+
 theorem dva_remaining_section1_protection_order_excludes_interim_order_in_s6
     (facts : DVASection1ProtectionOrderFacts)
     (qualifies : DVASection1ProtectionOrderQualifies facts)
