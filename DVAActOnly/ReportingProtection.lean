@@ -68,14 +68,21 @@ structure DVASection2BReportProcedureLink where
 def DVASection2BReportProcedureLinked
     (link : DVASection2BReportProcedureLink) : Prop :=
   link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
-    link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity
+    link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity ∧
+    DVASection2BProtectedPersonEvidenceLinked link.reportFacts
 
 theorem dva_s2b_procedure_link_requires_same_report_and_reporter
     (link : DVASection2BReportProcedureLink)
     (h : DVASection2BReportProcedureLinked link) :
     link.reportFacts.reportIdentity = link.procedureFacts.reportIdentity ∧
       link.reportFacts.reporterIdentity = link.procedureFacts.reporterIdentity :=
-  h
+  ⟨h.1,h.2.1⟩
+
+theorem dva_s2b_procedure_link_requires_protected_person_identity
+    (link : DVASection2BReportProcedureLink)
+    (h : DVASection2BReportProcedureLinked link) :
+    DVASection2BProtectedPersonEvidenceLinked link.reportFacts :=
+  h.2.2
 
 /-- Section 2A(3): protection is linked to the same functionary report and
 the same reporter who satisfied the section 2A(2) reporting trigger. -/
