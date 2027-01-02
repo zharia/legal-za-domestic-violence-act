@@ -24,7 +24,7 @@ Added two identity-bearing records:
 
 The s 5(1A)(a) predicate now requires the qualification record to identify the same Family Advocate; the area record to identify the same Family Advocate and the application court; and the area proposition to hold. Existing application, circumstances, child, court, and actual court-caused-investigation conditions remain in place.
 
-Extraction theorems expose the qualification/person identity equality, the area/person and area/court equalities, and the operative court-within-area condition. `DomesticViolenceActCore.lean` exposes all four through `act_only_core_s5_1a_a_family_advocate_requires_identity_bound_qualification_and_area`.
+Extraction theorems expose the qualification/person identity equality, the area/person and area/court equalities, and the operative court-within-area condition. `DomesticViolenceActCore.lean` exposes all four through `act_only_core_s5_1a_a_family_advocate_requires_identity_bound_qualification_and_area`. The core-projection commit `ed91162c53477526a14586e59f8a610ff9b90b3d` passed exact-head full CI [53250348734](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250348734).
 
 ## Regression evidence
 
