@@ -1,3 +1,9 @@
+## 2 January 2027 — U-298 section 18(1)(b) offence-victim relationship identity — IMPLEMENTED; CI PENDING
+
+The s 18(1)(b) other-offence class previously carried only an uncorrelated proposition that the offence was against a person in a domestic relationship. U-298 adds an offence-victim identity and requires it to be one of the parties in the DVA relationship carried by complainant evidence. For child-in-care complainants, the primary complainant/respondent pair is used, not the child's identity. Positive tests cover both relationship parties and child-in-care evidence; a negative test rejects an unrelated third-party victim. U-096's authorisation-scope question remains untouched.
+
+Source: `source/dva-section1-domestic-relationship-section18-offence-victim-link-2027-01-02.md`. Exact-head full CI pending; do not accept until executable model inventory passes.
+
 ## 2 January 2027 — U-297 all seven functionary routes through s 18B(3) — IMPLEMENTED; CI PENDING
 
 Added positive end-to-end s 18B(3) consumer regressions for the five remaining DVA functionary routes: medical practitioner, social worker, public-health-establishment official, care giver and s 2A(1)-designated person. Existing health-care-personnel and U-293 educator consumer tests complete the seven-route positive matrix. The “any other person” route remains separate; external qualifications/directive designations remain opaque.
