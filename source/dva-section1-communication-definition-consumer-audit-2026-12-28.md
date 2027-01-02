@@ -36,7 +36,7 @@ Section 7(1)(gA) refers to “making available any communication” as may be sp
 
 No external communications legislation, electronic-service test, regulation, prescribed form or non-DVA definition is imported. The electronic branch uses only the DVA's own electronic-communication definition and its typed disclosure predicate.
 
-**Verification:** the new non-electronic/electronic cross-class regressions, harassment model and section 7 consumer passed exact-head full CI [run 52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544), including the executable model inventory. The strengthened residual-medium classification and U-253 source-unit output are separately awaiting exact-head CI.
+**Verification:** the strengthened residual-medium classification, U-253 source-unit output and U-317 semantic tranche passed documentation-synchronised exact-head full CI [53306270670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306270670), including executable model inventory. The 105/105 singular/plural occurrence disposition is now recorded above.
 
 ## A5 literal occurrence disposition — 105/105 singular/plural hits
 
