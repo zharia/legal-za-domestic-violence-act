@@ -61,3 +61,10 @@ The full Lean workflow passed on code head `f8c45f10ae81a3c8a7843fc4ec0b34dea13d
 The Act-only module `DVAActOnly/EmotionalVerbalPsychologicalAbuse.lean` was reviewed against the enacted definition and its exact collation. The heading is correctly “emotional, verbal **or** psychological abuse”. The opening test retains the six conduct descriptors and the express requirement that the conduct be towards the complainant and cause mental or psychological harm. The eight paragraph examples remain optional and non-exhaustive; their typed evidence conditions preserve the individual statutory qualifiers, including serious invasion, close vicinity, animal-welfare effect, non-consent/private information and the specified threat target. No “pattern” or “repeated” requirement is reintroduced. A further negative regression now rejects conduct not towards the complainant even where harm is asserted.
 
 The Act-only core exposes the general harm predicate and the executable inventory reports all six conduct classes and eight examples. Exact-head full CI [52182373445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52182373445) passed at `c8714f2392f17f32ed3d5e18a5484394338316d8`, including whitespace validation, proof-hole scan, Lake resolution, full DVA-only Lean build and executable inventory. This is a bounded source/model audit, not independent legal review.
+
+
+## U-262 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L324:emotional-verbal-or-psychological-abuse` and eight labelled examples (a)–(h) are mapped to eight distinct optional illustration kinds. The six general conduct descriptors remain a separate inventory; no listed illustration is converted into a mandatory element. The two animal kinds are retained as a qualifier within illustration (e), not misclassified as additional statutory source units.
+
+Implementation: `DVAActOnly/EmotionalAbuseSourceUnits.lean`, active-core exact-image projection and executable Main inventory. Exact-head full CI pending.

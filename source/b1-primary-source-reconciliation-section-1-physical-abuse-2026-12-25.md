@@ -45,4 +45,4 @@ The parent `DVA:s1-def:L460:physical-abuse` has four top-level paragraph units (
 
 The open-ended `otherIncluded` mechanism remains separate from the nine enumerated mechanisms. The no-consent condition remains confined to the paragraph-(c) substance route; it is not applied to medication withholding. Existing complainant-direction and same-target joins remain unchanged.
 
-Implementation commit: `4081aba88a977797b639634c6347b6b0e773a17e`. Exact-head full CI pending.
+Implementation commit: `4081aba88a977797b639634c6347b6b0e773a17e`. Exact-head full CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) passed at implementation head `4081aba88a977797b639634c6347b6b0e773a17e`, including executable model inventory. Documentation-synchronised exact-head CI [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed. U-261 is accepted.
