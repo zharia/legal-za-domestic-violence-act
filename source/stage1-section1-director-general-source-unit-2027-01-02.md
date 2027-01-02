@@ -25,7 +25,7 @@ No appointment procedure, incumbent identity, public-service status or external 
 - [x] No incumbent identity or external appointment condition invented.
 - [x] Active-core import and executable Main inventory added.
 - [x] Exact-head full CI [53278313593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278313593) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53278596089](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278596089) passed.
 
 ## Boundary
 
