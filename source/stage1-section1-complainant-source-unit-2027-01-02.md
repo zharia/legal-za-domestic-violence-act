@@ -28,4 +28,4 @@ No complainant, child-in-care or identity predicate was rewritten. The identity 
 - [x] No separate domestic-relationship or domestic-violence requirement added for child.
 - [x] Active-core projection and executable inventory.
 - [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53274942005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274942005) passed. U-273 source/docs synchronisation accepted.

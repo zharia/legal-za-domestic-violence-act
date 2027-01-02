@@ -87,3 +87,10 @@ The existing nested register already contains the canonical candidate `DVA:s1-de
 ## Binding commencement-scope correction — 2 January 2027
 
 The earlier 14 April 2023 date assigned under Proclamation R.117 is superseded. Under the binding DVA source reclassification in `source/primary-source-instrument-manifest.md`, proclamations are historical provenance only and are excluded from the permitted substantive corpus. Act 14/2021 s 28(1) makes commencement of s 2 proclamation-dependent; the effective date for this definition is **unresolved**. The enacted text and source unit `DVA:s1-def:L111:care-giver` remain validated. Do not import R.117 to assign an effective date.
+
+
+## U-274 source-unit mapping — 2 January 2027
+
+The unnumbered care-giver parent has no enacted paragraph children. The model preserves two alternative routes: taking responsibility for meeting the protected person's daily needs OR being in substantial contact with that person. Both remain under the shared older-than-18 requirement, DVA protected-person recipient class and same-recipient identity binding.
+
+Implementation: `DVAActOnly/CareGiverSourceUnits.lean`, one-entry source inventory, exact two-route image theorem, age/recipient-identity projection and executable Main inventory. Exact-head full CI pending.
