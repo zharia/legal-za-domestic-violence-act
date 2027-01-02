@@ -1688,7 +1688,7 @@ example : DVASection5ComplainantOrdinaryServiceLifecycleCompliant
     s5CaptureOrderPrescribedLinkFixture,s5CaptureNotificationPrescribedLinkFixture,
     s5InterimRespondentServicePrescribedLinkFixture,s5InterimOrderEffectFixture,
     s5ServiceReturnLifecycleFixture,s5PostRespondentServicePrescribedLinkFixture,
-    s5CaptureRelationship,s5CapturePhysicalAbuse]
+    s5CaptureRelationship,s5CapturePhysicalAbuse,s5CaptureConsumerFixture]
 
 
 end DomesticViolenceAct
