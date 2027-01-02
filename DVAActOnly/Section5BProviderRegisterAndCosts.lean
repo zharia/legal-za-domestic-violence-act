@@ -578,6 +578,26 @@ example : DVASection5BProviderRegisterEntryQualifies
     DVASection1ElectronicCommunicationsServiceProviderQualifies,
     DVASection1ElectronicCommunicationsServiceQualifies]
 
+private def s5bQualifiedCourtFixture : DVASection1CourtFacts :=
+  { courtIdentity := 900
+    magistratesCourtForDistrictContemplatedUnderReferencedAct := True }
+
+private def s5bRegisterEntryWithoutAllCourtCapability :
+    DVASection5BProviderRegisterEntryFacts :=
+  { s5bRegisterEntryFixture with
+    canProvideInformationToCourt := fun _ => False }
+
+example : ¬ DVASection5BProviderRegisterEntryQualifies
+    s5bRegisterEntryWithoutAllCourtCapability := by
+  intro hEntry
+  have hCourt : DVASection1CourtQualifies s5bQualifiedCourtFixture := by
+    simp [DVASection1CourtQualifies, s5bQualifiedCourtFixture]
+  have hAvailable :=
+    dva_s5b8_register_entry_requires_information_for_every_DVA_court
+      s5bRegisterEntryWithoutAllCourtCapability hEntry
+      s5bQualifiedCourtFixture hCourt
+  exact hAvailable
+
 example : ¬ DVASection5BProviderRegisterEntryQualifies
     { providerFacts :=
         { providerIdentity := 10
