@@ -47,4 +47,4 @@ Negative regressions reject:
 - [x] Exact-head full CI, including executable model inventory — CI 53306468780.
 - [x] Documentation-synchronised exact-head full CI — CI 53306468780.
 
-**Acceptance:** U-318's three child nodes are accepted. Section 1 detailed semantic evidence is 136/184; whole-Act unit-level evidence is 672/720. These are evidence-accounting measures, not legal-completeness percentages. The source parent remains counted separately under U-278. External telecommunications-law content and commencement/effective-interval questions remain outside this bounded tranche.
+**Acceptance:** U-318's three child nodes are accepted. U-318 adds three new nodes: detailed semantic evidence advances from 123/184 to 126/184; whole-Act unit-level evidence advances from 659/720 to 662/720. The disclosure parent remains a separate not-yet-semantically-counted node under U-278. External telecommunications-law content and commencement/effective-interval questions remain outside this bounded tranche.
