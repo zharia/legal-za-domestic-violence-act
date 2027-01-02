@@ -2,7 +2,7 @@
 
 U-337 enumerates the 20 located related-person hits across s 1, s 7(5), s 8(5), s 9(1) and s 18(1), and maps each statutory group to the current DVA-only consumer module. Source record: source/a5-u337-related-person-20-hit-occurrence-disposition-2027-01-02.md.
 
-The 20 locators are now mapped to exact statutory paragraph markers and the controlling Gazette operation/page group. The source-version register also records the applicable amendment operations and explicitly unresolved proclamation-dependent effective intervals. Existing consumer audit and positive/negative identity regressions are identified. U-083 remains an explicit legal interpretation hold. The remaining acceptance gate is documentation-synchronised exact-head full CI. U-337 is accepted and closes related person 20/20; the current A5 term count is **27/52 accepted; 25/52 open**.
+The 20 locators are now mapped to exact statutory paragraph markers and the controlling Gazette operation/page group. The source-version register also records the applicable amendment operations and explicitly unresolved proclamation-dependent effective intervals. Existing consumer audit and positive/negative identity regressions are identified. U-083 remains an explicit legal interpretation hold. Documentation-synchronised exact-head full CI [53311126591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53311126591) passed all gates, including executable model inventory. U-337 closes related person 20/20; the current A5 term count is **27/52 accepted; 25/52 open**.
 
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
