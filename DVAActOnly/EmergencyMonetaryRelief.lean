@@ -410,4 +410,53 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
+
+theorem dva_s1_emergency_maintenance_requires_pending_proceedings
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.maintenanceProceedingsPendingUnderReferencedAct :=
+  h.2.2.2.2
+
+/-- The open "including" scope is represented separately from the seven
+named source categories; it remains a model residual, not an eighth enacted
+subparagraph. -/
+example : DVASection1EmergencyMonetaryReliefQualifies
+    (.compensation
+      { complainantIdentity := 45
+        category := .otherMonetaryLoss
+        monetaryLossSuffered := True
+        lossOccurredBeforeOrAtProtectionOrderIssue := True
+        lossWasResultOfDomesticViolence := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.compensation
+      { complainantIdentity := 46
+        category := .otherMonetaryLoss
+        monetaryLossSuffered := False
+        lossOccurredBeforeOrAtProtectionOrderIssue := True
+        lossWasResultOfDomesticViolence := True }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyCompensationQualifies]
+
+example : ¬ DVASection1EmergencyMonetaryReliefQualifies
+    (.maintenance
+      { complainantIdentity := 47
+        respondentIdentity := 48
+        beneficiaryIdentity := 49
+        beneficiaryEvidenceIdentity := 49
+        beneficiaryKind := .olderPerson
+        beneficiaryEvidence := { personIdentity := 49, statusEvidence := .olderPerson True }
+        beneficiaryInCareOfComplainant := True
+        respondentHasDutyOfCareToBeneficiary := True
+        maintenanceProceedingsPendingUnderReferencedAct := False }) := by
+  simp [DVASection1EmergencyMonetaryReliefQualifies,
+    DVASection1EmergencyMaintenanceQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryQualifies,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,
+    DVASection1ProtectedPersonQualifies]
+
 end DomesticViolenceAct
