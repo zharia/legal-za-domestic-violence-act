@@ -164,7 +164,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 harassment paragraph (b) clarifiers: {dvaSection1HarassmentParagraphBSourceUnitIds}"
   IO.println s!"Section 1 harassment paragraph (h) effects: {dvaSection1HarassmentParagraphHSourceUnitIds}"
   IO.println s!"Section 1 harassment paragraph (i) effects: {dvaSection1HarassmentParagraphISourceUnitIds}"
-  IO.println s!"Section 1 harassment paragraph (a) belief-scope readings: {dvaSection1HarassmentParagraphABeliefScopes.length}"
+  IO.println s!"Section 1 harassment paragraph (a) belief-scope readings: {dvaSection1HarassmentParagraphABeliefScopes.length} (common-scope default; loitering-only alternative; U-078 unresolved)"
   IO.println s!"Section 1 harassment mechanisms: {dvaSection1HarassmentMechanisms.length}"
   IO.println s!"Section 1 harassment relevant places: {dvaSection1HarassmentRelevantPlaces.length}"
   IO.println s!"Section 1 intimidation paragraphs: {dvaSection1IntimidationParagraphs.length}"

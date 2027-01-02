@@ -1348,6 +1348,18 @@ theorem act_only_core_s1_harassment_paragraph_inventory :
     dvaSection1HarassmentParagraphs.length = 9 :=
   dva_s1_harassment_has_nine_statutory_paragraphs
 
+theorem act_only_core_s1_harassment_belief_scope_inventory_is_exact :
+    dvaSection1HarassmentParagraphABeliefScopes =
+      [.bothFollowingAndLoitering,.loiteringOnly] ∧
+      dvaSection1HarassmentParagraphABeliefScopes.Nodup :=
+  ⟨rfl, by decide⟩
+
+theorem act_only_core_s1_harassment_default_is_common_scope
+    (facts : DVASection1HarassmentFacts) :
+    DVASection1HarassmentQualifies facts =
+      DVASection1HarassmentQualifiesUnder
+        .bothFollowingAndLoitering facts := rfl
+
 theorem act_only_core_s1_harassment_mechanism_inventory :
     dvaSection1HarassmentMechanisms.length = 10 :=
   dva_s1_harassment_has_ten_operational_mechanisms
