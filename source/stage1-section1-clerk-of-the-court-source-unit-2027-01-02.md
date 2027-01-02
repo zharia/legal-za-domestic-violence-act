@@ -24,7 +24,7 @@ Existing clerk consumer bridges remain unchanged. The already identified ss 4, 4
 - [x] All 374 Lean build targets passed at implementation head `eda35e34ddd049f3425b853f5e12e9ea9a203b77`; executable inventory failed because Main interpolated a role list without `ToString`.
 - [x] Repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227` replaces that interpolation with the two explicit role labels.
 - [x] Corrected exact-head full CI [53277430545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277430545) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53277483370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277483370) passed.
 
 ## Boundaries
 

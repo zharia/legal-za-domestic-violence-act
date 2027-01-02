@@ -27,4 +27,4 @@ The model's assessment interpretation remains provisional under U-083. U-276 doe
 - [x] Parent criterion inventory proven equal to U-251's nested-unit image.
 - [x] Existing provisional court-assessment contract extracted.
 - [x] Corrected exact-head full CI [53277430545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277430545) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53277483370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277483370) passed.
