@@ -1,3 +1,6 @@
+## U-336 — STAGED; high-volume complainant/respondent/court/protection-order terms
+
+U-336 consolidates existing DVA-only models and consumer links for four high-volume candidate terms. Its source record is `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The secondary comparison index reports 210/108/196/83 raw hits; these are discovery locators, not authoritative denominators. U-336 remains staged and adds zero to the accepted numerator. The current bounded A5 baseline remains 23/52 terms accepted and 29/52 outstanding.
 ## 2 January 2027 — U-301–U-304 A5 occurrence checkpoint — ACCEPTED
 
 U-301 Minister: 10/10 literal occurrences classified, 9/9 operative uses linked. U-302 nested functionary roles: 19/19 occurrences classified across six terms, seven functionary routes represented and tested. U-303 peace officer: 14/14 literal occurrences classified, 10/10 operative uses typed. U-304 sheriff: 6/6 literal occurrences classified, with three operative section groups consuming identity-bound sheriff evidence. Documentation-synchronised exact-head full CI [53302920232](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53302920232) passed all gates, including executable model inventory. Source records are linked in the A5 audit and execution handoff.
