@@ -1,3 +1,7 @@
+## U-305 weapon A5 occurrence disposition — ACCEPTED
+
+U-305 classifies 15/15 literal weapon occurrences across s 1, s 7(2), ss 9(1)–(3) and s 18(1). The same DVA-qualified weapon identity is retained across the s 7 surrender, s 9 seizure/custody/forfeiture and s 18 weapon-threat evidence routes. Exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed all gates, including executable model inventory. This is a bounded A5 term disposition and does not change the 720-unit denominator.
+
 # Quantified remaining-work ledger — 2 January 2027
 
 **Repository:** `zharia/legal-za-domestic-violence-act`  

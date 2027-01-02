@@ -1,3 +1,7 @@
+## U-305 weapon A5 occurrence disposition — ACCEPTED
+
+U-305 classifies 15/15 literal weapon occurrences across s 1, s 7(2), ss 9(1)–(3) and s 18(1). The same DVA-qualified weapon identity is retained across the s 7 surrender, s 9 seizure/custody/forfeiture and s 18 weapon-threat evidence routes. Exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed all gates, including executable model inventory. This is a bounded A5 term disposition and does not change the 720-unit denominator.
+
 ## Batch 10 — AR-091–AR-093 and Schedule source units — ACCEPTED
 
 The final 22-unit Batch 10 worklist is now accepted: 13 nested IDs covering s 20, Schedule, s 21 and s 22, plus nine supplemental Schedule parent/operative IDs. The unit-by-unit source/model/test matrix and reverse module mapping were already recorded; the current code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the executable model inventory. The documentation-synchronised head must pass full CI before this status update is finalised.
