@@ -1,3 +1,9 @@
+## U-368 — clerk-of-the-court source/consumer reverse traceability accepted — 2 January 2027
+
+U-342/U-365/U-368 reconcile all 31 clerk locators to exact DVA paragraph families, 11 semantic source groups and active Act-only consumers. The reverse matrix distinguishes office, individual actor, recipient, service-agent alternative and directive-subject roles, and records identity, proof and positive/negative regression anchors. The Magistrates' Courts Act appointment qualification remains opaque; Act 14/2021 s 2 commencement remains unresolved under the permitted source corpus. Neither is an unrecorded consumer gap.
+
+**A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083 and harassment/U-078). Exact-head full CI [53336870823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53336870823) passed at `3a748e3dc2da71543bf1641f5bb6ef1505adad66`. The remaining 16 raw secondary-index hits are locator data only, not an acceptance denominator.
+
 ## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
 
 U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
@@ -8,10 +14,10 @@ The Act 14/2021 s 2 commencement interval remains unresolved under the permitted
 
 **HEAD:** `54906bf8cf5292f73aed5de107c8612fed430f37`; exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed.
 
-- A5 per-occurrence term dispositions: **49/52 accepted; 3/52 open**.
+- A5 per-occurrence term dispositions: **50/52 accepted; 2/52 open**.
 - U-366 accepts the capture source-use-site/consumer bijection: 17 statutory source-use-site classes map exactly to 17 consumer kinds, with completeness, uniqueness and reverse-coverage proofs.
 - U-082 Act-only formalisation accepted. The s 6A commencement boundary remains unresolved; actual repository/directive operation is outside the project scope and acceptance denominator.
-- Remaining A5 terms: clerk of the court, close relationship and harassment.
+- Remaining A5 terms: close relationship and harassment.
 - Whole-Act Batch 16A–16F global sweeps remain **0/6 accepted**; U-157 reverse acceptance and independent qualified South African legal review remain outstanding.
 - The legal subject remains the current DVA text only. See `docs/DVA_SCOPE_MANDATE.md` and the quantified ledger.
 
@@ -27,7 +33,7 @@ The Act 14/2021 s 2 commencement interval remains unresolved under the permitted
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340/U-366: nine “capture” occurrences mapped to 17 statutory source-use-site classes and 17 consumer kinds; U-082 accepted within Act-only scope. s 6A commencement remains unresolved.
 - U-341/U-364/U-367: child locators reconciled to 19 statutory source-use-site classes, active consumers and proof/test anchors; s 1 commencement interval remains separately unresolved.
-- U-342: 31 “clerk of the court” occurrences mapped to DVA-only consumer families; role inventory has duplicate-free and exhaustive proofs; exact-head CI passed.
+- U-342/U-365/U-368: all 31 “clerk of the court” locators mapped to exact DVA paragraphs, active consumers and identity/proof/test anchors; external appointment qualification remains opaque.
 - U-343: all four “close relationship” hits mapped to the definition, domestic-relationship and related-person contexts; U-083 remains open.
 - U-344: the single “disclose by means of an electronic communications service” parent occurrence and all three child routes reconciled to the active DVA-only model; bounded A5 term closure accepted.
 - U-345: all 40 singular “communication” hits and the broader 105/105 singular/plural occurrence audit reconciled; the defined term is restricted to the typed harassment branches; bounded A5 term closure accepted.

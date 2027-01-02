@@ -1,3 +1,9 @@
+## U-368 — clerk-of-the-court source/consumer reverse traceability accepted — 2 January 2027
+
+U-342/U-365/U-368 reconcile all 31 clerk locators to exact DVA paragraph families, 11 semantic source groups and active Act-only consumers. The reverse matrix distinguishes office, individual actor, recipient, service-agent alternative and directive-subject roles, and records identity, proof and positive/negative regression anchors. The Magistrates' Courts Act appointment qualification remains opaque; Act 14/2021 s 2 commencement remains unresolved under the permitted source corpus. Neither is an unrecorded consumer gap.
+
+**A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083 and harassment/U-078). Exact-head full CI [53336870823](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53336870823) passed at `3a748e3dc2da71543bf1641f5bb6ef1505adad66`. The remaining 16 raw secondary-index hits are locator data only, not an acceptance denominator.
+
 ## U-367 — child occurrence and reverse-consumer traceability accepted — 2 January 2027
 
 U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
@@ -8,7 +14,7 @@ The Act 14/2021 s 2 commencement interval remains unresolved under the permitted
 
 Implementation HEAD `54906bf8cf5292f73aed5de107c8612fed430f37`; exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed. U-366 completes the capture statutory source-use-site/consumer bijection (17/17), including completeness, uniqueness, exact mapping and reverse coverage. U-082 and the A5 capture term are accepted within the Act-only corpus.
 
-A5 is **49/52 accepted; 3/52 open**: clerk of the court, close relationship, harassment. External repository/directive operation is excluded from the acceptance denominator; s 6A commencement remains an unresolved statutory boundary. Whole-Act Batch 16A–16F remains 0/6 globally accepted; U-157, named statutory interpretation holds and independent legal review remain outstanding.
+A5 is **50/52 accepted; 2/52 open**: clerk of the court, close relationship, harassment. External repository/directive operation is excluded from the acceptance denominator; s 6A commencement remains an unresolved statutory boundary. Whole-Act Batch 16A–16F remains 0/6 globally accepted; U-157, named statutory interpretation holds and independent legal review remain outstanding.
 
 
 

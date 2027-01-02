@@ -4,7 +4,7 @@ U-366 completes the statutory source-use-site to consumer bijection for capture.
 
 **Capture/U-082 is accepted within the binding Act-only scope.** Actual repository establishment, directive publication/content and external operational availability are not acceptance requirements. The DVA's s 6A reference remains represented; its commencement boundary is unresolved and no date is inferred.
 
-The accepted numerator is now **50/52**, with **3/52 open**: clerk of the court, close relationship and harassment. The three remaining terms have 16 raw secondary-index hits; that is a discovery count, not a legal denominator.
+The accepted numerator is now **50/52**, with **3/52 open**: clerk of the court, close relationship and harassment. The two remaining terms have 16 raw secondary-index hits; that is a discovery count, not a legal denominator.
 
 # A5 U-335 — remaining 5-term per-occurrence closure register
 
@@ -15,7 +15,7 @@ The accepted numerator is now **50/52**, with **3/52 open**: clerk of the court,
 ## Quantified position
 
 - Candidate term inventory: **52/52**.
-- Terms with a bounded, accepted per-occurrence disposition: **49/52**.
+- Terms with a bounded, accepted per-occurrence disposition: **50/52**.
 - Terms still requiring complete per-occurrence disposition: **2/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **47 raw singular exact-string hits** across the three remaining terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
