@@ -61,7 +61,7 @@ theorem dva_s4a_8_notice_service_retains_qualified_section13_actors
         f.stationCommanderServiceFacts.serviceFacts ∧
       DVASection13AffectedRecipientCompliant
         f.respondentServiceFacts.serviceFacts := by
-  exact ⟨h.2.1.1, h.2.2.1⟩
+  exact ⟨h.2.1.1, h.2.2.1.1⟩
 
 theorem dva_s4a_8_notice_service_rejects_wrong_station_commander_event
     (f : DVASection4ASection13NoticeServiceFacts)
