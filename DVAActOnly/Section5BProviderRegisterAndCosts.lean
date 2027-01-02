@@ -39,6 +39,9 @@ inductive DVASection5BProviderRegisterParticular
 structure DVASection5BProviderRegisterEntryFacts where
   providerFacts : DVASection1ElectronicCommunicationsServiceProviderFacts
   canProvideInformationUnderSection5B1b : Prop
+  /-- Ability to furnish the s 5B(1)(b) information to an individual
+  DVA-defined court. -/
+  canProvideInformationToCourt : DVASection1CourtFacts → Prop
   providerName : String
   physicalAddress : String
   postalAddress : String
@@ -51,6 +54,8 @@ def DVASection5BProviderRegisterEntryQualifies
     (f : DVASection5BProviderRegisterEntryFacts) : Prop :=
   DVASection1ElectronicCommunicationsServiceProviderQualifies f.providerFacts ∧
   f.canProvideInformationUnderSection5B1b ∧
+  (∀ courtFacts, DVASection1CourtQualifies courtFacts →
+    f.canProvideInformationToCourt courtFacts) ∧
   f.providerName ≠ "" ∧
   f.physicalAddress ≠ "" ∧
   f.postalAddress ≠ "" ∧
@@ -58,6 +63,14 @@ def DVASection5BProviderRegisterEntryQualifies
   f.telephoneNumber ≠ "" ∧
   f.facsimileNumber ≠ "" ∧
   f.responsiblePersons ≠ []
+
+theorem dva_s5b8_register_entry_requires_information_for_every_DVA_court
+    (entry : DVASection5BProviderRegisterEntryFacts)
+    (h : DVASection5BProviderRegisterEntryQualifies entry)
+    (courtFacts : DVASection1CourtFacts)
+    (hCourt : DVASection1CourtQualifies courtFacts) :
+    entry.canProvideInformationToCourt courtFacts :=
+  h.2.2.1 courtFacts hCourt
 
 structure DVASection5BProviderRegisterFacts where
   directorGeneralIdentity : Nat
