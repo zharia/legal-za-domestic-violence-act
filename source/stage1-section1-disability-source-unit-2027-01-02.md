@@ -26,7 +26,7 @@ No external disability classification is imported. Existing identity-bound prote
 - [x] Impairment-causation limb preserved.
 - [x] Active-core import and executable Main inventory added.
 - [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53278796779](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278796779) passed.
 
 ## Boundary
 
