@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:57 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **36/52 (69.23%)**.
+- Remaining term dispositions: **16/52 (30.77%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **772** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-352 — third-party actor five-occurrence A5 closure — ACCEPTED
+
+U-352 maps all five s 1 literal hits to the six canonical parent/child source units. The outsider, respondent-nexus and actor-conduct limbs remain cumulative; their internal OR alternatives are preserved. Six relationship routes are identity-bound to the same complainant/actor pair, and downstream attribution preserves complainant, respondent and actor identity.
+
+Source: `source/a5-u352-third-party-actor-five-occurrence-a5-closure-2027-01-02.md`. A5 advances to **36/52 accepted; 16/52 open**. The separate U-083 close-relationship interpretation hold remains open.
+
 # Execution update — 2 January 2027, 17:55 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  

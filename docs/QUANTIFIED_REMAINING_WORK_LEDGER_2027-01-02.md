@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:57 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **36/52 (69.23%)**.
+- Remaining term dispositions: **16/52 (30.77%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **772** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-352 — third-party actor five-occurrence A5 closure — ACCEPTED
+
+U-352 maps all five s 1 literal hits to the six canonical parent/child source units. The outsider, respondent-nexus and actor-conduct limbs remain cumulative; their internal OR alternatives are preserved. Six relationship routes are identity-bound to the same complainant/actor pair, and downstream attribution preserves complainant, respondent and actor identity.
+
+Source: `source/a5-u352-third-party-actor-five-occurrence-a5-closure-2027-01-02.md`. A5 advances to **36/52 accepted; 16/52 open**. The separate U-083 close-relationship interpretation hold remains open.
+
 # Execution update — 2 January 2027, 17:55 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
@@ -373,7 +392,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **35/52 terms have accepted bounded per-occurrence dispositions and 17/52 remain open**. The remaining 17 are enumerated with existing evidence and required closure in `source/a5-remaining-17-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **36/52 terms have accepted bounded per-occurrence dispositions and 16/52 remain open**. The remaining 16 are enumerated with existing evidence and required closure in `source/a5-remaining-16-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 777 raw singular exact-string hits across the 17 remaining terms This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
