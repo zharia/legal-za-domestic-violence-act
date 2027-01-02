@@ -1,7 +1,7 @@
 # A5 — DVA-defined complainant operative-consumer audit
 
 **Date:** 29 December 2026  
-**Status:** Partial closure; remaining operative consumer scan open  
+**Status:** U-336 per-occurrence disposition staged; final exact-head CI pending  
 **Scope:** DVA Act 116/1998 and its amendments only. No external enactment supplies the definition or any additional complainant test.
 
 ## Source-first discovery boundary
@@ -22,6 +22,34 @@ The repository's whole-Act transcription was used only as a locator to identify 
 | s 8(3) | `DVAActOnly.Section8WarrantLifecycle` | Further-warrant affidavit/recipient identity is bound to DVA complainant evidence. |
 | s 10 | `DVAActOnly.Section10Variation` | Variation application requires DVA complainant qualification and identity match, including when the complainant is the applicant. |
 | s 13(2) | `DVAActOnly.Section13ServiceAndFees` | When the fee beneficiary role is complainant, the model requires DVA complainant qualification, same-person identity and beneficiary identity. Respondent fee route remains separate. |
+
+
+## U-336 occurrence reconciliation — complainant
+
+The U-336 line-level locator records **210** raw hits in the repository consolidated transcription: **94** in s 1 definition text, **112** in operative DVA sections, **2** in front-matter/table-of-contents headings, and **2** in appended Schedule/Laws Amended text. The latter four are non-operative DVA occurrences. The 94 s 1 hits are covered by the accepted 184/184 semantic source-node audit; they are not additional semantic nodes. The 112 operative section hits are disposed as follows:
+
+| Section | Hits | Consumer disposition |
+|---|---:|---|
+| s 2 | 6 | SAPS assistance/notice; same-person complainant identity in Section2Assistance |
+| s 2A | 2 | functionary reporting trigger; protected-person evidence is bound to protectedPersonIdentity and the complainant-possibility proposition concerns that same person |
+| s 3 | 8 | arrest assistance and same-person complainant evidence |
+| s 4 | 8 | direct, representative and child-in-care application routes; application identity distinguished from primary complainant identity |
+| s 4A | 12 | residence-monitoring notice/threshold composition |
+| s 5 | 9 | interim-order application; complainant identity and child-in-care distinction |
+| s 5B | 5 | electronic provider-direction gateway; DVA complainant qualification and identity match |
+| s 5C | 2 | two complainants and both complainant identities bound in reciprocal/existing-order route |
+| s 6 | 16 | final-order route; same complainant and child-in-care identity boundaries |
+| s 7 | 16 | prohibition, shared-residence and payment routes |
+| s 8 | 9 | further-warrant affidavit/recipient identity |
+| s 10 | 3 | variation application and complainant/applicant identity |
+| s 11 | 2 | attendee/support-person class; DVA wording does not require an individual complainant identity join |
+| s 12 | 1 | territorial connection; original and substituted party-specific connections are identity-bound |
+| s 13 | 3 | fee beneficiary role; complainant qualification, same-person identity and beneficiary identity |
+| s 18 | 2 | prosecution safeguard; individual complainant qualification and same-person identity |
+| s 18B | 6 | complainant is a category of required directive subject matter, not a specific case complainant |
+| s 19 | 2 | complainant is an enumerated recipient category; DVA does not prescribe individual legal-aid eligibility/administration |
+
+The exact line numbers, excerpts and per-line multiplicity are in `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`. The section-level source reconciliation files and consumer modules are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Every occurrence line is assigned to a section/context and a consumer class or non-operative category. The remaining acceptance gate is final exact-head CI and verification that each occurrence line is reconciled to the permitted primary-source section unit/effective interval; no legal interpretation is inferred from the transcription alone.
 
 ## Current verification
 
