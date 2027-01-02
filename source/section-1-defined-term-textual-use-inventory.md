@@ -419,3 +419,9 @@ The section 1(2)(a) preserved remedy now composes the third-party actor outsider
 ## Sheriff definition — corrected operative-use locators and consumer links (27 December 2026)
 
 The text-use row is corrected to the exact operative units: s 5(3)(a)(iii) (service of the interim protection-order packet on the respondent), s 6(5)(b) (service of the final order and warrant on the complainant), and s 13(1)(a) (general service of documents). The s 5 and s 6 consumers use DvaServiceActorDefinitionLink through Section5InterimServiceDefinitionLink and Section6FinalOrderServiceDefinitionLink; s 13 uses Section13SheriffDefinitionLink. Each selected sheriff route requires IsDvaSheriff; clerk and peace-officer routes retain their own qualifications. This is an operative-use locator correction, not a change to the statutory text.
+
+## Director-General — complete bounded occurrence disposition (U-292, 2 January 2027)
+
+The thirteen literal hits in the secondary comparison transcription have been reconciled by office identity and operative provision. The s 1-defined Director-General: Justice and Constitutional Development is used by s 6A repository governance, s 18A directive issuance, s 18B(1)(b) consultation and s 19A(1)(b) failure reporting for s 18A directives. Section 19A(1)(c) concerns the separately responsible s 18B departmental Directors-General. The s 1 “Director-General: Health” and s 5B(8) “Director-General: Communications and Digital Technologies” are separate named offices. The office identity is represented by `DVASection1DirectorGeneralOffice`; the s 5B office has a distinct type. Full disposition: `source/a5-director-general-per-use-disposition-2027-01-02.md`.
+
+This closes the bounded per-occurrence disposition for this one term in the secondary comparison snapshot only. Primary-source/effective-interval reconciliation, excluded commencement instruments and actual office-holder/appointment evidence remain separate gates.

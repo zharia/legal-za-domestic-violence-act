@@ -1,3 +1,8 @@
+## 2 January 2027 — U-292 Director-General per-occurrence disposition — ACCEPTED
+
+Reconciled all thirteen literal “Director-General” hits in the secondary comparison transcription. The s 1-defined Justice and Constitutional Development office is used by s 6A repository governance, s 18A directive issuance, s 18B(1)(b) consultation and s 19A(1)(b) failure reporting. The s 5B(8) Communications and Digital Technologies office, s 1 Director-General: Health, and the s 18B departmental offices remain distinct. Exact module and occurrence dispositions: `source/a5-director-general-per-use-disposition-2027-01-02.md`.
+
+**Quantification:** 13/13 literal hits classified for this term (100% bounded occurrence disposition); one of the 52 A5 candidate terms receives this U-292 disposition. The global 52-term per-use acceptance numerator is not asserted. Source/effective-interval reconciliation and independent legal review remain separate.
 ## 2 January 2027 — U-290 remaining contextual and unnumbered definition source units — ACCEPTED
 
 The remaining eleven nodes are mapped: the s 1(1) interpretive lead-in; prescribed; protection order and its s 6-specific interim exclusion; related person; residence, its inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. External appointment/registration qualifications and regulation content remain opaque.
