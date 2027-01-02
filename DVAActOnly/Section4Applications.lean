@@ -718,7 +718,7 @@ example : DVASection4OnBehalfApplicationQualifies
     DVASection4OnBehalfConsentRequirementSatisfied,
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
-    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection4OnBehalfApplicationQualifies
@@ -739,7 +739,7 @@ example : DVASection4OnBehalfApplicationQualifies
     DVASection4ChildBestInterestsConsentException,
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
-    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection4OnBehalfApplicationQualifies
@@ -758,7 +758,7 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
     DVASection4ChildBestInterestsConsentException,
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
-    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection4ChildIndependentApplicationPermitted
@@ -893,7 +893,7 @@ example : DVASection4OnBehalfApplicationQualifies
     DVASection4OnBehalfConsentRequirementSatisfied,
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
-    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection4OnBehalfApplicationQualifies
@@ -914,7 +914,7 @@ example : ¬ DVASection4OnBehalfApplicationQualifies
     DVASection4ChildBestInterestsConsentException,
     section4FunctionaryCareGiver,
     DVASection1FunctionaryDetailedQualifies,
-    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
+    DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,DVASection1ProtectedPersonFactsQualifies,
     DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
