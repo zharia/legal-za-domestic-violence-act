@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-325 — third-party actor parent and five nested units
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION CORRECTED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed at `05b053f7866c31b2289acd78f52d0e26a039dbf8`, including executable model inventory.
 **Scope:** Six detailed source units: one parent, three top-level limbs and two nested paragraph-(c) alternatives.
 
 ## Canonical source-unit hierarchy
@@ -42,7 +42,7 @@ Paragraph (c)(i) and (c)(ii) are siblings, not cumulative. The actor, respondent
 - [x] Outsider test requires absence of all six relationship routes for the same identities.
 - [x] Corrected paragraph (c)(i) source ID reconciled to B1/B2.
 - [x] Exact-ID theorem, active-core projection and executable Main inventory updated.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53307508754.
+- [x] Documentation-synchronised exact-head full CI — CI 53307508754.
 
 **Accounting:** U-325's six nodes are not added to the accepted 184-node semantic or 720-unit evidence numerators until the corrected source ID and complete exact-head CI pass. U-083's close-relationship interpretation and all global A5/source/effective-interval/legal-review gates remain separate.
