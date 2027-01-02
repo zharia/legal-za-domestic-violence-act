@@ -1,3 +1,9 @@
+## U-300 — 2 January 2027 — stale acceptance-status reconciliation
+
+Reconciled active increment headings against exact Actions evidence for U-271, U-282–U-285, U-293–U-295 and U-297–U-298. Initial failure/repair history remains intact; current acceptance labels no longer claim pending verification after successful later runs. The source record is `source/documentation-status-reconciliation-2027-01-02.md`.
+
+The reconciled tree `f2f530f2a65bf8478de9f505446e946c02f22310` passed exact-head full CI [53298712663](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298712663). The current documentation commit has the identical tree SHA.
+
 ## 2 January 2027 — U-292 to U-298 technical closures; U-299 legal hold
 
 U-292 Director-General: 13/13 literal occurrences classified; exact-head CI [53294934071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53294934071) passed.
