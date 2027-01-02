@@ -1,14 +1,14 @@
 # A5 U-335 — remaining 25-term per-occurrence closure register
 
 **Date:** 2 January 2027  
-**Status:** INVENTORY ACCEPTED; 26 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
+**Status:** INVENTORY ACCEPTED; 25 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
 **Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305.
 
 ## Quantified position
 
 - Candidate term inventory: **52/52**.
-- Terms with a bounded, accepted per-occurrence disposition: **26/52**.
-- Terms still requiring complete per-occurrence disposition: **26/52**.
+- Terms with a bounded, accepted per-occurrence disposition: **27/52**.
+- Terms still requiring complete per-occurrence disposition: **25/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **886 raw exact-string hits** across these 25 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
