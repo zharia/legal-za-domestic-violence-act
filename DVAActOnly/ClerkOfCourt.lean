@@ -25,6 +25,17 @@ def dvaSection1ClerkOfCourtRoles : List DVASection1ClerkOfCourtRole :=
 theorem dva_s1_clerk_of_court_has_two_included_roles :
     dvaSection1ClerkOfCourtRoles.length = 2 := by decide
 
+/-- The clerk-role inventory contains no duplicate roles. -/
+theorem dva_s1_clerk_of_court_roles_are_nodup :
+    dvaSection1ClerkOfCourtRoles.Nodup := by
+  decide
+
+/-- Every constructor in the clerk-role type occurs in the inventory. -/
+theorem dva_s1_clerk_of_court_role_is_in_inventory
+    (role : DVASection1ClerkOfCourtRole) :
+    role ∈ dvaSection1ClerkOfCourtRoles := by
+  cases role <;> decide
+
 structure DVASection1ClerkOfCourtFacts where
   personIdentity : Nat
   role : DVASection1ClerkOfCourtRole

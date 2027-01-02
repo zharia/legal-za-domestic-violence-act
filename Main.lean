@@ -96,6 +96,7 @@ def main : IO Unit := do
   IO.println "Section 1 clerk-of-the-court mapped roles: clerk; assistant clerk"
   IO.println "Section 1 care giver: age over 18; DVA protected recipient; daily-needs responsibility OR substantial contact"
   IO.println "Section 1 capture: document stored in DVA repository using s 6A(3)(i) directive manner AND format (opaque)"
+  IO.println s!"Section 1 clerk-role inventory: {dvaSection1ClerkOfCourtRoles.length} unique and exhaustive roles"
   IO.println s!"Section 1 institutional definition source-unit inventory: {dvaSection1InstitutionalDefinitionSourceUnits.length}"
   IO.println s!"Section 1 remaining definition source-unit inventory: {dvaRemainingSection1SourceUnits.length}"
   IO.println s!"A5 umbrella-only component definition inventory: {dvaSection1A5UmbrellaComponents.length}"

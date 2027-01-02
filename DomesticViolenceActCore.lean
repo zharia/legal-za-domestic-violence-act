@@ -1155,6 +1155,15 @@ theorem act_only_core_s1_clerk_of_court_role_inventory :
     dvaSection1ClerkOfCourtRoles.length = 2 :=
   dva_s1_clerk_of_court_has_two_included_roles
 
+theorem act_only_core_s1_clerk_of_court_role_inventory_is_nodup :
+    dvaSection1ClerkOfCourtRoles.Nodup :=
+  dva_s1_clerk_of_court_roles_are_nodup
+
+theorem act_only_core_s1_clerk_of_court_role_inventory_is_complete
+    (role : DVASection1ClerkOfCourtRole) :
+    role ∈ dvaSection1ClerkOfCourtRoles :=
+  dva_s1_clerk_of_court_role_is_in_inventory role
+
 theorem act_only_core_s1_clerk_of_court_requires_external_section13_appointment
     (f : DVASection1ClerkOfCourtFacts)
     (h : DVASection1ClerkOfCourtQualifies f) :
