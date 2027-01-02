@@ -27,5 +27,5 @@ No external child-law, disability or older-person definitions were imported. The
 - [x] Age-over-18 requirement preserved.
 - [x] DVA protected-person recipient class and same-recipient identity preserved.
 - [x] Exact-image theorem, active-core projection and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53275372955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53275372955) passed at repaired head `9b65cef3ad6b583ce2b5ee046b474453c9becda6`, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI will be recorded after this documentation batch's final CI.

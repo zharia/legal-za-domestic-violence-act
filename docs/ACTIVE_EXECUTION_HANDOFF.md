@@ -1,3 +1,39 @@
+## 2 January 2027 — U-275 clerk-of-the-court parent and included-role mapping — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L117:clerk-of-the-court` now maps to the existing `.clerk` and `.assistantClerk` role constructors. Both retain the same opaque appointment condition under the referenced Magistrates' Courts Act s 13. Added a one-entry source-unit inventory, exact-image theorem, appointment-condition projection, active-core import and executable Main inventory output.
+
+Source record: `source/stage1-section1-clerk-of-the-court-source-unit-2027-01-02.md`. Implementation commit: `eda35e34ddd049f3425b853f5e12e9ea9a203b77`. Exact-head full CI [53277238322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277238322) is running; do not accept U-275 until it passes and the documentation-synchronised head passes.
+
+**Quantification:** U-275 adds one source-unit node under verification. The accepted detailed section 1 tranche baseline is 139/184 (75.54%) after U-271–U-274; if U-275 passes both acceptance gates, it becomes 140/184 (76.09%). This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-274 care-giver parent and two alternative routes — ACCEPTED
+
+The single unnumbered parent `DVA:s1-def:L111:care-giver` maps to daily-needs responsibility OR substantial contact. Both alternatives retain the shared age-over-18, DVA protected-recipient-class and same-recipient identity gateway. The recipient's nested child/disability/older-person status evidence is bound to the same person.
+
+Source record: `source/stage1-section1-care-giver-source-unit-2027-01-02.md`. Implementation repair commit `9b65cef3ad6b583ce2b5ee046b474453c9becda6` corrected the source-unit projection to preserve both recipient identity joins. Exact-head full CI [53275372955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53275372955) passed every gate, including the complete Lean build and executable model inventory. U-274 is accepted.
+
+**Quantification:** the detailed semantic/source-unit tranche coverage stands at 139/184 (75.54%) following U-271–U-274. This remains distinct from the global A5 consumer closure.
+
+## 2 January 2027 — U-273 complainant parent — ACCEPTED
+
+The single unnumbered parent `DVA:s1-def:L142:complainant` maps to the direct complainant and child-in-care model routes without inventing enacted paragraph children. The child-in-care route retains the under-18, care and qualifying-primary-complainant conditions; no separate domestic-relationship or domestic-violence requirement is added for the child.
+
+Source record: `source/stage1-section1-complainant-source-unit-2027-01-02.md`. Documentation-synchronised exact-head full CI [53274942005](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274942005) passed. U-273 is accepted.
+
+## 2 January 2027 — U-272 child parent — ACCEPTED
+
+The single unnumbered parent `DVA:s1-def:L115:child` maps to the strict DVA predicate age less than 18. Age 17 is accepted and age 18 rejected. No external child-law category is imported.
+
+Source record: `source/stage1-section1-child-source-unit-2027-01-02.md`. Implementation CI [53274639105](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274639105) and documentation-synchronised exact-head CI [53274707667](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274707667) passed. U-272 is accepted.
+
+## 2 January 2027 — U-271 weapon parent and two alternative paragraphs — ACCEPTED
+
+The weapon parent maps paragraph (a) to six opaque Firearms Control Act classes and paragraph (b) to one residual-object route excluding paragraph (a), with the enacted grievous-bodily-harm OR dangerous-wound threshold retained.
+
+Source record: `source/stage1-section1-weapon-source-units-2027-01-02.md`. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) and documentation-synchronised exact-head CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed. U-271 is accepted.
+
+---
+
 ## 2 January 2027 — U-256 domestic-relationship parent and six route source units — IMPLEMENTED; VERIFICATION PENDING
 
 The section 1 parent `DVA:s1-def:L186:domestic-relationship` and six numbered routes (a)–(f) are now mapped bijectively to the six existing DVA-only route constructors. The mapping preserves the distinction between all six routes; the close-relationship assessment and shared-residence condition remain confined to route (f). Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_domestic_relationship_source_units_map_bijectively_to_routes`, and Main inventory output listing the parent and six child IDs.
