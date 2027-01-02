@@ -1,4 +1,4 @@
-## 2 January 2027 — U-250 section 5(1A)(a) Family Advocate identity and territorial-context integrity — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
+## 2 January 2027 — U-250 section 5(1A)(a) Family Advocate identity and territorial-context integrity — ACCEPTED
 
 The s 5(1A)(a) model previously represented the Family Advocate's external qualification and the proposition that the application court lies within that advocate's area as uncorrelated propositions. It now carries identity-bearing qualification facts and area facts. The qualification identity must equal the Family Advocate identity; the area record must identify both that advocate and the exact application court; and the court-within-area proposition must hold.
 
