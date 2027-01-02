@@ -1,8 +1,8 @@
-## 2 January 2027 — U-256 domestic-relationship parent and six route source units — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-256 domestic-relationship parent and six route source units — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
 
 The section 1 parent `DVA:s1-def:L186:domestic-relationship` and six numbered routes (a)–(f) are now mapped bijectively to the six existing DVA-only route constructors. The mapping preserves the distinction between all six routes; the close-relationship assessment and shared-residence condition remain confined to route (f). Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_domestic_relationship_source_units_map_bijectively_to_routes`, and Main inventory output listing the parent and six child IDs.
 
-Source record: `source/stage1-section1-domestic-relationship-source-units-2027-01-02.md`. Implementation commits: `131d5041`, `d352302c`, `4c7d9688`. Exact-head full CI pending.
+Source record: `source/stage1-section1-domestic-relationship-source-units-2027-01-02.md`. Implementation commits: `131d5041`, `d352302c`, `4c7d9688`. Exact-head full CI [53254109991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53254109991) passed at source/matrix head `a022628502f4fcadc576706c9443f3eb283a5f21`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-256 is accepted.
 
 **Quantification:** seven accepted detailed semantic tranches cover 23/184 definition-unit nodes (12.5%). U-256 adds seven parent/child nodes under verification; if accepted, the explicit tranche count will be 30/184 (16.30%). This is not the global A5 accepted numerator.
 
