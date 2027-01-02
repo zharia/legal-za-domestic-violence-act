@@ -479,4 +479,111 @@ theorem dva_s13_s5_ordinary_service_rejects_wrong_service_actor
   exact hWrong h.2.2.2.2.2.2.1
 
 
+
+/-! ## U-234 — ordinary immediate service of the s 5(4)(a) show-cause notice
+
+The no-interim-order branch has a distinct clerk-directed show-cause notice.
+Where that service is directed and effected in the prescribed manner, the
+s 13(1)(a) affected-recipient record must describe the same notice, respondent,
+service event and clerk. The implication preserves the no-service branch.
+Court-authorised alternative service remains the separate U-230 route.
+-/
+
+structure DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts where
+  lifecycleFacts : DVASection5NoInterimOrderReturnCaptureFacts
+  servicePrescribedLinkFacts : DVASection5NoOrderServicePrescribedLinkFacts
+  notificationPrescribedLinkFacts : DVASection5NoOrderNotificationPrescribedLinkFacts
+  ordinaryServiceFacts : DVASection13AffectedRecipientFacts
+
+def DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts) : Prop :=
+  DVASection5NoOrderPrescribedReturnLifecycleCompliant
+    f.lifecycleFacts f.servicePrescribedLinkFacts
+    f.notificationPrescribedLinkFacts ∧
+  (f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService →
+    (DVASection13AffectedRecipientCompliant f.ordinaryServiceFacts ∧
+      f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence ∧
+      f.ordinaryServiceFacts.servedPersonIdentity =
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence) ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.servicePrescribedLinkFacts.serviceFacts.clerkFacts))
+
+theorem dva_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant f)
+    (hDirected :
+      f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService) :
+    f.ordinaryServiceFacts.serviceFacts.documentIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence ∧
+      f.ordinaryServiceFacts.servedPersonIdentity =
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence) ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.servicePrescribedLinkFacts.serviceFacts.clerkFacts := by
+  exact h.2 hDirected
+
+theorem dva_s13_s5_no_order_ordinary_service_rejects_wrong_notice
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
+    (hDirected :
+      f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.ordinaryServiceFacts.serviceFacts.documentIdentity ≠
+        f.servicePrescribedLinkFacts.serviceFacts.showCauseNoticeIdentity) :
+    ¬ DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.1
+
+theorem dva_s13_s5_no_order_ordinary_service_rejects_wrong_respondent
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
+    (hDirected :
+      f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.ordinaryServiceFacts.servedPersonIdentity ≠
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.lifecycleFacts.applicationFacts.complainantEvidence)) :
+    ¬ DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.2.2.1
+
+theorem dva_s13_s5_no_order_ordinary_service_rejects_wrong_event
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
+    (hDirected :
+      f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.ordinaryServiceFacts.serviceFacts.serviceEventIdentity ≠
+        f.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.2.2.2.1
+
+theorem dva_s13_s5_no_order_ordinary_service_rejects_wrong_clerk
+    (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
+    (hDirected :
+      f.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.actorIdentity ≠
+        f.servicePrescribedLinkFacts.serviceFacts.clerkIdentity) :
+    ¬ DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.2.2.2.2.1
+
+
 end DomesticViolenceAct
