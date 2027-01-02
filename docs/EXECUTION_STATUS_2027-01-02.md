@@ -1,0 +1,59 @@
+# Controlling execution status — 2 January 2027, 19:05 SAST
+
+**Repository:** `zharia/legal-za-domestic-violence-act`  
+**Branch:** `main` — no branch or pull request created  
+**Repository HEAD:** `aa26272d8843361c6124fa6745c2504a67fd2f72`  
+**Exact-HEAD CI:** [53327152110](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53327152110) — SUCCESS. The complete workflow passed the DVA-only import boundary, whitespace check, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory.  
+**Code baseline:** the immediately preceding implementation commits are covered by the same exact-head workflow; the latest commit is documentation-only.
+
+> This checkpoint supersedes earlier progress headers in the historical execution logs. Older entries are retained as audit history, not current status.
+
+## 1. Quantified position
+
+| Workstream | Accepted / inventoried | Outstanding | Interpretation |
+|---|---:|---:|---|
+| A5 candidate terms | 52/52 inventoried | 0 inventory gaps | Inventory complete; disposition is a separate gate. |
+| A5 per-occurrence term dispositions | **47/52 (90.38%)** | **5/52 (9.62%)** | Five terms remain open; see the canonical five-term register. |
+| A5 residual secondary-index hits | 81 raw hits | Not an acceptance denominator | Discovery count only; terms can overlap and non-operative matches exist. |
+| Prescribed-use inventory | 72/72 | 0 inventory gaps | Consumer/proof/reverse-traceability assurance remains part of the wider work. |
+| Section 1 detailed source-unit mapping | 184/184 | 0 mapping gaps | Mapping does not itself prove every semantic consumer. |
+| Section 1 structural mapping | 185/185 | 0 mapping gaps | Structural completeness is not semantic acceptance. |
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps | U-157 substantive reverse acceptance remains a separate gate. |
+| ActRule inventory | 93/93 | 0 inventory gaps | The inventory count must not be described as a complete independent legal review. |
+| Batch 16 global assurance | 0/6 packages globally accepted | 6 packages | Existing bounded fixes do not constitute a completed global sweep. |
+
+The 47/52 A5 accepted count is taken from the current canonical register, which explicitly lists 47 accepted terms and five outstanding terms. The 81 raw hits are the secondary-index locator total for those five terms; do not treat 81 as the legal occurrence denominator.
+
+## 2. Remaining A5 closure queue
+
+| Term | Existing bounded work | Required closure |
+|---|---|---|
+| Capture — U-340 / U-082 | Nine occurrence classifications; 17 named consumer kinds; duplicate-free/exhaustive kind inventory and lifecycle links | Prove the statutory document universe across ss 4, 4A, 5 and 6 is complete and non-duplicative; reconcile provenance; keep actual s 6A repository/directive establishment and availability separate from model structure and commencement. |
+| Child — U-341 | 25 singular and four plural-form locators classified; consumer families and under-18 boundary mapped | Reconcile each occurrence to the exact current primary-source paragraph; record source-manifest discrepancies; preserve unresolved Act 14/2021 s 2 effective interval; close per-use reverse traceability. |
+| Clerk of the court — U-342 | 31 occurrences mapped; two-role DVA inventory proved duplicate-free and exhaustive; consumer families mapped | Complete source/version/effective-interval acceptance within the permitted corpus; preserve external Magistrates' Courts Act appointment qualification as opaque; obtain independent review. |
+| Close relationship — U-343 / U-083 | Four occurrences classified; five criterion units mapped; same-party and consumer boundaries represented | Qualified legal determination of “with regard to the following criteria” and terminal “or”; do not promote the provisional non-empty-subset model to settled law. |
+| Harassment — U-265 / U-078 | 12 literal occurrences classified; both paragraph (a) belief-scope readings retained | Qualified legal determination of paragraph (a)'s scope; preserve alternative readings until resolved. |
+
+**A5 acceptance rule:** a term is accepted only when the per-occurrence disposition, primary-source/version boundary, operative consumers, positive/negative proof evidence, reverse traceability and exact-head CI are evidenced. A legal interpretation hold cannot be closed by engineering inference.
+
+## 3. Other project-wide completion gates
+
+1. **Batch 16A–16F — global cross-section integrity:** six packages are defined; none has a recorded global sweep acceptance. Complete each package as a bounded batch: source-unit coverage, actor/party/document/event identity, conditional trigger integrity, semantic-vacuity review, positive and negative regressions, active-core projection and exact-head CI.
+2. **U-157 — substantive nested-unit reverse traceability:** the 720/720 source-path mapping is complete, but every operative unit still needs a substantiated route to an active predicate and proof/test, or a reasoned non-formalisation. Reconcile declaration-to-source and source-to-declaration, not merely locator IDs.
+3. **A1 — source currency/effective intervals:** the technical 35-component/49-operation source/version tranche is recorded complete. Do not reopen completed collation or infer proclamation-dependent commencement. Unresolved effective intervals remain explicit.
+4. **Commencement and transitional law:** U-055 (s 6A) remains open; other proclamation-dependent and transitional effects remain reserved under the source manifest. Do not infer operational establishment from model artefacts or administrative preparation.
+5. **Interpretation holds:** U-056, U-076, U-078, U-083, U-096, U-177 and U-299 remain open as recorded. Each requires an issue-specific reasoned disposition, not blanket wording.
+6. **Independent South African legal review:** not completed. The reviewer must be suitably qualified and independent of the repository author; record reviewer, scope, date, findings, limitations and dispositions. Engineering cannot self-approve this gate.
+
+## 4. Work sequence
+
+- **Batch A — documentation integrity:** synchronise all status ledgers, preserve historical snapshots, fix stale denominators and make the five-term queue canonical. (This batch is the present documentation update.)
+- **Batch B — source-grounded technical closures:** complete the child and clerk source reconciliation and capture document-universe proof where the permitted source evidence supports it; run full CI after implementation changes.
+- **Batch C — interpretation packets:** prepare complete evidence packets for U-078 and U-083 and the other named holds; leave decisions open for qualified legal determination.
+- **Batch D — global formal assurance:** execute Batch 16A–16F and U-157 in dependency-aware batches, recording exact counts and evidence.
+- **Batch E — final review and release:** obtain independent legal review, reconcile all holds and produce final completion evidence. The project must not be labelled legally complete while any mandatory legal or commencement gate remains open.
+
+## 5. Completion definition
+
+The project is complete only when the current Act source/version baseline, all applicable effective intervals, every required source-unit semantic disposition, all operative consumer and identity links, proofs/tests, reverse traceability, global cross-section sweeps, interpretation/commencement dispositions and independent legal review are complete and documented. Any genuinely external or unverified matter must remain explicitly qualified; no unsupported completion claim is permitted.
+

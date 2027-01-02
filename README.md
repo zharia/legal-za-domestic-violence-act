@@ -5,7 +5,7 @@
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 43/52 accepted; 9/52 open**.
+- A5 candidate terms: **52/52 inventoried; 47/52 accepted; 5/52 open**
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
@@ -1215,3 +1215,8 @@ The earlier s 5/s 6 ordinary-service joins already bound document, party, event 
 Source record: `source/b2-s13-s5-s6-ordinary-service-prescribed-evidence-sweep-2027-01-02.md`. Code commits: `220384dc` (four wrappers and regressions), `e442ec32c7f88d80d2c121bfab09726fc48be143` (active-core projections). Exact-head full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) passed every gate, including executable model inventory. **U-243–U-246 are ACCEPTED** for these bounded prescribed-evidence compositions.
 
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F, A5/U-157 semantic and reverse mapping, statutory interpretation/commencement holds, U-177 legal interpretation and independent qualified South African legal review remain open.
+
+
+## Current execution status
+
+The controlling quantified checkpoint is [`docs/EXECUTION_STATUS_2027-01-02.md`](docs/EXECUTION_STATUS_2027-01-02.md). A5: **47/52 accepted; 5/52 open**. The project remains **IN PROGRESS — NOT COMPLETE**; see the canonical ledger for remaining technical, interpretation, commencement and independent legal-review gates.

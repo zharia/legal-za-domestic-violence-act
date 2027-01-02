@@ -1,17 +1,16 @@
-## Current quantified status — 2 January 2027
+# Current checkpoint — 2 January 2027, 19:05 SAST
 
-Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+**Controlling status:** `docs/EXECUTION_STATUS_2027-01-02.md`. Repository HEAD `aa26272d8843361c6124fa6745c2504a67fd2f72`; exact-head full CI [53327152110](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53327152110) passed all gates, including full Lean build and executable model inventory.
 
-- Section 1 detailed semantic evidence: **184/184 accepted; 0 outstanding**.
-- Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
-- Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
-- ActRule inventory: **93/93**.
-- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **27/52**; **25/52 remain open** under U-335.
-- Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
-- Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
-- Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
+**Current A5:** 47/52 accepted (90.38%); 5/52 remain open. The residual secondary index records 81 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed mapping 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, named interpretation/commencement holds and independent qualified South African legal review remain open.
 
-Latest verified implementation head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`; exact-head full CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) passed. Latest documentation changes are awaiting their own exact-head CI; do not infer those runs have passed until confirmed.
+> This checkpoint supersedes older progress headers below. Historical entries are retained for audit chronology and must not be read as current status.
+
+---
+
+## Current quantified status — superseded by the 19:05 SAST checkpoint
+
+The authoritative current figures are in `docs/EXECUTION_STATUS_2027-01-02.md`. The earlier block below is retained as historical execution evidence and must not be treated as current.
 
 ## U-311/U-312 — ACCEPTED; current section 1 semantic count 118/184
 

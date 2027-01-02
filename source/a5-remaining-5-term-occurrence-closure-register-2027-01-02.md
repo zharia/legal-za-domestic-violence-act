@@ -1,7 +1,7 @@
 # A5 U-335 — remaining 5-term per-occurrence closure register
 
 **Date:** 2 January 2027  
-**Status:** INVENTORY ACCEPTED; 5 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
+**Status:** INVENTORY ACCEPTED; 5 TERM-LEVEL DISPOSITIONS REMAIN OPEN — CURRENT AT 19:05 SAST  
 **Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305 and U-338/U-344/U-345/U-346/U-347/U-348/U-349/U-350/U-351/U-352/U-353/U-354/U-355/U-356/U-357/U-358/U-359/U-360/U-361/U-362/U-363.
 
 ## Quantified position
