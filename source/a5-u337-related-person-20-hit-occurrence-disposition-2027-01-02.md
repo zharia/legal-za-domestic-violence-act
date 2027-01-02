@@ -9,16 +9,16 @@
 
 | No. | Transcription locator | Statutory location | Classification / consumer |
 |---:|---:|---|---|
-| 1 | 230 | s 1(1), related-person-abuse definition | Operative definition component; RelatedPersonAbuse.lean and domestic-violence umbrella |
+| 1 | 230 | s 1(1), defined-term label “related person abuse” | Definition label/sub-string hit, not a separate operative use of “related person”; the operative paragraph uses are separately listed below. |
 | 2 | 379 | s 1(1), harassment definition | Operative defined-term use; Harassment.lean, route-specific same-complainant/target identity |
-| 3 | 412 | s 1(1), sexual-harassment definition | Operative defined-term use; SexualHarassment.lean, related person is content subject, complainant remains harassment target |
-| 4 | 424 | s 1(1), sexual-harassment definition | Operative defined-term use; same sexual-harassment content route and identity binding |
+| 3 | 412 | s 1(1), harassment definition, paragraph (h)(iii) | Operative defined-term use; Harassment.lean, related person is included in the belief-of-harm alternative. |
+| 4 | 424 | s 1(1), harassment definition, paragraph (i)(iv) | Operative defined-term use; Harassment.lean, related person is included in the belief-of-harm alternative. |
 | 5 | 495 | s 1(1), related-person definition | Definition parent; family OR household OR court-assessed close relationship |
-| 6 | 498 | s 1(1), related-person definition | Definition continuation; court-assessed close-relationship route |
-| 7 | 501 | s 1(1), related-person definition | Definition continuation; court assessment criteria |
-| 8 | 503 | s 1(1), related-person definition | Definition continuation; court assessment criteria |
-| 9 | 506 | s 1(1), related-person definition | Definition continuation; court assessment criteria |
-| 10 | 541 | s 1(1), sexual-harassment definition | Operative defined-term use; same related-person content subject |
+| 6 | 498 | s 1(1), defined-term label “related person abuse” | Definition label/sub-string hit, not a separate operative use of “related person”; the operative paragraph uses are separately listed below. |
+| 7 | 501 | s 1(1), related-person-abuse definition, paragraph (a) | Operative use; RelatedPersonAbuse.lean, threatened violence/property damage to a related person. |
+| 8 | 503 | s 1(1), related-person-abuse definition, paragraph (b) | Operative use; RelatedPersonAbuse.lean, threat directed at a related person. |
+| 9 | 506 | s 1(1), related-person-abuse definition, paragraph (c) | Operative use; RelatedPersonAbuse.lean, threat by a related person against the complainant. |
+| 10 | 541 | s 1(1), sexual-harassment definition, paragraph (b)(ii) | Operative use; SexualHarassment.lean, related person is the subject of the content, complainant remains the harassment target. |
 | 11 | 1563 | s 7(5), address protection | Operative use; Section7AddressProtection.lean, same complainant/protected-person/order identities |
 | 12 | 1567 | s 7(5), address protection | Operative use; related-person protected-person route |
 | 13 | 1572 | s 7(5), child safeguards | Operative use; Section7ChildSafeguards.lean, same protected-person identity and child conditions |
@@ -29,6 +29,10 @@
 | 18 | 1687 | s 9(1), weapon seizure | Operative use; related-person best-interests subject; may differ from threat target |
 | 19 | 1946 | s 18(1), prosecution aggravation | Operative use; Section18Prosecution.lean, related-person grievous-harm/dangerous-wound aggravator |
 | 20 | 1948 | s 18(1), prosecution aggravation | Operative use; related-person weapon-threat aggravator |
+
+## Locator correction — 2 January 2027
+
+The line-level source text was checked against the repository transcription. Three important distinctions are now explicit: line 230 is the “related person abuse” defined-term label; lines 498 and 230 are definition labels, not separate operative uses of the defined term “related person”; lines 412 and 424 are harassment paragraphs (h)(iii) and (i)(iv), not sexual-harassment provisions. The actual related-person operative routes in s 1 include the harassment paragraphs, the three related-person-abuse paragraphs and sexual-harassment paragraph (b)(ii). This correction prevents a heading/sub-string hit from being counted as an additional operative consumer.
 
 ## Semantic and identity disposition
 
