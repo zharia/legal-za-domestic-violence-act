@@ -56,3 +56,12 @@ Positive/negative regressions cover both the additional route and rejection when
 
 
 **Identity composition update:** economic-abuse complainant identity is bound to the incident target; positive and mismatch regressions are included. The combined code head passed full CI as recorded above.
+
+
+## U-260 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L250:economic-abuse` has four numbered paragraph routes (a)–(d). Paragraph (d) is itself the parent of two nested coercion targets: relinquishing control over assets/income, or signing a legal document enabling another person to manage the complainant's finances. These nested units are preserved separately.
+
+The model's `otherIncluded` constructor represents the non-exhaustive opening “includes”; it is not treated as a fifth numbered paragraph. The four numbered children map to four typed route tags, while the nested children map to the two `DVASection1EconomicCoercionTarget` constructors. Exact-image proofs and active-core projections preserve both hierarchies.
+
+Implementation commit: `255ce697047f6f41ce209af655edcb3ea55aab15`. Exact-head full CI pending.
