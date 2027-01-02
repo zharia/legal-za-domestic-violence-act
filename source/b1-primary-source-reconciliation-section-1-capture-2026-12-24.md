@@ -118,3 +118,8 @@ The older status text above predates the later document-specific links and shoul
 ## Act-only formalisation acceptance — 28 December 2026
 
 `DVAActOnly/Capture.lean` is integrated into `DomesticViolenceActCore` and the executable inventory. It requires a qualifying DVA integrated repository, actual document storage, and BOTH the manner and format provided for in DVA s 6A(3)(i) directives. Directive content remains opaque. Exact-head full CI [52192542592](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52192542592) passed at `fd38fcc291d58fa6ab4afb4949420040ab835d20`, including full DVA-only Lean build and executable inventory. This does not establish s 6A commencement or directive availability.
+
+
+## U-288 source-unit mapping — 2 January 2027
+
+`DVAActOnly.CaptureSourceUnits` now maps the parent `DVA:s1-def:L103:capture` to the two conjunctive children `DVA:s-1:L105:a` (manner) and `DVA:s-1:L107:b` (format). The shared integrated-repository/directive qualifier remains common to both. Directive content remains opaque; Proclamation R.117/2023 expressly excepted s 6A from commencement. Source record: `source/stage1-section1-capture-source-units-2027-01-02.md`. Implementation commit `4eec8124129aa82b5f0d0e33b26e8b791efe8a68`; exact-head CI pending.
