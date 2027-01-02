@@ -978,4 +978,165 @@ example : DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant
     u234OrdinaryServiceFacts,u233Relationship,u233PhysicalAbuse]
 
 
+
+/-! ## U-236 — ordinary s 13 service of the s 5(4)(a) application packet
+
+The no-order route serves both the prescribed show-cause notice and a copy
+of the application with supporting affidavits. U-234 binds the notice;
+this composition binds the application/affidavit packet to its own s 13
+ordinary-service record, under the same clerk-directed trigger and event.
+-/
+
+structure DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts where
+  noOrderLifecycleFacts : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts
+  applicationPacketServiceFacts : DVASection13AffectedRecipientFacts
+
+def DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts) : Prop :=
+  DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant
+    f.noOrderLifecycleFacts ∧
+  (f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService →
+    (DVASection13AffectedRecipientCompliant f.applicationPacketServiceFacts ∧
+      f.applicationPacketServiceFacts.serviceFacts.documentIdentity =
+        f.noOrderLifecycleFacts.lifecycleFacts.applicationIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence ∧
+      f.applicationPacketServiceFacts.servedPersonIdentity =
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence) ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceEventIdentity =
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkFacts))
+
+theorem dva_s13_s5_no_order_application_packet_uses_same_application_respondent_event_and_clerk
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant f)
+    (hDirected :
+      f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService) :
+    f.applicationPacketServiceFacts.serviceFacts.documentIdentity =
+        f.noOrderLifecycleFacts.lifecycleFacts.applicationIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence ∧
+      f.applicationPacketServiceFacts.servedPersonIdentity =
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence) ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceEventIdentity =
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkFacts := by
+  exact (h.2 hDirected).2
+
+theorem dva_s13_s5_no_order_application_packet_rejects_wrong_application_document
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts)
+    (hDirected :
+      f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.applicationPacketServiceFacts.serviceFacts.documentIdentity ≠
+        f.noOrderLifecycleFacts.lifecycleFacts.applicationIdentity) :
+    ¬ DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.1
+
+theorem dva_s13_s5_no_order_application_packet_rejects_wrong_respondent
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts)
+    (hDirected :
+      f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.applicationPacketServiceFacts.servedPersonIdentity ≠
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence)) :
+    ¬ DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.2.2.1
+
+theorem dva_s13_s5_no_order_application_packet_rejects_wrong_service_event
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts)
+    (hDirected :
+      f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.applicationPacketServiceFacts.serviceFacts.serviceEventIdentity ≠
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity) :
+    ¬ DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.2.2.2.1
+
+theorem dva_s13_s5_no_order_application_packet_rejects_wrong_clerk
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts)
+    (hDirected :
+      f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService)
+    (hWrong :
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.actorIdentity ≠
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkIdentity) :
+    ¬ DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant f := by
+  intro h
+  exact hWrong (h.2 hDirected).2.2.2.2.2.1
+
+private def u236ApplicationPacketServiceFacts : DVASection13AffectedRecipientFacts :=
+  { serviceFacts := {
+      serviceActorFacts := {
+        route := .clerk
+        actorIdentity := 50
+        clerkFacts := some u234NoOrderReturnConsumer.clerkFacts
+        sheriffFacts := none
+        peaceOfficerFacts := none }
+      personAffectedIdentity := 20
+      documentIdentity := 500
+      serviceEventIdentity := 520
+      serviceLocation := .residence
+      serviceEffectedImmediately := True
+      serviceInPrescribedManner := True }
+    peaceOfficerFacts := none
+    servedPersonIdentity := some 20 }
+
+private def u236PositiveFixture : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts :=
+  { noOrderLifecycleFacts := u234PositiveFixture
+    applicationPacketServiceFacts := u236ApplicationPacketServiceFacts }
+
+example : DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant
+    u236PositiveFixture := by
+  simp [DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant,
+    DVASection13Section5NoOrderOrdinaryServiceLifecycleCompliant,
+    DVASection5NoOrderPrescribedReturnLifecycleCompliant,
+    DVASection5NoInterimOrderReturnCaptureLinked,
+    DVASection5NoOrderServicePrescribedLinked,
+    DVASection5NoOrderNotificationPrescribedLinked,
+    DVASection4DirectApplicationPermitted,
+    DVASection5ClerkNoInterimOrderNotificationSatisfied,
+    DVASection5ClerkCauseRespondentServiceSatisfied,
+    DVASection13AffectedRecipientCompliant,
+    DVASection13ServiceActorDefinitionLinkedQualifies,
+    DVASection13ServiceActorQualifies,
+    DVASection1ComplainantQualifies,
+    DVASection1DirectComplainantQualifies,
+    DVASection1ComplainantPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1DomesticRelationshipEstablished,
+    DVASection1DomesticViolenceQualifies,
+    DVASection1DomesticViolenceEvidenceForm,
+    DVASection1DomesticViolenceEvidenceComplainantIdentity,
+    DVASection1DomesticViolenceEvidenceQualifies,
+    DVASection1PhysicalAbuseQualifies,
+    DVASection1CaptureConsumerLinked,
+    DVASection1ClerkOfCourtQualifies,
+    DVASection1CaptureQualifies,
+    DVASection1IntegratedElectronicRepositoryQualifies,
+    DVASection1PrescribedUseEvidenceQualifies,
+    DVASection1PrescribedQualifies,
+    u236PositiveFixture,u236ApplicationPacketServiceFacts,
+    u234PositiveFixture,u234NoOrderReturnCaptureFacts,
+    u234NoOrderApplicationFacts,u234NoOrderReturnConsumer,
+    u234NoOrderServicePrescribedLinkFacts,
+    u234NoOrderNotificationPrescribedLinkFacts,
+    u234OrdinaryServiceFacts,u233Relationship,u233PhysicalAbuse]
+
+
 end DomesticViolenceAct
