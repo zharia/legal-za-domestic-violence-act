@@ -147,6 +147,7 @@ import DVAActOnly.ElderAbuse
 import DVAActOnly.CoerciveBehaviour
 import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
+import DVAActOnly.ChildExposureSourceUnits
 import DVAActOnly.UnauthorisedEntry
 import DVAActOnly.Section3APrivateResidenceEntry
 import DVAActOnly.Section3ArrestAssistance
@@ -1028,6 +1029,12 @@ theorem act_only_core_s1_unauthorised_entry_premises_inventory :
 theorem act_only_core_s1_child_exposure_mode_inventory :
     dvaSection1ChildExposureModes.length = 3 :=
   dva_s1_child_exposure_has_three_modes
+
+theorem act_only_core_s1_child_exposure_source_units_preserve_alternatives :
+    dvaSection1ChildExposureModes =
+      dvaSection1ChildExposureSourceUnits.flatMap
+        dvaSection1ChildExposureModesForSourceUnit :=
+  dva_s1_child_exposure_source_units_are_exact_mode_image
 
 theorem act_only_core_s1_controlling_behaviour_effect_inventory :
     dvaSection1ControllingBehaviourEffects.length = 2 :=

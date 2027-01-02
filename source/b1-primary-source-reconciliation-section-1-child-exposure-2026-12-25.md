@@ -3,7 +3,7 @@
 **Review date:** 25 December 2026  
 **DVA anchor:** s 1(1), definition of “expose a child to domestic violence”  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 11  
-**Commencement:** 14 April 2023 under Proclamation R.117/2023  
+**Commencement:** unresolved within the permitted source corpus; Act 14/2021 s 28(1) makes commencement proclamation-dependent, and proclamations are excluded from substantive source use  
 **Status:** source hierarchy and element-level model correction implemented; exact-head CI pending.
 
 ## 1. Source hierarchy
@@ -39,7 +39,14 @@ The model does not determine whether the child actually saw/heard the incident o
 - [x] Apply the under-18 child definition.
 - [x] Bind the exposed child to the incident target.
 - [x] Add positive, negative, age-boundary and identity regressions.
-- [ ] Exact-head full Lean CI, including executable model inventory.
+- [x] Exact-head full Lean CI for the existing child-exposure model passed in subsequent whole-core runs; U-258 adds explicit source-unit mappings and must receive its own exact-head CI.
 - [ ] Independent South African legal review.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+
+## U-258 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L348:expose-a-child-to-domestic-violence` and two paragraph children are now explicitly mapped. Paragraph (a) maps to the see-OR-hear modes; paragraph (b) maps to the experience-effects mode. The exact-image theorem preserves all three existing modes without converting the statutory two-alternative structure into three sibling paragraphs. The opening intentionality condition remains common to both alternatives and remains in the existing predicate.
+
+Implementation: `DVAActOnly/ChildExposureSourceUnits.lean`, active-core projection and executable Main inventory. Exact-head full CI pending.
