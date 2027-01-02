@@ -189,7 +189,7 @@ def main : IO Unit := do
   IO.println s!"Section 1 domestic-relationship child source-unit inventory: {dvaSection1DomesticRelationshipSourceUnits.length}"
   IO.println s!"Section 1 domestic-relationship routes: {dvaSection1DomesticRelationshipRoutes.length}"
   IO.println s!"Section 1 close-relationship criteria: {dvaSection1CloseRelationshipCriteria.length}"
-  IO.println s!"Section 1 close-relationship interpretation alternatives: {dvaSection1CloseRelationshipCriteriaInterpretations}"
+  IO.println s!"Section 1 close-relationship interpretation alternatives: {dvaSection1CloseRelationshipCriteriaInterpretations.length} (all-five; one-or-more)"
   IO.println s!"Section 1 close-relationship provisional default: one-or-more criteria; U-083 unresolved"
   IO.println "Section 1 close-relationship child source units: DVA:s-1:L123:a; DVA:s-1:L125:b; DVA:s-1:L127:c; DVA:s-1:L129:d; DVA:s-1:L131:e"
   IO.println s!"Section 1 close-relationship source-unit inventory: {dvaSection1CloseRelationshipSourceUnits.length}"
