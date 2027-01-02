@@ -120,9 +120,9 @@ A new bounded service-actor consumer tranche is recorded in `source/a5-section1-
 
 ---
 
-## Superseding continuation — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
+## Historical checkpoint — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
 
-**Latest accepted code head:** `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. U-219–U-230 are accepted bounded technical corrections.
+Historical U-219–U-230 checkpoint: code head `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. Subsequent accepted U-239–U-241 are recorded in the current checkpoints above.
 
 **U-225 — s 10(1)(a) prescribed application evidence:** wrappers for variation-application, court-decision and clerk-notice routes require the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction binds use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included. Exact-head CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed at `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`.
 
@@ -231,7 +231,7 @@ Global Batch 16A–16F, U-157 substantive reverse traceability, retained legal i
 
 **Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
 
-**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; reconcile all 693 nested units to predicates/proofs/tests and the 720-row reverse traceability register; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; complete Stage 1 semantic/version/proof/test acceptance across all 720 source units; structural source-path and reverse-ID mapping is already accepted; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
 
 > **CONTROLLING WHOLE-ACT COMPLETION PLAN — 29 DECEMBER 2026**  
 > The aggregate report, per-section status, ordered completion sequence and acceptance criteria are consolidated in [WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md](WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md). Traceability is incomplete until every nested statutory unit maps to a Lean representation/test or explicit unresolved disposition, and every operative Lean proposition maps back to a permitted DVA source unit. Stage 1 has identified an s 4(4) destination-court omission; the active model now carries the DVA-defined court and same destination identity. See `source/dva-section4-4-court-definition-and-child-route-closure-2026-12-29.md`; exact-head full CI [52507473410](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52507473410) passed at `b54bea35ab0d757fdc0c357d15c3d42d77324847`; the correction is accepted, while full s 4 closure remains open.  
@@ -340,7 +340,7 @@ The current 693-node output attachment relation has 483 attached IDs, 210 unatta
 
 ## 29 December 2026 — disposition of 26 component roots
 
-The 26 remaining unattached component roots are structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are section 1 definition units. Their 52-term candidate-level A5 dispositions and 185-node source hierarchy mapping are accepted; the remaining work is exhaustive per-use consumer-to-active-predicate/proof/test and reverse declaration mapping, with source/version disposition. The raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown across 693 nodes. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`.
+The 26 unattached structural component roots are explicitly dispositioned as headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are section 1 definition units. Their 52-term candidate-level A5 dispositions and 185-node source hierarchy mapping are accepted; the remaining work is exhaustive per-use consumer-to-active-predicate/proof/test and reverse declaration mapping, with source/version disposition. The raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown across 693 nodes. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`.
 
 
 ## 29 December 2026 — section 5B identification-information content refinement
