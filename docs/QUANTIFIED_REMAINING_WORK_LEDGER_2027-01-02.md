@@ -1,12 +1,12 @@
 ## U-337 — STAGED; related-person 20-hit disposition
 
-U-337 records all 20 located related-person hits and the associated active consumer families. It is not accepted: primary Gazette line-by-line collation and documentation-synchronised exact-head full CI remain outstanding. U-083 remains open. Current A5 term accounting is unchanged at **25/52 accepted; 27/52 outstanding**.
+U-337 records all 20 located related-person hits and the associated active consumer families. It is not accepted: primary Gazette line-by-line collation and documentation-synchronised exact-head full CI remain outstanding. U-083 remains open. Current A5 term accounting is unchanged at **26/52 accepted; 26/52 outstanding**.
 
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
 U-336 line-indexed complainant (210), respondent (108), court (196) and protection order (83) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 597 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
 
-U-336 closes no additional A5 term yet. The four terms remain in the 27/52 open queue until each line is reconciled to the current primary source, subsection, typed consumer, proof/test and reverse source traceability.
+U-336 closes court under the existing bounded court-definition consumer closure; complainant per-occurrence disposition is staged pending exact-head CI, while respondent and protection order remain open. Complainant, respondent and protection order remain in the 26/52 open queue; court is accepted under the bounded 3 April 2024 snapshot. until each line is reconciled to the current primary source, subsection, typed consumer, proof/test and reverse source traceability.
 
 ## Current execution snapshot — 2 January 2027 (supersedes older totals below)
 
@@ -16,7 +16,7 @@ U-336 closes no additional A5 term yet. The four terms remain in the 27/52 open 
 - Section 1 structural source/model matrix: **185/185 accepted; 0 mapping gaps**.
 - Whole-Act source-path mappings: **720/720; 0 mapping gaps**.
 - ActRule inventory: **93/93; 0 mapping gaps**. Global semantic assurance remains separate.
-- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **25/52**. Outstanding: **27/52**. U-335 records the remaining 27; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
+- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **26/52**. Outstanding: **26/52**. U-335 records the remaining 26; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
 - Prescribed-use inventory: **72/72**. Per-use consumer/proof/reverse-traceability acceptance remains open; the 72 inventory is not itself closure.
 - Batch 16A–16F: **6/6 packages defined; 0/6 global package sweeps accepted**. Bounded corrections exist, but global whole-Act assurance is outstanding.
 - Legal/source interpretation holds: **7 named holds U-056/U-076/U-078/U-083/U-096/U-177/U-299**, plus s 6A and commencement/effective-interval questions. Independent qualified South African legal review: **not obtained**.
@@ -159,7 +159,7 @@ The 720/720 source-path mapping and unit-level evidence accounting are accepted.
 | Detailed section 1 semantic tranches | **184/184** | **0** | U-330–U-334 close the final 23 unique nodes; exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed; later exact-head CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) also passed. |
 | Structural section 1 source/model matrix | 185/185 | 0 mapping gaps | Structural mapping only. |
 | Prescribed-use sites | 72/72 | 0 inventory/join gaps | Does not close the other 51 candidate terms. |
-| Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | 25/52 terms closed | 27/52 terms open | U-335 records the 28-term queue and 888 provisional secondary-transcription hits; primary-source reconciliation and occurrence-by-occurrence consumer/proof/reverse-traceability closure remain outstanding. |
+| Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | 26/52 terms closed | 26/52 terms open | U-335 records the 28-term queue and 888 provisional secondary-transcription hits; primary-source reconciliation and occurrence-by-occurrence consumer/proof/reverse-traceability closure remain outstanding. |
 
 Recent bounded A5 occurrence dispositions: Director-General 13/13; domestic relationship 10/10; Minister 10/10; nested functionary roles 19/19 across six terms; peace officer 14/14; sheriff 6/6; weapon 15/15. These are separate term-specific slices and must not be added as if they were disjoint statutory consumers. U-155/U-156 also record the 46-hit domestic-violence umbrella scan. These results do not create a global A5 acceptance numerator.
 
