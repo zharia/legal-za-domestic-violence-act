@@ -1,11 +1,15 @@
-## 2 January 2027 — Batch 16A, 16B and 16C ACCEPTED
+## 2 January 2027 — Batch 16A, 16B, 16C and 16D ACCEPTED
 
-**Package count:** 3/6 accepted (50%); Batch 16D–16F remain open.  
-**Audits:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md`, `source/b2-batch16b-order-court-proceeding-continuity-2027-01-02.md` and `source/b2-batch16c-incident-communication-evidence-continuity-2027-01-02.md`.
+**Package count:** 4/6 accepted (66.67%); Batch 16E–16F remain open.  
+**Audits:** `source/b2-batch16a-actor-protected-person-continuity-2027-01-02.md`, `source/b2-batch16b-order-court-proceeding-continuity-2027-01-02.md`, `source/b2-batch16c-incident-communication-evidence-continuity-2027-01-02.md` and `source/b2-batch16d-statutory-alternatives-conditionality-2027-01-02.md`.
 
-Batch 16A accepts 10/10 actor-role groups and 3/3 DVA protected-person classes. Batch 16B accepts 12/12 order/court/proceeding lifecycle families. Batch 16C accepts 12/12 incident/communication/evidence chronology families. U-177, U-076, U-078/U-083, U-299 and U-055 holds remain explicit; none is silently resolved.
+Batch 16A accepts 10/10 actor-role groups and 3/3 protected-person classes. Batch 16B accepts 12/12 order/court/proceeding lifecycle families. Batch 16C accepts 12/12 incident/communication/evidence chronology families. Batch 16D accepts 11/11 statutory alternative/conditionality families; exact-head full CI [53349767155](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53349767155) passed at `8fe520e89f48b28c80b39e327d5c921d65ade295`. U-177, U-076, U-078/U-083, U-096, U-299 and U-055 holds remain explicit; none is silently resolved.
 
-Earlier 0/6, 1/6 and 2/6 package-count statements below are historical checkpoints and are superseded by these dated acceptance records.
+Earlier 0/6, 1/6, 2/6 and 3/6 package-count statements below are historical checkpoints and are superseded by these dated acceptance records.
+
+## U-374 — explicit fixture qualification and prescribed-notification inputs — 2 January 2027
+
+Batch 16E bounded correction: removed implicit `True` qualification defaults from the s 2A medical-practitioner/social-worker fixture constructors, replaced route scaffolding with an all-empty `functionaryBase`, required explicit qualification arguments, and added negative unqualified-route examples. Removed the default-`True` s 5(7)(b) prescribed-notification field and made the lifecycle fixture state it explicitly. The full prescribed-link wrapper and its negative regression remain intact. Source: `source/b2-u374-explicit-fixture-qualification-and-prescribed-notification-inputs-2027-01-02.md`. Package 16E remains open pending the 201-module global audit.
 
 ---
 

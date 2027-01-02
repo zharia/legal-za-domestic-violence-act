@@ -12,13 +12,13 @@ directives or designation notices.
 -/
 
 
-def functionaryMedical (personIdentity : Nat) (qualification : Prop := True) :
+def functionaryBase
+    (personIdentity : Nat)
+    (route : DVASection1FunctionaryRoute) :
     DVASection1FunctionaryDetailedEvidence :=
   { personIdentity := personIdentity
-    route := .medicalPractitioner
-    medicalPractitionerEvidence := some {
-      personIdentity := personIdentity
-      registeredAsMedicalPractitionerUnderReferencedAct := qualification }
+    route := route
+    medicalPractitionerEvidence := none
     healthCarePersonnelEvidence := none
     socialWorkerEvidence := none
     publicHealthEstablishmentOfficialEvidence := none
@@ -26,29 +26,30 @@ def functionaryMedical (personIdentity : Nat) (qualification : Prop := True) :
     careGiverEvidence := none
     section2A1Designation := none }
 
-def functionarySocialWorker (personIdentity : Nat) :
+def functionaryMedical (personIdentity : Nat) (qualification : Prop) :
     DVASection1FunctionaryDetailedEvidence :=
-  { (functionaryMedical personIdentity) with
-    route := .socialWorker
-    medicalPractitionerEvidence := none
+  { functionaryBase personIdentity .medicalPractitioner with
+    medicalPractitionerEvidence := some {
+      personIdentity := personIdentity
+      registeredAsMedicalPractitionerUnderReferencedAct := qualification } }
+
+def functionarySocialWorker (personIdentity : Nat) (qualification : Prop) :
+    DVASection1FunctionaryDetailedEvidence :=
+  { functionaryBase personIdentity .socialWorker with
     socialWorkerEvidence := some {
       personIdentity := personIdentity
-      qualifiesUnderReferencedDefinition := True } }
+      qualifiesUnderReferencedDefinition := qualification } }
 
 def functionaryCareGiver (personIdentity : Nat)
     (careGiverFacts : DVASection1CareGiverFacts) :
     DVASection1FunctionaryDetailedEvidence :=
-  { (functionaryMedical personIdentity) with
-    route := .careGiver
-    medicalPractitionerEvidence := none
+  { functionaryBase personIdentity .careGiver with
     careGiverEvidence := some careGiverFacts }
 
 def functionaryDesignated (personIdentity : Nat)
     (designation : DVASection2A1DesignationFacts) :
     DVASection1FunctionaryDetailedEvidence :=
-  { (functionaryMedical personIdentity) with
-    route := .additionalPersonDesignatedUnderSection2A1
-    medicalPractitionerEvidence := none
+  { functionaryBase personIdentity .additionalPersonDesignatedUnderSection2A1 with
     section2A1Designation := some designation }
 
 structure DVASection2AFunctionaryReportingFacts where
@@ -261,7 +262,7 @@ theorem dva_s2a_further_services_require_prior_risk_assessment_evaluation
 
 example : DVASection2AMayProvideOrRefer
     { reporterIdentity := 1
-      functionaryEvidence := functionarySocialWorker 1
+      functionaryEvidence := functionarySocialWorker 1 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
       protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
@@ -280,7 +281,7 @@ example : DVASection2AMayProvideOrRefer
 
 example : ¬ DVASection2AMayProvideOrRefer
     { reporterIdentity := 1
-      functionaryEvidence := functionarySocialWorker 1
+      functionaryEvidence := functionarySocialWorker 1 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
       protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
@@ -294,7 +295,7 @@ example : ¬ DVASection2AMayProvideOrRefer
   intro h
   have hTrigger : DVASection2AReportingTrigger
       { reporterIdentity := 1
-        functionaryEvidence := functionarySocialWorker 1
+        functionaryEvidence := functionarySocialWorker 1 True
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
         protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
@@ -415,9 +416,19 @@ example : DVASection2AReportingTrigger
     DVASection2A1DesignationValid, DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
     DVASection1Child, DVASection1DisabilityQualifies]
 
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    (functionaryMedical 77 False) := by
+  simp [DVASection1FunctionaryDetailedQualifies,
+    DVASection1MedicalPractitionerQualifies,functionaryMedical,functionaryBase]
+
+example : ¬ DVASection1FunctionaryDetailedQualifies
+    (functionarySocialWorker 77 False) := by
+  simp [DVASection1FunctionaryDetailedQualifies,
+    DVASection1SocialWorkerQualifies,functionarySocialWorker,functionaryBase]
+
 example : DVASection2ACompliant
     { reporterIdentity := 77
-      functionaryEvidence := functionaryMedical 77
+      functionaryEvidence := functionaryMedical 77 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
       protectedPersonEvidence := DVASection1ProtectedPersonFacts.ofDisability 1 {
@@ -439,7 +450,7 @@ example : DVASection2ACompliant
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := functionarySocialWorker 77
+      functionaryEvidence := functionarySocialWorker 77 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
       protectedPersonEvidence := { personIdentity := 1, statusEvidence := .olderPerson True }
@@ -459,7 +470,7 @@ example : ¬ DVASection2AReportingTrigger
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := functionaryMedical 77
+      functionaryEvidence := functionaryMedical 77 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
       protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 18 }
@@ -553,7 +564,7 @@ example : DVASection2AFullCompliance
     { reportingFacts := {
         reporterIdentity := 77
         reportIdentity := 601
-        functionaryEvidence := functionaryMedical 77
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
         protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
@@ -586,7 +597,7 @@ example : ¬ DVASection2AFullCompliance
     { reportingFacts := {
         reporterIdentity := 77
         reportIdentity := 601
-        functionaryEvidence := functionaryMedical 77
+        functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
         protectedPersonIdentity := 1
         protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
@@ -612,7 +623,7 @@ example : ¬ DVASection2AFullCompliance
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 999
-      functionaryEvidence := functionaryMedical 77
+      functionaryEvidence := functionaryMedical 77 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 1
       protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
@@ -681,7 +692,7 @@ example : ¬ DVASection2AReportingTrigger
 
 example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
-      functionaryEvidence := functionaryMedical 77
+      functionaryEvidence := functionaryMedical 77 True
       informationObtainedInCourseOfDuties := True
       protectedPersonIdentity := 90
       protectedPersonEvidence := {

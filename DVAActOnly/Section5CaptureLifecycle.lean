@@ -1069,6 +1069,7 @@ private def s5ServiceReturnLifecycleFixture :
       complainantNotifiedOfRespondentService := True
       certifiedInterimOrderAndOriginalWarrantServedOnComplainant := True
       serviceEffectedInPrescribedManner := True
+      notificationInPrescribedFormAndManner := True
       notificationEventIdentity := 510
       serviceEventIdentity := 511
       interimOrderIdentity := 600 }
