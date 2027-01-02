@@ -70,7 +70,7 @@ These are complementary inventories. The combined worklist is not a replacement 
 
 The existing active DVA-only code and core imports provide declaration-level and executable-model coverage for the listed source units. This matrix establishes source-to-model/test and reverse module mapping for Batch 10. Final acceptance still requires exact-head full CI and a final review of source/identity joins. No claim is made that the proclamation-dependent commencement date is known or that the full external Acts are formalised.
 
-**Batch 10 status:** source/model/test mapping complete for 22/22 combined source units; exact-head CI and final acceptance pending.
+**Batch 10 status: ACCEPTED.** All 22/22 combined source units are mapped to active DVA-only modules, semantic proof/test evidence and reverse traceability. The current code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory. The documentation-synchronised head is subject to its own exact-head CI.
 
 
 ## U-154 — s 22 same-proclamation identity — CLOSED
