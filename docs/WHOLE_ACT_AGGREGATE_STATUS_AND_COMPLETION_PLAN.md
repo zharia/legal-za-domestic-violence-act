@@ -1,3 +1,13 @@
+## 2 January 2027 — U-251 five close-relationship child source-unit mappings — IMPLEMENTED; VERIFICATION PENDING
+
+The five nested source units under the section 1 “close relationship” definition are now mapped separately and bijectively to the five criterion constructors in `DVAActOnly/Relationships.lean`: paragraph (a) trust, (b) dependence/commitment, (c) length, (d) frequency and (e) intimacy. Paragraph (b) remains one criterion/source unit; no cumulative or alternative legal threshold is inferred.
+
+Added forward and reverse source-unit mappings, two round-trip theorems, an exact five-unit inventory proof, active-core projection `act_only_core_s1_close_relationship_source_units_map_bijectively_to_criteria`, and executable Main inventory output listing all five canonical IDs. The existing assessment semantics remain unchanged; U-083's interpretation of “with regard to” and the terminal “or” remains open.
+
+Source record: `source/stage1-section1-close-relationship-child-units-2027-01-02.md`. Implementation commits: `d53903da`, `7cd40aaf`, `5fb8bf14`. Exact-head full CI for the implementation head is pending. Do not accept U-251 until the complete Lean build and executable model inventory pass, followed by documentation-synchronised exact-head CI.
+
+**Quantification:** the two earlier semantic tranches cover 8/184 definition-unit nodes (4.35%). U-251 adds five child units; if accepted, these three tranches will cover 13/184 (7.07%). This is not the global A5 accepted numerator; 171/184 nodes remain outside these three detailed tranches.
+
 ## 2 January 2027 — U-250 section 5(1A)(a) Family Advocate identity and territorial-context integrity — ACCEPTED
 
 The s 5(1A)(a) model previously represented the Family Advocate's external qualification and the proposition that the application court lies within that advocate's area as uncorrelated propositions. It now carries identity-bearing qualification facts and area facts. The qualification identity must equal the Family Advocate identity; the area record must identify both that advocate and the exact application court; and the court-within-area proposition must hold.
