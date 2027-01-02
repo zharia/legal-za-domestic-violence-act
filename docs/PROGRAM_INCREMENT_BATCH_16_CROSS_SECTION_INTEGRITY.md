@@ -1,3 +1,11 @@
+## U-369 — U-083 criteria interpretation alternatives — ACCEPTED AS BOUNDED FORMALISATION (2 January 2027)
+
+The s 1 close-relationship assessment now parameterises two readings: all five criteria considered, or one or more criteria considered. The existing one-or-more interpretation remains the provisional default; no legal reading is declared settled. Both variants preserve the court's evaluative conclusion and separate criterion evidence from criterion consideration. Positive/negative regressions cover both scopes. The active core exposes the two alternatives and provisional default. Exact-head full CI [53338575465](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53338575465) passed, including executable model inventory.
+
+U-083 remains a qualified legal interpretation hold. This bounded correction does not close Batch 16A–16F globally or alter A5 (50/52 accepted; close relationship and harassment remain open).
+
+---
+
 ## 2 January 2027 — U-249/U-250 section 5(1A) professional identity and jurisdiction joins — ACCEPTED
 
 **U-249 — designated social worker, s 5(1A)(b):** the investigation predicate now requires both the DVA-defined s 17 social-worker registration evidence and the Children's Act s 47 designated-worker evidence to identify the same designated worker. Both external tests remain opaque. Positive, failed-qualification and two distinct wrong-person regressions are present. Active-core projection: `act_only_core_s5_1a_b_designated_social_worker_requires_same_person_for_s17_and_s47`. Source: `source/dva-section5-designated-social-worker-identity-2027-01-02.md`. Implementation CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) and documentation-synchronised CI [53249826336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249826336) passed; U-249 accepted.

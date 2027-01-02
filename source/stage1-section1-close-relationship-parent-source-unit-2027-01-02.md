@@ -28,3 +28,10 @@ The model's assessment interpretation remains provisional under U-083. U-276 doe
 - [x] Existing provisional court-assessment contract extracted.
 - [x] Corrected exact-head full CI [53277430545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277430545) passed, including executable model inventory.
 - [x] Documentation-synchronised exact-head CI [53277483370](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277483370) passed.
+
+
+## U-369 — interpretation-scope alternatives — 2 January 2027
+
+The active `DVAActOnly/Relationships.lean` model now parameterises the assessment under `.allFiveCriteriaConsidered` and `.oneOrMoreCriteriaConsidered`. The prior non-empty-list predicate remains the provisional default. Lean proves the alternatives are distinct and tests full-list acceptance, one-factor acceptance under the subset reading, rejection of one factor under the all-five reading, empty-list rejection and the court-conclusion requirement. No positive-evidence-per-factor requirement is invented.
+
+The active core exposes the two alternatives and provisional default; executable inventory output reports them. Exact-head full CI [53338575465](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53338575465) passed. U-083 remains unresolved pending qualified legal interpretation.

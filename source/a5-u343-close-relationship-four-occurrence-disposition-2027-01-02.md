@@ -1,7 +1,7 @@
 # U-343 — close relationship four-occurrence disposition
 
 **Date:** 2 January 2027  
-**Status:** BOUNDED OCCURRENCE MAPPING RECORDED; U-083 LEGAL INTERPRETATION HOLD REMAINS OPEN  
+**Status:** FOUR-OCCURRENCE MAPPING ACCEPTED; U-083 ALTERNATIVES NOW EXPLICIT; LEGAL HOLD REMAINS OPEN  
 **DVA anchor:** s 1(1), definition of “close relationship”, and its two distinct definition consumers.
 
 ## 1. Occurrence inventory
@@ -26,7 +26,7 @@ The active DVA-only model is in `DVAActOnly/Relationships.lean`. The close-relat
 4. frequency of contact; and
 5. degree of intimacy.
 
-The source-unit parent and five children are mapped bijectively in `DVAActOnly/CloseRelationshipParentSourceUnit.lean` and the nested source-unit mapping module. The existing assessment binds the same complainant/other-person pair, requires a non-empty set of criteria considered, and records a court evaluative conclusion. It does not require all five criteria to be considered or positive evidence for each. This remains a provisional model boundary, not a final construction of U-083.
+The source-unit parent and five children are mapped bijectively in `DVAActOnly/CloseRelationshipParentSourceUnit.lean` and the nested source-unit mapping module. The existing assessment binds the same complainant/other-person pair. U-369 parameterises the assessment under two readings: all five criteria considered, or one or more criteria considered. The compatibility alias retains the latter as a provisional default; neither reading requires positive evidence for every criterion. This does not resolve U-083.
 
 The two definition consumers remain distinct:
 - **Domestic relationship s 1(1)(f):** the close-relationship assessment is combined with the express shared/former-shared-residence condition. It is not a seventh route and does not alter routes (a)–(e).
@@ -51,7 +51,8 @@ The two definition consumers remain distinct:
 - [x] Domestic-relationship paragraph (f) shared-residence condition kept local to that route.
 - [x] Related-person close-relationship alternative kept independent of shared residence.
 - [x] Active DVA-only model and source-unit mappings identified.
+- [x] Encode the two candidate consideration scopes, preserve the provisional default, and test both positive/negative boundaries under U-369.
 - [ ] Resolve U-083 by qualified legal interpretation and record the adopted construction and its scope.
-- [ ] Complete current-source/effective-interval reconciliation and independent legal review.
+- [ ] Complete current-source/effective-interval reconciliation; independent legal review remains a whole-project release gate.
 
-**Accounting:** U-343 accepts the bounded four-occurrence classification only. It does not close the A5 “close relationship” term or increase the 27/52 accepted-term numerator while U-083 and the source/version/legal-review gates remain open.
+**Accounting:** U-343 accepts the bounded four-occurrence classification only. It does not close the A5 “close relationship” term while U-083 remains unresolved. A5 is **50/52 accepted; 2/52 open**.

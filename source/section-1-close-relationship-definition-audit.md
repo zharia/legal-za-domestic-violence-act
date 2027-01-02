@@ -94,3 +94,10 @@ The current `DVAActOnly/Relationships.lean` implementation now has five criteria
 ## Active DVA-only model and U-083 boundary — 2 January 2027
 
 The active current-law model is `DVAActOnly/Relationships.lean`: `DVASection1CloseRelationshipCriterion`, `DVASection1CloseRelationshipAssessment`, `DVASection1CloseRelationshipAssessmentConcernsParties` and `DVASection1CloseRelationshipAssessmentValid`. Parent source unit: `DVA:s1-def:L120:close-relationship`; children: L123(a), L125(b), L127(c), L129(d), L131(e). The legacy `DomesticViolence/Model.lean` is not current-law acceptance evidence. U-083 remains open; the non-empty-factor/court-conclusion treatment is provisional, not a final legal interpretation.
+
+
+## U-369 — explicit U-083 alternatives — 2 January 2027
+
+The active model now represents two candidate readings of “with regard to the following criteria” and the terminal “or”: all five criteria considered, or one or more criteria considered. The existing non-empty-subset reading remains the provisional compatibility default. Both readings require the court's evaluative conclusion; neither requires positive evidence on every factor. The same-party binding and the separate shared-residence rule for domestic-relationship para (f) are unchanged.
+
+The active core exposes the two-entry interpretation inventory and the provisional default; Main prints the count and labels. Corrected exact-head full CI [53338575465](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53338575465) passed all gates. U-083 remains a qualified legal interpretation hold; no external case law or secondary statute is imported.
