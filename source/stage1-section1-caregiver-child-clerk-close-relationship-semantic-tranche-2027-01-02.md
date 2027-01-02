@@ -13,9 +13,9 @@ This tranche enriches the 185-row section 1 source-unit matrix with source, pred
 | `DVA:s1-def:L117:clerk-of-the-court` | clerk of the court | `DVAActOnly/ClerkOfCourt.lean` and clerk consumer modules |
 | `DVA:s1-def:L120:close-relationship` | close relationship | `DVAActOnly/Relationships.lean` |
 
-The prior functionary/social-worker tranche covers four other definition-unit nodes. These two detailed semantic-evidence tranches therefore cover 8/184 definition-unit nodes (4.35%) in this explicit sequence; 176/184 are not yet covered by these two tranches. This is **not** a global accepted numerator: the 185-row matrix already provides structural source-to-module mapping, while the 184-node A5 per-use semantic/proof/test audit remains open. Many remaining nodes have partial model coverage but not this level of evidence.
+The prior functionary/social-worker tranche covers four other definition-unit nodes. The two parent tranches cover 8/184 nodes (4.35%); U-251 adds five nested child units, bringing these three detailed semantic-evidence tranches to 13/184 (7.07%), with 171/184 outside these tranches. This is not a global accepted numerator. This is **not** a global accepted numerator: the 185-row matrix already provides structural source-to-module mapping, while the 184-node A5 per-use semantic/proof/test audit remains open. Many remaining nodes have partial model coverage but not this level of evidence.
 
-The five close-relationship child units (a)–(e) are represented by five criterion constructors in the active model. They are separately mapped in U-251, `source/stage1-section1-close-relationship-child-units-2027-01-02.md`; that five-node increment is independently verified and does not resolve U-083.
+The five close-relationship child units (a)–(e) are represented by five criterion constructors in the active model and separately mapped in U-251, `source/stage1-section1-close-relationship-child-units-2027-01-02.md`. U-251 passed exact-head full CI [53251314523](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251314523) and documentation-synchronised full CI [53251585249](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251585249). It does not resolve U-083.
 
 ## Source and commencement
 
