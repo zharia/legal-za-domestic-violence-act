@@ -1,3 +1,7 @@
+## U-337 — STAGED; related-person 20-hit disposition
+
+U-337 enumerates 20 located hits and maps them to the existing s 1, s 7(5), s 8(5), s 9(1) and s 18(1) consumer models. The remaining primary Gazette line-by-line collation and exact-head documentation CI gates are open. U-083 remains unresolved. Source: source/a5-u337-related-person-20-hit-occurrence-disposition-2027-01-02.md. No A5 term count increment: **24/52 accepted; 28/52 open**.
+
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
 U-336 line-indexed complainant (210), respondent (108), court (196) and protection order (83) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 597 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
