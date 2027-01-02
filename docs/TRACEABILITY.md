@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:53 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **34/52 (65.38%)**.
+- Remaining term dispositions: **18/52 (34.62%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **816** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-350 — functionary ten-occurrence A5 closure — ACCEPTED
+
+U-350 classifies all ten literal occurrences: the seven-route s 1 definition, two public-health-official cross-definition references, s 2A designation/reporting/immunity, s 4 on-behalf applications, and s 18B directive/compliance topics. It keeps external professional definitions opaque and distinguishes individual functionary qualification from class-level directive requirements.
+
+Source: `source/a5-u350-functionary-ten-occurrence-a5-closure-2027-01-02.md`. A5 advances to **34/52 accepted; 18/52 open**.
+
 # Execution update — 2 January 2027, 17:51 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
