@@ -1,4 +1,20 @@
-# Execution update — 2 January 2027, 17:19 SAST
+# Execution update — 2 January 2027, 17:24 SAST
+
+**Current main:** `f9c2fd0a40619caf16b13536d1894f684825f0c2`  
+**Exact-head full CI:** [53316869836](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53316869836) — Lean build passed; executable model inventory is running.
+
+## U-340 — capture nine-occurrence disposition — bounded mapping recorded; U-082 remains open
+
+U-340 maps all nine located occurrences to the s 1 definition and the 17 named DVA-only consumer kinds in ss 4, 4A, 5 and 6. Active implementation is in `DVAActOnly/Capture.lean`, `CaptureSourceUnits.lean`, `CaptureConsumers.lean` and the section-specific capture lifecycle modules. The definition binds the stored document to the same qualified repository and requires both directive-provided manner and format; each consumer binds document and clerk identity. Source: `source/a5-u340-capture-nine-occurrence-disposition-2027-01-02.md`.
+
+The bounded occurrence map is accepted, but “capture” is not counted as a closed A5 term: U-082 remains open for exhaustive document-universe/omission-duplication assurance, provenance and s 6A repository/directive establishment/availability evidence. No s 6A commencement or operational fact is inferred.
+
+## U-341 — child 25-occurrence classification — bounded map recorded; source/effective-interval gates remain open
+
+U-341 assigns all 25 located “child” hits to the preamble, s 1 definitions and ss 2A, 2B, 4, 5, 7, 18B and 19. The existing DVA-only consumers preserve the under-18 boundary and distinguish child-in-care complainant status, independent s 4(4) application capacity, conditional s 5 investigation and s 7 protection routes, the s 18B class-level obligation and the s 19 child-recipient branch. Source: `source/a5-u341-child-25-occurrence-disposition-2027-01-02.md`.
+
+This is a bounded occurrence classification, not term closure. Exact paragraph-by-paragraph primary-source reconciliation, per-use reverse-traceability acceptance and the Act 14/2021 s 2 effective interval remain open. No external child-law definition is imported.
+
 
 **Current main:** `54b7ca35bf31a6980b8e2a65d80adec315ac442d`  
 **Exact-head full CI:** [53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997) — passed.
