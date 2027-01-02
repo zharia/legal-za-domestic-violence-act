@@ -18,3 +18,10 @@ The original Act already contained the core sexual-integrity formulation. Act 14
 ## Disposition
 
 **B1 validated:** one materially clarified definition parent with one trailing non-limitation qualifier; no labelled children. No Lean code changed.
+
+
+## U-268 source-unit mapping — 2 January 2027
+
+The retained unnumbered sexual-abuse definition parent has four alternative effect routes: abuse, humiliation, degradation and otherwise violating the complainant's sexual integrity. Its trailing non-limitation clause is separately identified: conduct need not constitute a sexual offence under the referenced external Act.
+
+Implementation: `DVAActOnly/SexualAbuseSourceUnits.lean`, typed four-effect inventory, exact-image theorem, active-core projection and executable Main inventory. The non-limitation source unit is tied to the existing theorem proving qualification independent of external offence classification. Exact-head full CI pending.

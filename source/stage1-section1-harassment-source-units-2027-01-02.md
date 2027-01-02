@@ -41,5 +41,5 @@ Added the nine top-level source units, paragraph mapping, exact nine-paragraph a
 - [x] Paragraph (h)/(i) disclosure effects separately mapped.
 - [x] Paragraph (a) belief-scope ambiguity remains open under U-078.
 - [x] Exact-image proofs and active-core projections.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53273466701](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273466701) passed at implementation head `619dbd442a64a2563c05437867eccf61f13ca931`, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53273554055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273554055) passed. U-265 accepted.
