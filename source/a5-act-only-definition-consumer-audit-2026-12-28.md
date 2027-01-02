@@ -1,3 +1,15 @@
+# Current project checkpoint — 2 January 2027
+
+**Repository HEAD:** `c961306f2e10742fc4a117a84b998de5242743a8`; preceding implementation exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed, including the full Lean build and executable model inventory. This commit synchronises status documentation; verify its own exact-head CI before treating the new documentation head as fully validated.
+
+**A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083; harassment/U-078). Capture, child and clerk-of-the-court source/consumer dispositions are accepted within the Act-only corpus. The two interpretation-sensitive definitions retain explicit alternatives and unresolved legal holds.
+
+**Whole-Act outstanding gates:** U-157 substantive source-unit-to-predicate/proof/test or reasoned non-formalisation acceptance; Batch 16A–16F global cross-section assurance 0/6; unresolved commencement/interpretation holds; independent qualified South African legal review. The 720/720 source-path mapping, 693-node structural register and 93/93 ActRule inventory are structural routing results, not semantic acceptance. Do not combine overlapping workstream denominators into one completion percentage.
+
+**Scope:** only the DVA and amending-Act text that amends it. External instruments, regulations, directives and other statutes remain opaque; proclamation-dependent commencement dates not established by the permitted corpus remain unresolved.
+
+---
+
 ## U-336 — STAGED; high-volume complainant/respondent/court/protection-order terms
 
 U-336 consolidates existing DVA-only models and consumer links for four high-volume candidate terms. Its source record is `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The secondary comparison index reports 210/108/196/83 raw hits; these are discovery locators, not authoritative denominators. U-336's high-volume term family is closed under U-355/U-356/U-357: complainant 210/210, respondent 108/108 and protection order 88/88; court was already closed separately. Full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed; primary-source per-occurrence reconciliation and reverse traceability remain open for the other staged terms. The current bounded A5 baseline remains 23/52 terms accepted and 29/52 outstanding.

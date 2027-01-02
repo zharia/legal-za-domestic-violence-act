@@ -1,3 +1,15 @@
+# Current project checkpoint — 2 January 2027
+
+**Repository HEAD:** `c961306f2e10742fc4a117a84b998de5242743a8`; preceding implementation exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed, including the full Lean build and executable model inventory. This commit synchronises status documentation; verify its own exact-head CI before treating the new documentation head as fully validated.
+
+**A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083; harassment/U-078). Capture, child and clerk-of-the-court source/consumer dispositions are accepted within the Act-only corpus. The two interpretation-sensitive definitions retain explicit alternatives and unresolved legal holds.
+
+**Whole-Act outstanding gates:** U-157 substantive source-unit-to-predicate/proof/test or reasoned non-formalisation acceptance; Batch 16A–16F global cross-section assurance 0/6; unresolved commencement/interpretation holds; independent qualified South African legal review. The 720/720 source-path mapping, 693-node structural register and 93/93 ActRule inventory are structural routing results, not semantic acceptance. Do not combine overlapping workstream denominators into one completion percentage.
+
+**Scope:** only the DVA and amending-Act text that amends it. External instruments, regulations, directives and other statutes remain opaque; proclamation-dependent commencement dates not established by the permitted corpus remain unresolved.
+
+---
+
 ## U-369 — U-083 alternative readings formalised — 2 January 2027
 
 The active DVA-only model now represents both candidate readings of the s 1 “close relationship” criteria clause: all five criteria considered, or one or more considered. The existing one-or-more predicate remains the provisional default; no legal construction is declared settled. Tests cover both positive paths, rejection of a one-factor list under the all-five reading, empty-list rejection and the court-conclusion condition. Active-core projections and executable inventory output expose the alternatives. Exact-head full CI [53338575465](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53338575465) passed all gates.
