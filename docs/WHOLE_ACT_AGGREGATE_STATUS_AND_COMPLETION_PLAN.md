@@ -1,3 +1,20 @@
+## Current quantified acceptance — 2 January 2027
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
+| Workstream | Accepted | Outstanding |
+|---|---:|---:|
+| Unit-level evidence accounting | 619/720 | 101/720 |
+| ActRule semantic review | 93/93 | 0 |
+| Section 1 detailed semantic tranches | 83/184 | 101/184 |
+| Section 1 detailed source mapping | 184/184 | 0 |
+| Section 1 structural source mapping | 185/185 | 0 |
+| A5 candidate inventory | 52/52 | 0 inventory gaps; global per-use acceptance not yet quantifiable |
+| Prescribed-use inventory | 72/72 | 0 inventory/join gaps |
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps |
+
+The 619/720 accounting is not a legal-completeness percentage. U-306's 21-unit harassment tranche has passed code-head CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); documentation-synchronised acceptance remains pending. Batch 16 global assurance, exhaustive A5 per-occurrence closure, seven named interpretation holds, s 6A/commencement and independent legal review remain open.
+
 ## U-306 — harassment 21-unit semantic tranche — ACCEPTED
 
 The harassment definition's parent, nine top-level paragraphs and eleven nested Roman units are accepted as a 21-unit semantic tranche. The active DVA-only model preserves ten operative mechanisms, typed communication/electronic-communication distinctions, event/item identity, paragraph-specific conditions and disclosure-effect alternatives. Positive/negative regressions and exact source-unit image proofs are recorded in `source/stage1-section1-harassment-21-unit-semantic-tranche-2027-01-02.md`. U-078 remains open; both paragraph (a) belief-scope readings remain explicitly modelled. Code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed; documentation-synchronised acceptance pending.

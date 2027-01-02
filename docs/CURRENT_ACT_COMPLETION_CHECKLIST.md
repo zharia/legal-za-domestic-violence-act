@@ -1,3 +1,20 @@
+## Current quantified acceptance — 2 January 2027
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
+| Workstream | Accepted | Outstanding |
+|---|---:|---:|
+| Unit-level evidence accounting | 619/720 | 101/720 |
+| ActRule semantic review | 93/93 | 0 |
+| Section 1 detailed semantic tranches | 83/184 | 101/184 |
+| Section 1 detailed source mapping | 184/184 | 0 |
+| Section 1 structural source mapping | 185/185 | 0 |
+| A5 candidate inventory | 52/52 | 0 inventory gaps; global per-use acceptance not yet quantifiable |
+| Prescribed-use inventory | 72/72 | 0 inventory/join gaps |
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps |
+
+The 619/720 accounting is not a legal-completeness percentage. U-306's 21-unit harassment tranche has passed code-head CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); documentation-synchronised acceptance remains pending. Batch 16 global assurance, exhaustive A5 per-occurrence closure, seven named interpretation holds, s 6A/commencement and independent legal review remain open.
+
 ## Batch 10 acceptance update — 2 January 2027
 
 AR-091–AR-093 and the nine supplemental Schedule units are now accepted after full code-head CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). ActRule semantic review is **93/93 accepted**; AR nested source-unit evidence is **507/507 accepted** after deduplicating eight shared edges; supplemental Schedule units are **9/9 accepted**. The detailed section 1 semantic tranche remains **62/184**, leaving **122/184**; 184/184 mapping and 185/185 structural mapping are already complete. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`. The overall project remains incomplete because A5 global per-use closure, Batch 16 global assurance, the 122 section 1 semantic units, legal/commencement holds and independent legal review remain open.
