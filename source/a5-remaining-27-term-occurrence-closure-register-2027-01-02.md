@@ -10,7 +10,7 @@
 - Terms with a bounded, accepted per-occurrence disposition: **24/52**.
 - Terms still requiring complete per-occurrence disposition: **28/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **918 raw exact-string hits** across these 27 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **908 raw exact-string hits** across these 27 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
 ## Accepted per-occurrence disposition baseline — 25 terms
 
