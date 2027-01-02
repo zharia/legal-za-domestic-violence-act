@@ -65,6 +65,17 @@ theorem dva_s4a_10_actual_execution_requires_positive_event_identity
     0 < f.executionEventIdentity :=
   (h.2.2.2.2.2.2.2.2 hExecuted).1
 
+theorem dva_s4a_10_rejects_zero_execution_event_identity
+    (f : DVASection4A10ExecutionFacts)
+    (hExecuted : f.executionOccurs)
+    (hZero : f.executionEventIdentity = 0) :
+    ¬ DVASection4A10ExecutionCompliant f := by
+  intro h
+  have hPositive :=
+    dva_s4a_10_actual_execution_requires_positive_event_identity f h hExecuted
+  rw [hZero] at hPositive
+  exact Nat.lt_irrefl 0 hPositive
+
 theorem dva_s4a_10_actual_execution_requires_prescribed_manner
     (f : DVASection4A10ExecutionFacts)
     (h : DVASection4A10ExecutionCompliant f)

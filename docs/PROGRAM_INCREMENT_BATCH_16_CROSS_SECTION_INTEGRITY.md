@@ -11,6 +11,11 @@ Earlier 0/6, 1/6, 2/6 and 3/6 package-count statements below are historical chec
 
 Batch 16E bounded corrections **U-374 and U-375 ACCEPTED**. U-374 removed implicit `True` qualification defaults from s 2A medical-practitioner/social-worker fixture constructors, introduced an all-empty `functionaryBase`, and removed the default-`True` s 5(7)(b) prescribed-notification field. Its first two CI attempts exposed a missing fixture field and missing `functionaryBase` simplification in dependent reporting modules; both were corrected. Final exact-head CI [53351215445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351215445) passed. U-375 removed default clerk qualification and stored-repository identity from `captureConsumerFixture`; all positive and negative fixtures now state both inputs explicitly. Exact-head CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed. Sources: `source/b2-u374-explicit-fixture-qualification-and-prescribed-notification-inputs-2027-01-02.md` and `source/b2-u375-explicit-capture-fixture-assumptions-2027-01-02.md`. The global 201-module semantic-vacuity audit and U-157 consumer-edge closure remain open.
 
+## U-376 — conditional event-identity sentinel audit — 2 January 2027
+
+Bounded 16E review of 5/5 high-risk sentinel-zero event identity families (ss 3, 4, 4A, 8 and 13). The existing predicates require positive identity only when the corresponding application/service/notice/affidavit/execution event is triggered; untriggered routes retain no artificial identity obligation. Added the missing explicit s 4A(10) negative regression rejecting zero execution-event identity when execution occurs. Source: `source/b2-u376-conditional-event-identity-sentinel-audit-2027-01-02.md`. Exact-head CI pending; global 201-module audit remains open.
+
+
 ## U-375 — explicit capture-consumer fixture assumptions — 2 January 2027
 
 Batch 16E bounded correction: `captureConsumerFixture` no longer defaults clerk qualification to `True` or stored-repository identity to the repository identity. All positive fixtures now state both facts explicitly; the unqualified-clerk and wrong-repository negative fixtures remain explicit. No statutory predicate changed. Source: `source/b2-u375-explicit-capture-fixture-assumptions-2027-01-02.md`. Exact-head CI pending.
