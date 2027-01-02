@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-333 — institutional, professional and office definitions (ten units)
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`, including executable model inventory.
 **Scope:** Eight unnumbered definition parents and two cumulative children of the public-health-establishment-official parent.
 
 ## Canonical source-unit inventory
@@ -46,7 +46,7 @@ The source module proves a ten-entry inventory and the public-health-official pa
 - [x] Minister's two conditions preserved.
 - [x] External statutory classifications remain opaque.
 - [x] Existing positive/negative fixtures and exact source mapping inventoried.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53309086250.
+- [x] Documentation-synchronised exact-head full CI — CI 53309086250.
 
-**Accounting:** U-333 adds ten new nodes to the 184-node semantic denominator only after exact-head full CI passes. It is not yet counted. External-law qualification and s 6A commencement remain outside this bounded acceptance.
+**Acceptance:** U-333's ten nodes are accepted at exact-head full CI 53309086250. External-law qualification and s 6A commencement remain outside this bounded acceptance.
