@@ -4586,7 +4586,7 @@ theorem act_only_core_s8_s6_further_warrant_prescribed_lifecycle_uses_same_sourc
         f.sourceLifecycleFacts.furtherWarrantFacts :=
   dva_s8_s6_further_warrant_prescribed_lifecycle_uses_same_source_facts f h
 
-theorem act_only_core_s10_s13_outcome_notice_service_uses_same_notice_recipients_and_clerk
+theorem act_only_core_s10_s13_outcome_notice_service_uses_same_notice_recipients_and_qualified_actors
     (f : DVASection10Section13OutcomeNoticeServiceFacts)
     (h : DVASection10Section13OutcomeNoticeServiceCompliant f)
     (hTriggered : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
@@ -4598,20 +4598,13 @@ theorem act_only_core_s10_s13_outcome_notice_service_uses_same_notice_recipients
         f.noticeFacts.baseFacts.noticeIdentity ∧
       f.respondentServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
         f.noticeFacts.noticeRespondentIdentity) ∧
-    (f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        f.noticeFacts.baseFacts.clerkIdentity ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        f.noticeFacts.baseFacts.clerkIdentity ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
-        some f.noticeFacts.baseFacts.clerkFacts ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
-        some f.noticeFacts.baseFacts.clerkFacts) := by
+    (DVASection13AffectedRecipientCompliant
+        f.complainantServiceFacts.serviceFacts ∧
+      DVASection13AffectedRecipientCompliant
+        f.respondentServiceFacts.serviceFacts) := by
   exact ⟨
     dva_s10_3_notice_service_uses_same_notice_and_both_recipients f h hTriggered,
-    dva_s10_3_notice_service_uses_same_clerk_actor f h hTriggered⟩
-
+    dva_s10_3_notice_service_retains_section13_actor_qualification f h hTriggered⟩
 
 
 
