@@ -1050,6 +1050,22 @@ theorem act_only_core_s1_damage_to_property_mechanism_inventory :
     dvaSection1DamageToPropertyMechanisms.length = 2 :=
   dva_s1_damage_to_property_has_two_mechanisms
 
+theorem act_only_core_s1_damage_to_property_source_units_map_bijectively_to_mechanisms :
+    (∀ unit : DVASection1DamageToPropertySourceUnit,
+      dvaSection1DamageToPropertySourceUnitForMechanism
+        (dvaSection1DamageToPropertyMechanismForSourceUnit unit) = unit) ∧
+    (∀ mechanism : DVASection1DamageToPropertyMechanism,
+      dvaSection1DamageToPropertyMechanismForSourceUnit
+        (dvaSection1DamageToPropertySourceUnitForMechanism mechanism) = mechanism) ∧
+    dvaSection1DamageToPropertySourceUnits.length = 2 ∧
+    dvaSection1DamageToPropertyMechanisms =
+      dvaSection1DamageToPropertySourceUnits.map
+        dvaSection1DamageToPropertyMechanismForSourceUnit := by
+  exact ⟨dva_s1_damage_to_property_source_unit_mechanism_roundtrip,
+    dva_s1_damage_to_property_mechanism_source_unit_roundtrip,
+    dva_s1_damage_to_property_source_unit_inventory_has_two_entries,
+    dva_s1_damage_to_property_mechanisms_are_exact_source_unit_image⟩
+
 theorem act_only_core_s1_damage_to_property_nexus_inventory :
     dvaSection1DamageToPropertyNexusKinds.length = 4 :=
   dva_s1_damage_to_property_has_four_property_nexuses
