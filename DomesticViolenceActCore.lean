@@ -1473,12 +1473,11 @@ theorem act_only_core_s17_4_failure_requires_adult_reporter_and_s2a_exclusion
 theorem act_only_core_s17_4_failure_requires_protected_person_and_unmet_report_duty
     (f : DVASection17Subsection4Facts)
     (h : DVASection17Subsection4OffenceCommitted f) :
-    DVASection1ProtectedPersonQualifies f.reportingFacts.protectedPersonEvidence ∧
+    DVASection2BProtectedPersonEvidenceLinked f.reportingFacts ∧
       DVASection2BReportingTrigger f.reportingFacts ∧
       ¬ DVASection2BReportingDutySatisfied f.reportingFacts := by
   have hFailure : DVASection2BFailureOffence f.reportingFacts := by
-    simpa [DVASection17Subsection4OffenceCommitted,
-      DVASection17Subsection4OffenceCommitted] using h
+    simpa [DVASection17Subsection4OffenceCommitted] using h
   exact ⟨
     dva_s2b_failure_offence_requires_protected_person
       f.reportingFacts hFailure,
@@ -1486,6 +1485,16 @@ theorem act_only_core_s17_4_failure_requires_protected_person_and_unmet_report_d
       f.reportingFacts hFailure).1,
     (dva_s2b_failure_offence_requires_epistemic_trigger_and_duty_failure
       f.reportingFacts hFailure).2⟩
+
+theorem act_only_core_s17_4_failure_requires_same_protected_person_identity
+    (f : DVASection17Subsection4Facts)
+    (h : DVASection17Subsection4OffenceCommitted f) :
+    f.reportingFacts.protectedPersonEvidence.personIdentity =
+      f.reportingFacts.protectedPersonIdentity := by
+  have hFailure : DVASection2BFailureOffence f.reportingFacts := by
+    simpa [DVASection17Subsection4OffenceCommitted] using h
+  exact dva_s2b_failure_offence_requires_same_protected_person_identity
+    f.reportingFacts hFailure
 
 theorem act_only_core_s5b_provider_offence_inventory :
     dvaSection5BProviderOffenceRoutes.length = 4 :=
