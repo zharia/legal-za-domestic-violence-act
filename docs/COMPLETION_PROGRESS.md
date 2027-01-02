@@ -396,7 +396,7 @@ The next source review found two additional s 4A defects:
 - U-125: s 4A(7) allowed an empty selected-action list. The predicate now requires at least one monitoring action while retaining the statutory freedom to select any subset of the three classes.
 - U-126: s 4A(8) required distinct service-event identities. That unsupported condition has been removed; both recipients must still be served in the prescribed manner, and a same-event case is explicitly not excluded.
 
-The U-124/U-125 code commits are under exact-head full CI, including model inventory. Acceptance is withheld until all stages pass. AR-011–020 remains in progress; see the aggregate plan and unresolved-issues register for the remaining source-review scope.
+Historical pre-acceptance checkpoint: U-124/U-125 were awaiting exact-head full CI at this point. They and U-126 were subsequently accepted in [53039656114](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53039656114). AR-011–020 was subsequently accepted in Batches 2/3; the remaining source-review scope is Stage 1 semantic/version/proof/test acceptance, not the earlier AR batch worklist.
 
 
 ## 31 December 2026 — U-124 regression completion and proof repair
