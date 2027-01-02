@@ -79,7 +79,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 | harassment | 12 | U-265 classifies all 12/12 literal hits across s 1 and Schedule/Laws Amended | U-078 paragraph (a) scope interpretation remains open; do not count as accepted until the legal hold is resolved |
 
-| integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
+| integrated electronic repository | 26 | U-289/U-333; U-363 maps all 26 hits to s 1, ss 5–6 and s 6A consumers | final bounded acceptance pending exact-head CI; do not infer commencement, establishment or operational availability |
 
 
 
@@ -102,4 +102,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** complete staged U-360–U-362 electronic service/provider/communication dispositions after exact-head CI. Next address integrated electronic repository/s 6A and capture/U-082, then child, clerk and close-relationship/U-083 source/legal holds, and harassment/U-078. U-359 (prescribed) is accepted; U-340–U-343 remain bounded mappings with their stated legal/source holds. U-344–U-359 are accepted A5 term closures.
+**Next batch order:** complete staged U-360–U-363 electronic service/provider/communication/repository dispositions after exact-head CI. Then address capture/U-082, followed by child, clerk and close-relationship/U-083 source/legal holds, and harassment/U-078. U-359 (prescribed) is accepted; U-340–U-343 remain bounded mappings with their stated legal/source holds. U-344–U-359 are accepted A5 term closures.
