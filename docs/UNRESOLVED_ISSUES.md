@@ -4,7 +4,7 @@ The s 5(1A)(a) model previously represented the Family Advocate's external quali
 
 Added extraction theorems for the actor identity, court identity and area condition. Positive fixture updated. Negative regressions reject a different qualification person, false external qualification, different area advocate, different court, and false area condition. The referenced Mediation in Certain Divorce Matters Act remains opaque.
 
-Source record: `source/dva-section5-family-advocate-identity-and-area-2027-01-02.md`. Implementation commits: `bf92ee43`, `56fc08b8`, `6fa2d306`. Exact-head CI [53249985648](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249985648) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain, Lake resolution and full Lean build; executable model inventory remains the final gate. Documentation-synchronised exact-head CI is also required before acceptance.
+Source record: `source/dva-section5-family-advocate-identity-and-area-2027-01-02.md`. Implementation commits: `bf92ee43`, `56fc08b8`, `6fa2d306`. Exact-head full CI [53249985648](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249985648) passed every gate, including executable model inventory, at implementation head `6fa2d30698efa452c3ca4d270657bd2a0d489dcf`. Documentation-synchronised exact-head CI remains required before U-250 is accepted.
 
 **Boundary:** U-250 is a bounded section 5(1A)(a) correction; it does not close A5/U-157, whole-Act Stage 1, Batch 16A–16F, legal/source/commencement holds or independent South African legal review.
 
