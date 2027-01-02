@@ -1,3 +1,20 @@
+# Execution update — 2 January 2027, 17:39 SAST
+
+**Current main:** documentation update in progress; exact-head CI will be recorded after commit.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **29/52 (55.77%)**.
+- Remaining term dispositions: **23/52 (44.23%)**.
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-345 — communication 105-occurrence audit and A5 closure — ACCEPTED
+
+U-345 closes the 40 singular exact-string “communication” hits and joins them to the broader 105/105 singular/plural line-level audit. It preserves the definition's express harassment-only scope, typed non-electronic/electronic distinctions in harassment paragraphs (c), (d), (h) and (i), and the separate generic s 7 and s 18B contexts. The underlying model and exact-head CI evidence are recorded in `source/a5-u345-communication-105-occurrence-audit-closure-2027-01-02.md`.
+
+A5 advances to **29/52 accepted; 23/52 open**. U-078's separate paragraph (a) interpretation hold remains open and is not resolved by this communication-term closure.
+
 ## U-344 — electronic-disclosure parent and three-route A5 closure — ACCEPTED
 
 U-344 closes the single literal s 1 parent occurrence by joining the accepted U-278 parent source mapping, U-318's three child route mappings, U-334's semantic tranche and U-319's electronic-communication consumer. All three routes require a qualifying DVA electronic communications service; store/link additionally require a qualifying DVA network and access capability; the direct consumer binds the same communication identity.
