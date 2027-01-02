@@ -143,6 +143,7 @@ import DVAActOnly.EmotionalVerbalPsychologicalAbuse
 import DVAActOnly.EmotionalAbuseSourceUnits
 import DVAActOnly.Intimidation
 import DVAActOnly.Harassment
+import DVAActOnly.HarassmentSourceUnits
 import DVAActOnly.SexualHarassment
 import DVAActOnly.RelatedPersonAbuse
 import DVAActOnly.RelatedPersonAbuseSourceUnits
@@ -246,6 +247,18 @@ theorem act_only_core_s1_spiritual_abuse_source_units_map_to_mechanisms :
       dvaSection1SpiritualAbuseSourceUnits.map
         dvaSection1SpiritualAbuseMechanismForSourceUnit :=
   dva_s1_spiritual_abuse_source_units_are_exact_mechanism_image
+
+theorem act_only_core_s1_harassment_source_units_preserve_nine_paragraphs :
+    dvaSection1HarassmentParagraphs =
+      dvaSection1HarassmentSourceUnits.map
+        dvaSection1HarassmentParagraphForSourceUnit :=
+  dva_s1_harassment_source_units_are_exact_paragraph_image
+
+theorem act_only_core_s1_harassment_source_units_preserve_ten_mechanisms :
+    dvaSection1HarassmentMechanisms =
+      dvaSection1HarassmentSourceUnits.flatMap
+        dvaSection1HarassmentMechanismsForSourceUnit :=
+  dva_s1_harassment_source_units_are_exact_mechanism_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
