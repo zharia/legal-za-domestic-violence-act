@@ -27,7 +27,7 @@ Implementation:
 - `220384dc` — four lifecycle/prescribed-evidence wrappers and negative detached-facts regressions.
 - `e442ec32` — active-core projections.
 
-Exact-head full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) has passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution and full formalisation build. Executable model inventory is still running. Do not mark U-243–U-246 accepted until that gate passes.
+Exact-head full CI [53239381599](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53239381599) passed every gate: DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory. **U-243–U-246 are ACCEPTED** for these bounded prescribed-evidence compositions.
 
 ## Remaining scope
 
