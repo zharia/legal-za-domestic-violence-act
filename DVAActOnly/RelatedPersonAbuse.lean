@@ -259,4 +259,180 @@ example : ¬ DVASection1RelatedPersonAbuseQualifies
     DVASection1RelatedPersonAbuseRouteQualifies,
     DVASection1RelatedPersonEstablished]
 
+
+/-! Additional boundary regressions: each threat route retains its own
+violence/property-damage disjunction, and the completed-act route retains its
+separate disjunction without a threat prerequisite. -/
+
+example : DVASection1RelatedPersonAbuseQualifies
+    { route := .threatenComplainantWithViolenceToOrDamageOfRelatedPersonProperty
+        True False True
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : DVASection1RelatedPersonAbuseQualifies
+    { route := .threatenRelatedPersonWithViolenceOrDamageToTheirProperty
+        True True False
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := False
+        memberOfComplainantHousehold := True
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : DVASection1RelatedPersonAbuseQualifies
+    { route := .threatenRelatedPersonWithViolenceToOrDamageOfComplainantProperty
+        True False True
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : DVASection1RelatedPersonAbuseQualifies
+    { route := .commitViolenceAgainstOrDamageRelatedPersonProperty
+        True False
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := False
+        memberOfComplainantHousehold := True
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : ¬ DVASection1RelatedPersonAbuseQualifies
+    { route := .threatenComplainantWithViolenceToOrDamageOfRelatedPersonProperty
+        False True False
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : ¬ DVASection1RelatedPersonAbuseQualifies
+    { route := .threatenRelatedPersonWithViolenceOrDamageToTheirProperty
+        False False True
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := False
+        memberOfComplainantHousehold := True
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : ¬ DVASection1RelatedPersonAbuseQualifies
+    { route := .threatenRelatedPersonWithViolenceToOrDamageOfComplainantProperty
+        False True False
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : ¬ DVASection1RelatedPersonAbuseQualifies
+    { route := .commitViolenceAgainstOrDamageRelatedPersonProperty
+        False False
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 30
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
+example : ¬ DVASection1RelatedPersonAbuseQualifies
+    { route := .commitViolenceAgainstOrDamageRelatedPersonProperty
+        False True
+      respondentIdentity := 10
+      actorIdentity := 10
+      complainantIdentity := 20
+      relatedPersonIdentity := 30
+      relatedPersonEvidence := {
+        complainantIdentity := 20
+        relatedPersonIdentity := 31
+        familyMemberOfComplainant := True
+        memberOfComplainantHousehold := False
+        closeRelationshipAssessment := none }
+      actionsCanInCircumstancesBeRegardedAsCausingHarmToComplainant := True } := by
+  simp [DVASection1RelatedPersonAbuseQualifies,
+    DVASection1RelatedPersonAbuseIdentityLinked,
+    DVASection1RelatedPersonAbuseRouteQualifies,
+    DVASection1RelatedPersonEstablished]
+
 end DomesticViolenceAct
