@@ -224,7 +224,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 10
         beneficiaryEvidenceIdentity := 10
         beneficiaryKind := .child
-        beneficiaryEvidence := { personIdentity := 10, statusEvidence := .child 17
+        beneficiaryEvidence := { personIdentity := 10, statusEvidence := .child 17 }
         beneficiaryInCareOfComplainant := False
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -263,7 +263,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 16
         beneficiaryEvidenceIdentity := 16
         beneficiaryKind := .child
-        beneficiaryEvidence := { personIdentity := 16, statusEvidence := .child 17
+        beneficiaryEvidence := { personIdentity := 16, statusEvidence := .child 17 }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -280,7 +280,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 22
         beneficiaryEvidenceIdentity := 22
         beneficiaryKind := .child
-        beneficiaryEvidence := { personIdentity := 22, statusEvidence := .child 18
+        beneficiaryEvidence := { personIdentity := 22, statusEvidence := .child 18 }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -318,7 +318,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 22
         beneficiaryEvidenceIdentity := 22
         beneficiaryKind := .child
-        beneficiaryEvidence := { personIdentity := 22, statusEvidence := .child 18
+        beneficiaryEvidence := { personIdentity := 22, statusEvidence := .child 18 }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
@@ -390,7 +390,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 34
         beneficiaryEvidenceIdentity := 35
         beneficiaryKind := .child
-        beneficiaryEvidence := { personIdentity := 35, statusEvidence := .child 17
+        beneficiaryEvidence := { personIdentity := 35, statusEvidence := .child 17 }
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
