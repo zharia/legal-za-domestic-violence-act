@@ -1,3 +1,11 @@
+## U-253 communication definition parent source-unit reconciliation — non-electronic communication class must remain distinct from electronic communication in harassment consumers
+
+The section 1 source unit `DVA:s1-def:L138:communication` is now explicitly identified in `DVAActOnly/Harassment.lean` and `Main.lean`. The existing model distinguishes the DVA's non-electronic “communication” class from the separately defined electronic-communication class and preserves the typed harassment event alternatives in paragraphs (c), (d), (h) and (i). Cross-class substitution is rejected and event identity is preserved.
+
+The definition expressly applies to harassment; it is not extended to s 7(1)(gA), whose “communication” order term remains opaque. Source record: `source/stage1-section1-communication-source-unit-2027-01-02.md`. Implementation commits: `7d779a3c`, `3eb55d64`. Existing model CI [52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544) passed the typed-class regressions; exact-head CI for the source-unit annotation and executable inventory is pending.
+
+**Quantification:** the three accepted detailed semantic tranches cover 13/184 definition-unit nodes (7.07%). U-252 and U-253 each add one definition parent under verification; if both are accepted, the explicit tranche count will be 15/184 (8.15%). This is not the global A5 accepted numerator.
+
 ## U-252 coercive-behaviour parent source-unit reconciliation — coercive-behaviour parent must be reconciled to its source-unit and operative typed consumers
 
 The section 1 source unit `DVA:s1-def:L135:coercive-behaviour` is now explicitly identified in the active module and executable inventory. The existing DVA-only model preserves the two direction-specific routes, common compulsion/force condition and route-matched lawful-right condition. The active core exposes the two-route inventory and the no-invented-actor boundary. The form is consumed through the domestic-violence umbrella and typed complainant/respondent links in the s 4 allegation, s 5 interim-order and s 6 capture/final-order routes; a textual search miss outside s 1 is not treated as absence of typed use.
