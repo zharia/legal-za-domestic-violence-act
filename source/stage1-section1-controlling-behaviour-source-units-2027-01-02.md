@@ -5,7 +5,7 @@
 **Parent source unit:** `DVA:s1-def:L146:controlling-behaviour`  
 **Nested source units:** `DVA:s-1:L149:a`, `DVA:s-1:L151:b`, `DVA:s-1:L153:c`, `DVA:s-1:L155:d`  
 **Implementation:** `DVAActOnly/ControllingBehaviour.lean`, `DomesticViolenceActCore.lean`, `Main.lean`  
-**Status:** Implementation exact-head full CI passed; documentation-synchronised verification pending.
+**Status:** ACCEPTED — implementation and documentation-synchronised exact-head full CI passed.
 
 ## Source and semantic boundary
 
@@ -40,4 +40,4 @@ Positive regressions accept either dependence or subservience and each of the fo
 
 This closes the explicit parent/child source-unit-to-model mapping and reverse mapping for this five-unit cluster. It does not certify the complete per-occurrence consumer audit for the term, source/effective-interval currency, or independent legal review. No new statutory threshold is added and the four examples are not made mandatory.
 
-Implementation commits: `fff9f8ec` (source-unit/illustration bijection), `f9ef2b81` (active-core projection), `f2e23648` (executable inventory output), `3a701621` (move exact-image theorem after the inventory definition), and `8c6237d8` (expose exact-image equality through the active core). The first exact-image proof placement failed in CI [53252802847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53252802847) because the theorem preceded the list definition; it was moved and corrected. Exact-head full CI [53253202644](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253202644) passed at implementation head `8c6237d8a479bdeda07939c680fc154981af535d`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-254 is accepted.
+Implementation commits: `fff9f8ec` (source-unit/illustration bijection), `f9ef2b81` (active-core projection), `f2e23648` (executable inventory output), `3a701621` (move exact-image theorem after the inventory definition), and `8c6237d8` (expose exact-image equality through the active core). The first exact-image proof placement failed in CI [53252802847](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53252802847) because the theorem preceded the list definition; it was moved and corrected. Exact-head full CI [53253202644](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253202644) passed at implementation head `8c6237d8a479bdeda07939c680fc154981af535d`, including executable model inventory. Documentation-synchronised head `36fbe9d98e918d6629d1f5b2be03143eb32ff50b` passed exact-head full CI [53253425897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253425897), including executable model inventory. U-254 is accepted.
