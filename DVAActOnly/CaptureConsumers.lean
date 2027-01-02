@@ -70,6 +70,120 @@ theorem dva_s1_capture_consumer_kind_is_in_inventory
     kind ∈ dvaSection1CaptureConsumerKinds := by
   cases kind <;> decide
 
+
+/-!
+# Statutory capture-use-site crosswalk
+
+Each constructor represents one DVA source-use-site class. The mapping is
+separate from the consumer-kind type so the source-to-model crosswalk can be
+checked for omissions and duplicate targets. Provision labels are locator
+metadata; the enacted DVA and B1 reconciliations remain the legal sources.
+-/
+
+inductive DVASection1CaptureStatutoryUseSite
+  | s4Application
+  | s4SupportingAffidavit
+  | s4OtherPrescribedInformation
+  | s4AMonitoringApplication
+  | s4AMonitoringNotice
+  | s4AReturnOfServiceOnRespondent
+  | s4AReturnOfServiceOnStationCommander
+  | s4AOtherPrescribedInformation
+  | s5InterimProtectionOrder
+  | s5NoInterimOrderReturnOfService
+  | s5AnticipatedReturnDateNotice
+  | s5InterimOrderReturnOfService
+  | s5ComplainantServiceReturn
+  | s6FinalProtectionOrder
+  | s6WarrantOfArrest
+  | s6RespondentFinalOrderReturnOfService
+  | s6ComplainantOrderAndWarrantReturnOfService
+  deriving DecidableEq, Repr
+
+def dvaSection1CaptureStatutoryUseSites :
+    List DVASection1CaptureStatutoryUseSite :=
+  [ .s4Application
+  , .s4SupportingAffidavit
+  , .s4OtherPrescribedInformation
+  , .s4AMonitoringApplication
+  , .s4AMonitoringNotice
+  , .s4AReturnOfServiceOnRespondent
+  , .s4AReturnOfServiceOnStationCommander
+  , .s4AOtherPrescribedInformation
+  , .s5InterimProtectionOrder
+  , .s5NoInterimOrderReturnOfService
+  , .s5AnticipatedReturnDateNotice
+  , .s5InterimOrderReturnOfService
+  , .s5ComplainantServiceReturn
+  , .s6FinalProtectionOrder
+  , .s6WarrantOfArrest
+  , .s6RespondentFinalOrderReturnOfService
+  , .s6ComplainantOrderAndWarrantReturnOfService ]
+
+def dvaSection1CaptureUseSiteConsumerKind :
+    DVASection1CaptureStatutoryUseSite → DVASection1CaptureConsumerKind
+  | .s4Application => .section4Application
+  | .s4SupportingAffidavit => .section4SupportingAffidavit
+  | .s4OtherPrescribedInformation => .section4OtherPrescribedInformation
+  | .s4AMonitoringApplication => .section4AMonitoringApplication
+  | .s4AMonitoringNotice => .section4AMonitoringNotice
+  | .s4AReturnOfServiceOnRespondent => .section4AReturnOfServiceOnRespondent
+  | .s4AReturnOfServiceOnStationCommander => .section4AReturnOfServiceOnStationCommander
+  | .s4AOtherPrescribedInformation => .section4AOtherPrescribedInformation
+  | .s5InterimProtectionOrder => .section5InterimProtectionOrder
+  | .s5NoInterimOrderReturnOfService => .section5NoInterimOrderReturnOfService
+  | .s5AnticipatedReturnDateNotice => .section5AnticipatedReturnDateNotice
+  | .s5InterimOrderReturnOfService => .section5InterimOrderReturnOfService
+  | .s5ComplainantServiceReturn => .section5ComplainantServiceReturn
+  | .s6FinalProtectionOrder => .section6FinalProtectionOrder
+  | .s6WarrantOfArrest => .section6WarrantOfArrest
+  | .s6RespondentFinalOrderReturnOfService => .section6RespondentFinalOrderReturnOfService
+  | .s6ComplainantOrderAndWarrantReturnOfService =>
+      .section6ComplainantOrderAndWarrantReturnOfService
+
+def dvaSection1CaptureUseSiteProvision :
+    DVASection1CaptureStatutoryUseSite → String
+  | .s4Application => "DVA:s4(7)(a):application"
+  | .s4SupportingAffidavit => "DVA:s4(7)(a):supporting-affidavit"
+  | .s4OtherPrescribedInformation => "DVA:s4(7)(a):other-prescribed-information"
+  | .s4AMonitoringApplication => "DVA:s4A(9)(b):application"
+  | .s4AMonitoringNotice => "DVA:s4A(9)(b):monitoring-notice"
+  | .s4AReturnOfServiceOnRespondent => "DVA:s4A(9)(b):respondent-return-of-service"
+  | .s4AReturnOfServiceOnStationCommander =>
+      "DVA:s4A(9)(b):station-commander-return-of-service"
+  | .s4AOtherPrescribedInformation => "DVA:s4A(9)(b):other-prescribed-information"
+  | .s5InterimProtectionOrder => "DVA:s5(3)(c)(ii):interim-order"
+  | .s5NoInterimOrderReturnOfService => "DVA:s5(4)(c):no-interim-order-return"
+  | .s5AnticipatedReturnDateNotice => "DVA:s5(5)(b):anticipated-return-date-notice"
+  | .s5InterimOrderReturnOfService => "DVA:s5(7)(a):respondent-service-return"
+  | .s5ComplainantServiceReturn => "DVA:s5(8)(a):complainant-service-return"
+  | .s6FinalProtectionOrder => "DVA:s6(6)(b):final-protection-order"
+  | .s6WarrantOfArrest => "DVA:s6(6)(b):warrant-of-arrest"
+  | .s6RespondentFinalOrderReturnOfService =>
+      "DVA:s6(6)(b):respondent-final-order-return"
+  | .s6ComplainantOrderAndWarrantReturnOfService =>
+      "DVA:s6(6)(b):complainant-order-and-warrant-return"
+
+def dvaSection1CaptureStatutoryUseSiteIds : List String :=
+  dvaSection1CaptureStatutoryUseSites.map dvaSection1CaptureUseSiteProvision
+
+def dvaSection1CaptureStatutoryUseSiteConsumerKinds :
+    List DVASection1CaptureConsumerKind :=
+  dvaSection1CaptureStatutoryUseSites.map dvaSection1CaptureUseSiteConsumerKind
+
+theorem dva_s1_capture_statutory_use_site_inventory_has_seventeen_entries :
+    dvaSection1CaptureStatutoryUseSites.length = 17 := by decide
+
+theorem dva_s1_capture_statutory_use_site_inventory_is_nodup :
+    dvaSection1CaptureStatutoryUseSites.Nodup := by decide
+
+theorem dva_s1_capture_statutory_use_site_consumer_map_is_exact :
+    dvaSection1CaptureStatutoryUseSiteConsumerKinds =
+      dvaSection1CaptureConsumerKinds := by decide
+
+theorem dva_s1_capture_statutory_use_site_ids_are_nodup :
+    dvaSection1CaptureStatutoryUseSiteIds.Nodup := by decide
+
 structure DVASection1CaptureConsumerFacts where
   consumerKind : DVASection1CaptureConsumerKind
   documentIdentity : Nat

@@ -2118,6 +2118,19 @@ theorem act_only_core_s1_capture_consumer_inventory_is_complete
     kind ∈ dvaSection1CaptureConsumerKinds :=
   dva_s1_capture_consumer_kind_is_in_inventory kind
 
+theorem act_only_core_s1_capture_statutory_use_site_inventory :
+    dvaSection1CaptureStatutoryUseSites.length = 17 :=
+  dva_s1_capture_statutory_use_site_inventory_has_seventeen_entries
+
+theorem act_only_core_s1_capture_statutory_use_site_consumer_map_is_exact :
+    dvaSection1CaptureStatutoryUseSiteConsumerKinds =
+      dvaSection1CaptureConsumerKinds :=
+  dva_s1_capture_statutory_use_site_consumer_map_is_exact
+
+theorem act_only_core_s1_capture_statutory_use_site_ids_are_nodup :
+    dvaSection1CaptureStatutoryUseSiteIds.Nodup :=
+  dva_s1_capture_statutory_use_site_ids_are_nodup
+
 theorem act_only_core_s1_capture_consumer_binds_same_clerk_document_and_capture
     (f : DVASection1CaptureConsumerFacts)
     (h : DVASection1CaptureConsumerLinked f) :
