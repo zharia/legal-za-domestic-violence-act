@@ -27,7 +27,7 @@ def dvaSection1RespondentSourceUnits :
 
 def dvaSection1RespondentRouteKindForSourceUnit :
     DVASection1RespondentSourceUnit → DVASection1RespondentRouteKind
-  | .directCommissionOrAllegedCommission => .directCommissionOrAllegedCommission
+  | .directCommission => .directCommissionOrAllegedCommission
   | .thirdPartyActorUse => .useOrAllegedUseOfThirdPartyActor
 
 def dvaSection1RespondentSourceUnitForRouteKind :
