@@ -96,6 +96,8 @@ example : DVASection1DomesticRelationshipResidenceDefinitionLinked
   simp [DVASection1DomesticRelationshipResidenceDefinitionLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1ResidenceQualifies,s1CloseRelationshipResidenceLink,
     s1CloseRelationshipAssessment]
@@ -108,6 +110,8 @@ example : ¬ DVASection1DomesticRelationshipResidenceDefinitionLinked
   simp [DVASection1DomesticRelationshipResidenceDefinitionLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1ResidenceQualifies,s1CloseRelationshipResidenceLink,
     s1CloseRelationshipAssessment]
@@ -120,6 +124,8 @@ example : ¬ DVASection1DomesticRelationshipResidenceDefinitionLinked
   simp [DVASection1DomesticRelationshipResidenceDefinitionLinked,
     DVASection1DomesticRelationshipEstablished,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1ResidenceQualifies,s1CloseRelationshipResidenceLink,
     s1CloseRelationshipAssessment]

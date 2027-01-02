@@ -287,6 +287,8 @@ example : DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1ThirdPartyActorQualifies
@@ -303,6 +305,8 @@ example : DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1ThirdPartyActorQualifies
@@ -320,6 +324,8 @@ example : DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1DomesticRelationshipEstablished]
 
@@ -338,6 +344,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -356,6 +364,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -374,6 +384,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -392,6 +404,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -410,6 +424,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -428,6 +444,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -446,6 +464,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithRelationshipRoute,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -462,6 +482,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1ThirdPartyActorQualifies
@@ -478,6 +500,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     DVASection1ThirdPartyActorRelationshipRouteAbsent,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : DVASection1RespondentQualifies
@@ -516,6 +540,8 @@ example : DVASection1RespondentQualifies
     familyRelationshipEvidence,noRelationshipEvidence,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 example : ¬ DVASection1RespondentQualifies
@@ -552,6 +578,8 @@ example : ¬ DVASection1ThirdPartyActorQualifies
     thirdPartyActorEvidenceWithWrongFamilyIdentity,
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,DVASection1DomesticRelationshipEstablished]
 
 end DomesticViolenceAct

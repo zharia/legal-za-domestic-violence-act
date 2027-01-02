@@ -151,6 +151,8 @@ example : DVASection1ThirdPartyHarassmentReliefQualifies
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1DomesticRelationshipEstablished]
 
@@ -186,6 +188,8 @@ example : DVASection1ConcurrentThirdPartyApplicationQualifies
     DVASection1ThirdPartyActorNoRelationshipEvidence,
     thirdPartyActorRelationshipEvidenceForRoute,
     DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
     DVASection1CloseRelationshipAssessmentConcernsParties,
     DVASection1DomesticRelationshipEstablished]
 
