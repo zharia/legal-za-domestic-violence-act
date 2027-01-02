@@ -34,3 +34,8 @@ No external communications legislation, regulations, prescribed form or general 
 This tranche maps one definition parent and its harassment-specific consumer classes; it does not close the complete per-occurrence A5 audit or all section 1 source units. External source/version and commencement reconciliation and independent legal review remain open.
 
 Existing model/consumer exact-head full CI [52283035544](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52283035544) passed the non-electronic/electronic cross-class regressions, harassment model and section 7 consumer. U-253's source-unit annotation and executable inventory commits are `7d779a3c` and `3eb55d64`; exact-head full CI [53252134519](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53252134519) passed at source head `4da37cacc0866cb1ab883dfe6623c930cd36dc98`, including executable model inventory. Documentation-synchronised head `a41ccec231ca58bedad6b33814c2c9116bb826a7` passed exact-head full CI [53252641597](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53252641597), including executable model inventory. U-253 is accepted.
+
+
+## U-316/U-317 current integrated verification — 2 January 2027
+
+The current combined documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636) passed, including the complete Lean build and executable model inventory. The source-parent nodes remain accepted with their existing semantic and consumer boundaries. No additional statutory interpretation is introduced.

@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-316/U-317 — coercive behaviour and communication
 
 **Date:** 2 January 2027  
-**Status:** STAGED — existing implementation/source/consumer evidence; exact-head CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636) passed  
 **Scope:** Two detailed definition-parent source units.
 
 ## U-316 — coercive behaviour
@@ -26,6 +26,6 @@ The definition is not applied to every use of the word “communication” elsew
 - [x] Existing active DVA-only predicates and typed consumers identified.
 - [x] Positive/negative branch evidence and identity boundaries recorded in the underlying source records.
 - [x] Historical exact-head CI evidence exists for each implementation/source record.
-- [ ] Current combined documentation-synchronised exact-head full CI, including executable model inventory.
+- [x] Current combined documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636), including executable model inventory.
 
-**Accounting rule:** U-316/U-317 are not added to the 184-node semantic numerator or 720-unit evidence numerator until the current combined exact-head CI passes. This tranche does not close the global A5 per-occurrence audit, source/effective-interval questions, Batch 16A–16F, legal holds or independent review.
+**Accounting rule:** U-316/U-317 are accepted at documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636). This tranche does not close the global A5 per-occurrence audit, source/effective-interval questions, Batch 16A–16F, legal holds or independent review.

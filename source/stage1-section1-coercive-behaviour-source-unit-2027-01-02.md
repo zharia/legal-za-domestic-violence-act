@@ -33,3 +33,8 @@ The definition is consumed as a constituent domestic-violence form through the D
 This tranche reconciles one definition-parent source unit and its existing active model/proof/consumer bridges. It does not close the complete per-occurrence audit for the “coercive behaviour” term or A5/U-157 globally. The opaque lawful-right condition, commencement, remaining section 1 nodes, Batch 16A–16F, source/commencement holds and independent legal review remain open.
 
 Implementation commits: `a4411a7a` (canonical source-unit annotation), `5b78068b` (executable inventory output). Exact-head full CI [53251707125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251707125) passed at implementation/source head `f4197725643684ea169bcf3c6432729e39e6bc81`, including executable model inventory. Documentation-synchronised head `792a77af8a21df2226070f5fdadd8069d2bd841f` passed exact-head full CI [53251998295](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251998295), including executable model inventory. U-252 is accepted.
+
+
+## U-316/U-317 current integrated verification — 2 January 2027
+
+The current combined documentation-synchronised exact-head full CI [53306050636](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306050636) passed, including the complete Lean build and executable model inventory. The source-parent nodes remain accepted with their existing semantic and consumer boundaries. No additional statutory interpretation is introduced.
