@@ -951,13 +951,15 @@ theorem dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relatio
       f.requestingPartyIdentity = some witnessIdentity ∧ relation := by
   rcases h with ⟨_,_,_,hInitiator⟩
   cases hInit : f.initiator with
-  | courtOwnAccord => simp [hInit] at hInitiator
-  | complainantRequest => simp [hInit] at hInitiator
+  | courtOwnAccord =>
+      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
+  | complainantRequest =>
+      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
   | domesticRelationshipWitnessRequest facts =>
       simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
   | ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation =>
       simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
-      exact ⟨witnessIdentity, relation, hInit, hInitiator.1, hInitiator.2⟩
+      exact ⟨witnessIdentity, relation, rfl, hInitiator.1, hInitiator.2⟩
 
 def DVASection6CrossExaminationRestrictionCompliant
     (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
@@ -1009,6 +1011,7 @@ example : DVASection6CrossExaminationRestrictionPermitted
       respondentMustPutQuestionsToCourt := True
       courtRepeatsQuestionAccurately := True } := by
   simp [DVASection6CrossExaminationRestrictionPermitted,
+    DVASection6CrossExaminationRestrictionPermittedUnder,
     s6DomesticRelationshipWitnessFacts,
     DVASection1DomesticRelationshipEstablished]
 
@@ -1040,7 +1043,8 @@ example : DVASection6CrossExaminationRestrictionPermitted
       respondentDirectCrossExaminationPermitted := False
       respondentMustPutQuestionsToCourt := True
       courtRepeatsQuestionAccurately := True } := by
-  simp [DVASection6CrossExaminationRestrictionPermitted]
+  simp [DVASection6CrossExaminationRestrictionPermitted,
+    DVASection6CrossExaminationRestrictionPermittedUnder]
 
 example : ¬ DVASection6CrossExaminationRestrictionPermitted
     { complainantIdentity := 20
