@@ -34,6 +34,21 @@ The identified operative DVA court uses in the snapshot are now linked to `Court
 
 The links preserve the distinct statutory triggers and independent conditions: qualification as a DVA court does not itself prove territorial jurisdiction, the merits of an application, evidential sufficiency or the appropriateness of a discretionary order. Court IDs are model correlation tokens, not real-world authentication.
 
+## 2C. Plural “courts” consumers in s 5B(8)(a) and (d) — 2 January 2027
+
+The expanded singular/plural U-336 locator identified two DVA-defined court consumer paths in s 5B(8) that were not explicit in the earlier bounded table:
+
+- s 5B(8)(a): the listed providers must be able to furnish the s 5B(1)(b) information to the courts. Each provider-register entry now carries a court-indexed capability predicate, and qualification requires that capability for every court satisfying the current DVA s 1 definition.
+- s 5B(8)(d): the Director-General must make the provider list and subsequent amendments available to all courts. The availability facts now carry per-court evidence and universally require availability for every DVA-qualified court.
+
+Implementation in `DVAActOnly/Section5BProviderRegisterAndCosts.lean`:
+- `DVASection5BProviderRegisterEntryQualifies` requires the listed provider's information capability for every DVA-qualified court.
+- `DVASection5BProviderRegisterAvailabilityDutySatisfied` requires the list to be available to every DVA-qualified court.
+- `dva_s5b8_register_entry_requires_information_for_every_DVA_court` and `dva_s5b8d_availability_requires_every_DVA_qualified_court` project the two conditions.
+- Active-core projections are in `DomesticViolenceActCore.lean`; `Main.lean` now prints both obligations in the executable inventory.
+
+This is a bounded formalisation repair for the plural court recipients, not a claim that every raw lexical “court(s)” hit has been individually reclassified. The U-336 locator still requires the primary-source occurrence audit and reverse-traceability schedule. The amendment/source register records s 5B's insertion by Act 14/2021 s 10; its proclamation-dependent effective interval remains unresolved.
+
 ## 3. Non-operative or different-scope hits
 
 - **Section 16:** the literal hit is in the title “Magistrates' Courts Act” within the provision applying external appeal/review enactments. It is not a separate operative use of the DVA-defined term “court”.
