@@ -10,6 +10,8 @@ of the Magistrates' Courts Act, 1944, and expressly includes an assistant
 clerk of the court so appointed. Both role descriptions retain the same
 opaque DVA cross-reference qualification. No Magistrates' Courts Act
 content or appointment procedure is imported.
+
+Canonical source unit: DVA:s1-def:L117:clerk-of-the-court.
 -/
 
 inductive DVASection1ClerkOfCourtRole
