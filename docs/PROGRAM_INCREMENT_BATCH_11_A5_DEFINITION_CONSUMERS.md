@@ -1,3 +1,13 @@
+## 2 January 2027 — U-249 section 5(1A)(b) designated social-worker identity continuity — IMPLEMENTED; VERIFICATION PENDING
+
+The s 5(1A)(b) designated-social-worker investigation route previously carried a worker identity and an uncorrelated qualification proposition under Children's Act s 47. The route now carries both the canonical DVA s 17 social-worker registration evidence and identity-bearing opaque s 47 designation evidence. Both evidence identities must equal the same designatedSocialWorkerIdentity. This preserves the existing cumulative s 17 + s 47 treatment recorded in the section 1 coverage matrix; neither external Act is formalised.
+
+Added extraction theorems for both identity joins. Positive fixture updated; negative regressions reject a mismatched s 17 identity, a mismatched s 47 identity, and failed s 47 qualification. The source record is `source/dva-section5-designated-social-worker-identity-2027-01-02.md`.
+
+Implementation commits: `d30d67ba`, `418b545b`, `885165d2`. The first implementation run exposed a proof projection mismatch; it is retained as repair history. Corrected exact-head full CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) is the verification gate for code head `885165d276c7d343f91ebce43dd588d74e1bd519`; final acceptance requires executable model inventory and a passing documentation-synchronised exact-head run.
+
+**Boundary:** this closes neither the 52-term/184-node A5 audit nor whole-Act Stage 1, Batch 16A–16F, source/commencement holds or independent qualified South African legal review.
+
 ## 2 January 2027 — four-node section 1 functionary/social-worker mapping tranche
 
 Mapped four additional canonical source units: DVA:s1-def:L354:functionary; DVA:s-1:L356:a; DVA:s-1:L359:b; and DVA:s1-def:L548:social-worker. Each now has an explicit active DVA-only predicate, source/version reference, proof/test anchor and reverse source-unit reference. The social-worker route now binds its opaque s 17 registration qualification to the same identified functionary. Source record: source/stage1-section1-functionary-social-worker-semantic-tranche-2027-01-02.md; nested audit addendum: source/whole-act-nested-unit-audit-2026-12-29.md.
