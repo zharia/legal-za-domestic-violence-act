@@ -331,7 +331,7 @@ example : DVASection7EmergencyMonetaryReliefOrderHasEffect
       financialNeedsRespondentIdentity := 2
       courtOrdersRespondentToPay := True }
     .civilJudgmentOfMagistratesCourt := by
-  apply dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect
+  apply dva_s7_4_relief_component_issued_order_has_civil_judgment_effect
   simp [DVASection7EmergencyMonetaryReliefOrderIssued,
     DVASection7EmergencyMonetaryReliefOrderMayBeMade,
     s7CompensationFixture,DVASection1EmergencyMonetaryReliefQualifies,
