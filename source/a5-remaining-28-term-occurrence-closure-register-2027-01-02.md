@@ -43,7 +43,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | clerk of court | 31 | U-275; capture clerk identity links | classify each clerk occurrence and distinguish office, actor and captured-document roles |
 | close relationship | 4 | U-083/U-251/U-276/U-324 | resolve per-use context; retain U-083 legal interpretation hold |
 | communication | 40 | U-253/U-317 | classify electronic/non-electronic uses and harassment/other statutory contexts |
-| complainant | 210 | U-320 | classify all operative uses, identity joins, child-in-care extensions and non-operative references |
+| complainant | 210 | U-320/U-336 | U-336 has line-indexed all 210 hits, separated 2 TOC + 2 Schedule hits, 94 s 1 definition hits and 112 operative section hits; per-occurrence disposition staged pending exact-head CI |
 | court | 196 | U-277/U-321 | classify court type, jurisdiction, evaluative role, application/issuance/variation and non-operative references |
 | disclose by means of an electronic communications service | 1 | U-278/U-318/U-334 | classify the single parent occurrence and its three child routes/consumer paths |
 | disability | 8 | U-248/U-280/U-323 | classify status evidence, functional limitation, severity and all protected-person/functionary uses |
