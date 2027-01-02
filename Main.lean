@@ -14,6 +14,7 @@ def main : IO Unit := do
   IO.println s!"Section 5A(3) witness failure routes: {dvaSection5AWitnessFailureRouteLabels.length}"
   IO.println s!"Section 5B(11) provider offence routes: {dvaSection5BProviderOffenceRoutes.length}"
   IO.println "Section 5B(8)(d) provider-register availability: every DVA-qualified court covered; prescribed manner and no undue delay required"
+  IO.println "Section 5B(8)(a) provider capability: each listed provider can furnish s 5B(1)(b) information to every DVA-qualified court"
   IO.println s!"DVA reporting immunity liability classes: {dvaReportingLiabilityKinds.length}"
   IO.println s!"Section 1 domestic-violence forms: {dvaSection1DomesticViolenceForms.length}"
   IO.println "Section 1 domestic-violence parent source unit: DVA:s1-def:L206:domestic-violence"
