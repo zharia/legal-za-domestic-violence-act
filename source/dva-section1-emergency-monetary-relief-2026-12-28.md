@@ -70,3 +70,8 @@ Code commits: `81d6968a3f53f9571157c6b0cc83a3502d1faa58`, `7c967bd9dc0d9c77f1ecd
 
 
 **Acceptance:** exact-head full CI [52420449603](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52420449603) passed all stages at code head `7c967bd9dc0d9c77f1ecdd0a24625ea548da81f7`, including whitespace, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The same-beneficiary evidence join and same-party financial-needs identity joins are accepted.
+
+
+## U-248 nested beneficiary-evidence identity join — 2 January 2027
+
+The earlier s 7(4)(b) correction bound beneficiaryEvidenceIdentity to beneficiaryIdentity, but the protected-person evidence object itself still had no identity. DVASection1EmergencyMaintenanceFacts now carries DVASection1ProtectedPersonFacts; the predicate requires the nested status-evidence identity to equal beneficiaryEvidenceIdentity, and the pre-existing equality then binds that identity to beneficiaryIdentity. Added an extraction theorem and a negative regression with a substituted nested evidence identity. This strengthens the same-beneficiary requirement without changing the opaque Older Persons Act or maintenance-proceedings inputs. Source: source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md. Exact-head CI pending.
