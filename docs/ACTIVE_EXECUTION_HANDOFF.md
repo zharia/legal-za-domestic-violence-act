@@ -1,3 +1,9 @@
+## 2 January 2027 — U-295 section 8(5)(d) prior-harm relationship context — IMPLEMENTED; CI PENDING
+
+The s 8(5)(d) prior-harm assessment previously had no respondent identity or section 1 domestic-relationship evidence, and the breach-response wrapper could not bind its context to the respondent in the warrant handover. U-295 adds same-pair typed relationship evidence to the harm-assessment record, requires the DVA six-route relationship predicate, and binds its respondent to the handover respondent. Negative regressions reject a substituted respondent and a detached assessment. All four s 8(5) factors remain required.
+
+Source: `source/dva-section1-domestic-relationship-section8-prior-harm-link-2027-01-02.md`. Exact-head full CI pending; do not accept before executable model inventory passes.
+
 ## 2 January 2027 — U-294 section 9 domestic-relationship target binding — IMPLEMENTED; CI PENDING
 
 The s 9(2)(a) threat-target and s 9(2)(b) best-interests-subject branches for a “person in the domestic relationship” previously accepted complainant identity alone, with no DVA-defined relationship evidence. U-294 now requires typed relationship evidence matching the same complainant/respondent pair and satisfying the six-route DVA relationship predicate. Positive fixtures were migrated; negative regressions reject absent evidence and respondent substitution. Respondent-self, related-person and other-person alternatives remain distinct.
