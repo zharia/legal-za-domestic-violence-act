@@ -1,14 +1,17 @@
 # A5 Act-only definition-to-operative-use audit — current status — 2 January 2027
 
-**Verified baseline:** `5ae593fae7cfa693524e12e0a9a612b3cf896f30`; exact-head full CI [53347667182](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53347667182) passed.
+**Current verified main head:** `8fe520e89f48b28c80b39e327d5c921d65ade295`; exact-head full CI [53349767155](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53349767155) passed.
 
 **A5:** 52/52 candidates inventoried; 50/52 per-occurrence term dispositions accepted; 2/52 open (U-078 harassment and U-083 close relationship). The 72/72 prescribed-use sites are inventoried and operationally joined. This does not establish a complete unique use-site/consumer-edge denominator or close every U-157 consumer/proof/test/reverse-declaration link.
 
-**Other accepted evidence:** section 1 detailed semantic tranche 184/184; whole-Act unit-level evidence 720/720; source-path mapping 720/720; nested register 693/693 plus 27/27 Preamble/Schedule units; ActRule inventory 93/93; active-core reachability 154/154. These are bounded and overlapping evidence inventories, not an overall completion percentage.
+**Other accepted evidence:** section 1 detailed semantic tranche 184/184; whole-Act unit-level evidence 720/720; source-path mapping 720/720; nested register 693/693 plus 27/27 Preamble/Schedule units; ActRule inventory 93/93; active-core reachability **201/201** (199 direct imports plus two transitive dependencies). These are bounded and overlapping evidence inventories, not an overall completion percentage.
 
 Capture/U-082, child/U-367, clerk/U-368 and other accepted terms are closed within their documented Act-only source/consumer scopes. U-078 and U-083 retain explicit alternative formal interpretations pending qualified legal determination. External instruments and commencement dates absent from the permitted Act/amending-Act corpus remain opaque or unresolved.
 
-**Remaining A5/U-157 work:** complete per-occurrence consumer, proof, regression and reverse-declaration closure for every operative definition use; establish a unique use-site/consumer-edge denominator; reconcile every declaration/field to exact DVA text; retain explicit source/version/effective-interval boundaries. Batch 16A–16C are accepted (3/6); Batch 16D–16F remain open (0/3). Independent qualified South African legal review remains external.
+**Batch 16:** 16A–16D accepted (4/6); 16E–16F remain open (0/2). **Remaining A5/U-157 work:** complete per-occurrence consumer, proof, regression and reverse-declaration closure for every operative definition use; establish a unique use-site/consumer-edge denominator; reconcile every declaration/field to exact DVA text; retain explicit source/version/effective-interval boundaries. Independent qualified South African legal review remains external.
+
+The prior 154/154 module-reachability count and earlier 3/6 package count below are historical snapshots, superseded by the current 201/201 and 4/6 results. The detailed historical audit entries remain preserved.
+
 
 ---
 

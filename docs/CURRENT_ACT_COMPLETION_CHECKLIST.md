@@ -829,14 +829,14 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 
 ## Active technical work
 
-### 1. Batch 16 global cross-section assurance — OPEN
+### 1. Batch 16 global cross-section assurance — OPEN; 4/6 packages accepted
 
-- [ ] **16A — Actor/protected-person continuity:** finish the whole-Act review of complainant, respondent, child, related person, third-party actor, functionary, clerk, sheriff, peace officer and other DVA-defined actors across every operative consumer. Verify identity, role, recipient and hand-off continuity.
-- [ ] **16B — Order/court/proceeding continuity:** finish the whole-Act review of application, interim/final order, order term, variation, warrant, seizure order, appeal/review and court identities across all composed lifecycles.
-- [ ] **16C — Incident/communication/evidence chronology:** finish the whole-Act review of incident, report, suspicion, communication, disclosure, provider, affidavit, hearing record, service, notification, repository and chronology joins.
-- [ ] **16D — Statutory alternatives and conditionality:** audit mandatory/discretionary duties, alternative routes, triggers, exceptions, negative conditions, no-action branches and statutory thresholds for both under- and over-constraint.
-- [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations. **Module reachability is closed:** 154/154 DVA-only modules are reachable from 152 direct core imports plus two transitive dependencies; see `source/b2-active-core-import-reachability-2027-01-01.md`.
-- [ ] **16F — Final correction and acceptance:** for each confirmed defect, update the source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
+- [x] **16A — Actor/protected-person continuity:** 10/10 actor-role groups and 3/3 protected-person classes reviewed and accepted. U-177 same-actor/separate-actor legal interpretation remains open.
+- [x] **16B — Order/court/proceeding continuity:** 12/12 lifecycle families reviewed and accepted. U-076 s 15 cross-reference and U-055 commencement holds remain open.
+- [x] **16C — Incident/communication/evidence chronology:** 12/12 event/evidence families reviewed and accepted. U-078/U-083 and U-157 remain open.
+- [x] **16D — Statutory alternatives and conditionality:** 11/11 high-risk route families reviewed and accepted; exact-head full CI [53349767155](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53349767155) passed.
+- [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations. The active import graph reaches 201/201 tracked DVA-only modules (199 direct imports plus two transitive dependencies); reachability is not semantic-use acceptance.
+- [ ] **16F — Final correction and acceptance:** for each confirmed defect, update source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
 ### 2. U-185 — s 5–6 event-correlation and application continuity — CLOSED; exact-head full CI passed
 
