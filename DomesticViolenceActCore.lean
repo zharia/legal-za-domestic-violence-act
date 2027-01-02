@@ -997,6 +997,14 @@ theorem act_only_core_s5b8_provider_register_includes_every_eligible_provider
       entry.providerFacts.providerIdentity = providerFacts.providerIdentity :=
   dva_s5b8_register_includes_every_eligible_provider f h providerFacts hProvider hAble
 
+theorem act_only_core_s5b8d_provider_register_availability_covers_every_DVA_court
+    (f : DVASection5BProviderRegisterAvailabilityFacts)
+    (h : DVASection5BProviderRegisterAvailabilityDutySatisfied f)
+    (courtFacts : DVASection1CourtFacts)
+    (hCourt : DVASection1CourtQualifies courtFacts) :
+    f.listAvailableToCourt courtFacts :=
+  dva_s5b8d_availability_requires_every_DVA_qualified_court f h courtFacts hCourt
+
 theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
     (f : DVASection5BTariffPrescriptionFacts)
     (h : DVASection5BTariffPrescriptionQualifies f) :
