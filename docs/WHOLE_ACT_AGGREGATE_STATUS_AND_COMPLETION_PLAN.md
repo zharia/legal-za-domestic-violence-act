@@ -1,8 +1,8 @@
-## 2 January 2027 — U-238 s 11 publication trigger independence — CI PENDING
+## 2 January 2027 — U-238 s 11 publication trigger independence — ACCEPTED
 
 U-238 adds three named regression witnesses distinguishing the s 11(2)(a) identity-publication restriction from the s 11(2)(b) discretionary direction. No direction means no additional court-qualification/interests-of-justice gate; no publication means no s 11(2)(a) breach; and the identity restriction remains independently operative without a direction. Existing predicates are unchanged. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`; section 1 court matrix updated.
 
-Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running at checkpoint time. U-238 is accepted; all exact-head gates passed. The s 11(2) commencement interval remains separately unresolved under the permitted-source boundary. U-096 is a distinct s 18(1) trailing-authorisation interpretation question and is not addressed by this increment.
+Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) completed successfully; all exact-head gates passed, including executable model inventory. The s 11(2) commencement interval remains separately unresolved under the permitted-source boundary. U-096 is a distinct s 18(1) trailing-authorisation interpretation question and is not addressed by this increment.
 
 **Remaining gates:** A5/U-157 full 52-term consumer/reverse traceability; global Batch 16A–16F semantic-vacuity, identity, event/document/order/court/party continuity and chronology; U-056/U-076/U-078/U-083/U-096/U-177 and s 6A authoritative source/commencement holds; independent qualified South African legal review; final exact-head CI. Project remains **IN PROGRESS — NOT COMPLETE**.
 
