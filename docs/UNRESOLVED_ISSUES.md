@@ -1,3 +1,20 @@
+## U-248 — protected-person status evidence must bind the same subject (2 January 2027)
+
+**DVA anchors:** s 1(1) protected-person classes and care-giver; ss 2A(2), 2B(1)–(4), 4(3), 7(4)(b).  
+**Category:** DVA-only semantic identity continuity.  
+**Status:** IMPLEMENTED — exact-head full CI and executable model inventory pending on the documentation-synchronised head.
+
+The previous model carried child/disability/older-person status evidence without an identity inside the evidence value. Sections 2A and 2B therefore could not prove that the evidence referred to the report subject. Care-recipient and emergency-maintenance records had outer identities, but did not bind the nested status evidence to them.
+
+**Correction:** DVASection1ProtectedPersonFacts carries personIdentity with the status evidence. The s 2A and s 2B offence/report predicates require equality with protectedPersonIdentity. The s 2B procedure and recipient links now require the same identity-bound predicate. Care-recipient evidence must match personIdentity; emergency-maintenance evidence must match beneficiaryEvidenceIdentity, which must match beneficiaryIdentity. Section 4 on-behalf, functionary care-giver and section 7 consumers were migrated. Four mismatched-identity negative regressions and identity-extraction theorems were added. Main.lean's executable inventory now reports the identity-bound paths.
+
+**Source:** source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md.  
+**Verification:** implementation snapshot 406eb0985e3bde97482523b03bfd111ce1a9a548 passed the complete Lean build in CI 53246905345; executable model inventory and the final documentation-synchronised head remain to be verified. Earlier proof/fixture failures are recorded in the source note and were corrected.
+
+**Boundary:** the external Older Persons Act qualification remains opaque. This closes neither A5/U-157 globally nor the 184-node Stage 1 audit, Batch 16A–16F, source/commencement holds or independent legal review.
+
+---
+
 ## U-247 — s 1 social-worker functionary evidence must bind the same person (2 January 2027)
 
 **DVA anchors:** s 1(1), definitions of “social worker” and “functionary”; ss 2A(1)–(2), 2B(1)–(2), 4(3), 18B(3).  
@@ -9,7 +26,7 @@ The active DVA-only detailed functionary record previously represented the socia
 **Correction:** `DVASection1SocialWorkerFacts` now carries a person identity and an opaque external-registration qualification. The detailed functionary route requires equality with the functionary identity. The simple section 1 functionary evidence constructor also consumes the typed facts. Sections 2A, 2B, 4(3) and 18B(3) fixtures/consumers were updated. Positive same-person, negative mismatched-person and negative failed-qualification regressions plus an extraction theorem were added.
 
 **Source:** `source/dva-section1-social-worker-identity-bound-functionary-2027-01-02.md`.  
-**Closure evidence:** exact-head full CI run 53244045092 passed the import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory. The final active DVA-only consumer changes and regression proofs are recorded in the linked source note. The external Social Service Professions Act remains opaque and is not formalised. The external Social Service Professions Act remains opaque and is not formalised. This closes neither A5 nor U-157 globally.
+**Closure evidence:** exact-head full CI run 53244045092 passed the import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory; the documentation-synchronised U-247 head 7d5c58ae1b5314b1df499b0e76556a8ab46489ed also passed full CI run 53244562174. The final active DVA-only consumer changes and regression proofs are recorded in the linked source note. The external Social Service Professions Act remains opaque and is not formalised. This closes neither A5 nor U-157 globally.
 
 ---
 
