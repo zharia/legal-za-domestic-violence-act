@@ -30,5 +30,5 @@ No constituent predicate was changed. Electronic routes still require typed elec
 - [x] Shared compulsion-intent condition preserved.
 - [x] Electronic threat modes and compelled-choice types remain separate internal inventories.
 - [x] Exact-image theorem, active-core projection and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53273267456](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273267456) passed at implementation head `2231baa23add2719d6976bb2dc330e22e4727dbd`, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53273355915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273355915) passed. U-266 accepted.

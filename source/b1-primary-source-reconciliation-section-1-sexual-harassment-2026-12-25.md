@@ -48,3 +48,12 @@ The Act-only model does not determine whether particular attention/conduct was u
 - [ ] Independent South African legal review.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+
+## U-267 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L522:sexual-harassment` and four top-level paragraph units map to four distinct mechanisms. Paragraph (b) remains the parent of two nested subject-matter units: (i) sexual nature; and (ii) matters regarding the complainant or a related person's sexual orientation, gender or gender expression. The second nested unit maps to separate complainant and related-person content-nature tags, preserving the model's subject distinction.
+
+The six conduct kinds, two expression modes, promise/threat modes and three content natures remain internal typed inventories, not extra paragraph source units. Existing actor/target, knowledge, effect, request, refusal and electronic-disclosure predicates are unchanged.
+
+Implementation: `DVAActOnly/SexualHarassmentSourceUnits.lean`, active-core exact-image projections and executable Main inventory. Exact-head full CI pending.
