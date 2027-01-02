@@ -127,7 +127,7 @@ def structures_and_fields(path: Path, source: str) -> list[dict[str, object]]:
                 found.append({
                     "structure": structure_name,
                     "field": field.group(1),
-                    "path": path.relative_to(ROOT).as_posix(),
+                    "path": path.relative_to(ROOT).as_posix() if path.is_absolute() else path.as_posix(),
                     "line": i + 1,
                 })
             i += 1
