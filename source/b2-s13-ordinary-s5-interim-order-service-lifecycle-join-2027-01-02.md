@@ -29,7 +29,7 @@ Implementation commits:
 - `0204f64af24fe35fb7f685a65fe04150b89ee40c` — lifecycle composition and negative regressions.
 - `174050ade1fc0de2adf6fedf8590fa9d78c60cb9` — active-core projection.
 
-Exact-head full CI is pending. Do not mark U-233 accepted until the DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory all pass.
+Exact-head full CI passed at active-core head `174050ade1fc0de2adf6fedf8590fa9d78c60cb9` ([workflow 53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612)). The DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory all passed. **U-233 is accepted** for this bounded s 5/s 13 ordinary-service composition.
 
 ## Remaining scope
 
