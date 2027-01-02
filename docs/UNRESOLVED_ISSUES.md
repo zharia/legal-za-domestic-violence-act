@@ -6,6 +6,8 @@ Source record: `source/b2-s10-3-outcome-notice-s13-ordinary-service-lifecycle-jo
 
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global assurance, U-157 nested-unit reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
 
+
+The quantified controlling completion ledger is `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md` (2 January 2027). It distinguishes the 52 definition candidates, 184 section 1 definition-unit nodes, 72 prescribed-use sites, 720 source-register units and the 693 nested-unit reverse-traceability remainder; none of these denominators is interchangeable.
 ---
 
 ---
