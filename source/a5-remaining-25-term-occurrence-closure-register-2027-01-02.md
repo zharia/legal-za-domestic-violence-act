@@ -12,7 +12,7 @@
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **874 raw singular exact-string hits** across these 24 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 28 terms
+## Accepted per-occurrence disposition baseline — 27 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -61,6 +61,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | emergency monetary relief | 2 | U-287/U-332 | classify s 7 application/order and compensation/maintenance route consumers |
 
 | functionary | 10 | U-259/U-297/U-302 | classify all ten occurrences; U-297's s 18B(3) consumer tests do not close the full term occurrence inventory |
+| harassment | 12 | U-265 classifies all 12/12 literal hits across s 1 and Schedule/Laws Amended | U-078 paragraph (a) scope interpretation remains open; do not count as accepted until the legal hold is resolved |
 
 | integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
 | member of the South African Police Service | 11 | U-289/U-333 | classify definition, actor, peace-officer and other operative references |
