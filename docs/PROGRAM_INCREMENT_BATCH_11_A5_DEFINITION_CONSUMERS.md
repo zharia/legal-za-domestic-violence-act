@@ -1,3 +1,13 @@
+## 2 January 2027 — detailed section 1 source-unit mapping completed; A5 per-use closure remains open
+
+U-287–U-290 completed the remaining detailed source-unit mapping nodes. U-287 (10 nodes), U-288 (3), U-289 (10) and U-290 (11) are accepted by implementation and documentation-synchronised full CI. The detailed 184-node source-unit worklist is now **184/184 (100%)**. The 185/185 structural source-to-model matrix remains separately accepted.
+
+This does **not** satisfy Batch 11's independent acceptance criterion for exhaustive per-occurrence definition-consumer reconciliation. The 52-term candidate inventory remains 52/52, and prescribed-use sites remain 72/72, but each term's complete current-Act use-site scan, active predicate/proof/test mapping and reverse consumer traceability still require consolidated acceptance. The 184-node source-unit denominator is not a substitute for that per-use audit.
+
+Sources: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`, `source/stage1-section1-capture-source-units-2027-01-02.md`, `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`, `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`. Final U-290 documentation CI: [53284042983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53284042983).
+
+---
+
 ## 2 January 2027 — U-271 weapon parent and two alternatives — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed; documentation CI pending. Three nodes added; accepted coverage 133/184 (72.28%).
@@ -200,7 +210,7 @@ A1 source-currency/visual review, whole-Act Stage 1 semantic/version/proof/test 
 
 ## Acceptance record — 1 January 2027
 
-Batch 11 is accepted only for the 52-term candidate inventory, candidate-level source-first dispositions, the 72-site prescribed-use sub-inventory, the 46-hit domestic-violence scan and the bounded U-155/U-156 incident-stage dispositions. It is **not** accepted as exhaustive per-occurrence definition-consumer closure. The full 52-term/184-node definition-unit semantic, source-version, active-consumer, proof/test and reverse-mapping reconciliation remains open, as does the wider 720-unit Stage 1 semantic/version/proof/test acceptance programme (693 nested + 27 Preamble/Schedule; structural source-path/reverse-ID mapping is accepted). U-083 and U-096 remain explicit interpretation holds; A1 source-currency/effective-interval review, external/delegated content, commencement and independent legal review remain separate gates. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
+Batch 11 is accepted only for the 52-term candidate inventory, candidate-level source-first dispositions, the 72-site prescribed-use sub-inventory, the 46-hit domestic-violence scan and the bounded U-155/U-156 incident-stage dispositions. It is **not** accepted as exhaustive per-occurrence definition-consumer closure. The full 52-term per-occurrence semantic, source-version, active-consumer, proof/test and reverse-consumer reconciliation remains open; the separate detailed 184-node source-unit mapping is accepted, as does the wider 720-unit Stage 1 semantic/version/proof/test acceptance programme (693 nested + 27 Preamble/Schedule; structural source-path/reverse-ID mapping is accepted). U-083 and U-096 remain explicit interpretation holds; A1 source-currency/effective-interval review, external/delegated content, commencement and independent legal review remain separate gates. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 
 
 ## 2 January 2027 — social-worker functionary identity continuity correction
