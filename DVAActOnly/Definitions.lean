@@ -199,8 +199,8 @@ def DVASection2A1DesignationValid
       | .personEmployedByClassOrCategoryOfEntities =>
           f.personEmployedByEntityWithinDesignatedClassOrCategory)
 
-/-- The external Social Service Professions Act registration test remains
-opaque; the qualification is nevertheless attached to the identified person. -/
+/-- DVA source unit `DVA:s1-def:L548:social-worker`. The external Social
+Service Professions Act registration test remains opaque; the qualification is nevertheless attached to the identified person. -/
 structure DVASection1SocialWorkerFacts where
   personIdentity : Nat
   qualifiesUnderReferencedDefinition : Prop
