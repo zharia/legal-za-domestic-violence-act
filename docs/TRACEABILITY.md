@@ -1,3 +1,13 @@
+## 2 January 2027 — U-247 social-worker functionary identity continuity (implemented; verification pending)
+
+The active DVA-only social-worker functionary route no longer relies on an uncorrelated `Prop`. The canonical `DVASection1SocialWorkerFacts` now lives in `DVAActOnly/Definitions.lean` and carries person identity plus an opaque external-registration qualification. `DVASection1FunctionaryDetailedQualifies` requires the nested evidence identity to equal the functionary identity. The simple section 1 functionary evidence constructor also consumes the typed record. Updated ss 2A, 2B, 4(3) and 18B(3) fixtures/consumers. Positive, wrong-person negative and failed-qualification regressions plus an extraction theorem are present.
+
+Source: `source/dva-section1-social-worker-identity-bound-functionary-2027-01-02.md`. Code commits: `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`, `9653ce15`, `c5e3a9bc`, `0706dc78`. The source/A5 audit and consumer notes have been synchronized. Exact-head workflow [53243213324](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53243213324) is in progress at implementation head `1ed089655aecc09430f658744b374e7c7e15c493`; do not mark U-247 accepted until the final documentation-synchronized head passes full CI and executable model inventory.
+
+**Boundary:** this closes only the identified social-worker identity-continuity defect. A5/U-157, the 184-node section 1 definition-unit audit, whole-Act Stage 1, Batch 16A–16F, source/commencement holds and independent legal review remain open.
+
+---
+
 ## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — ACCEPTED
 
 Added `DVASection10Section13OutcomeNoticeServiceCompliant`. When a s 10(3) varied/set-aside outcome triggers the clerk's notice to both parties, each s 13(1)(a) ordinary-service record must use that exact notice and the correct complainant/respondent recipient. Each service record independently satisfies the s 13 actor qualification and prescribed-manner requirements. The s 10(3) prescribed-notice evidence is bound to the same notice facts. The clerk's s 10(3) responsibility to cause service is not misread as requiring the clerk personally to perform both s 13 services; the statutory clerk, sheriff or peace-officer service routes remain available. Separate service event identities are retained without imposing an unsupported same-event or distinct-event rule. No s 13 service requirement is imposed when the s 10(3) trigger is absent.
