@@ -46,7 +46,7 @@ U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B
 
 **Controlling status:** `docs/EXECUTION_STATUS_2027-01-02.md`. Repository HEAD `aa26272d8843361c6124fa6745c2504a67fd2f72`; exact-head full CI [53327152110](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53327152110) passed all gates, including full Lean build and executable model inventory.
 
-**Current A5:** 47/52 accepted (90.38%); 5/52 remain open. The residual secondary index records 81 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed mapping 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, named interpretation/commencement holds and independent qualified South African legal review remain open.
+**Current A5:** 50/52 accepted (96.15%); 2/52 remain open (U-083 close relationship; U-078 harassment). The residual secondary index records 16 raw locator hits, not a legal denominator. Prescribed-use inventory 72/72; section 1 detailed semantic tranche 184/184; structural mapping 185/185; whole-Act source-path mapping 720/720; ActRule inventory 93/93. Batch 16A–16F global acceptance 0/6. U-157 substantive reverse acceptance, remaining interpretation/commencement holds and independent qualified South African legal review remain open.
 
 > This checkpoint supersedes older progress headers below. Historical entries are retained for audit chronology and must not be read as current status.
 

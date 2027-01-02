@@ -48,7 +48,7 @@ U-342/U-365/U-368 reconcile all 31 clerk locators to exact DVA paragraph familie
 
 U-341/U-364/U-367 reconcile the child definition and all identified DVA uses to exact statutory paragraphs and **19 semantic source-use-site classes**, with each class mapped to its active Act-only consumer, key theorem and positive/negative regression evidence. The four plural-form search matches overlap the 25 singular-substring locators and are not double-counted. The DVA's s 1 under-18 definition remains strict; no external child-law test is imported.
 
-The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 advances to 49/52 accepted (94.23%); 3/52 remain open** (clerk of the court, close relationship, harassment). Exact-head CI for this documentation synchronisation is pending.
+The Act 14/2021 s 2 commencement interval remains unresolved under the permitted source corpus. That is a separate statutory status qualification, not an outstanding source/consumer mapping task. **A5 remains 50/52 accepted (96.15%); 2/52 remain open** (close relationship/U-083; harassment/U-078). Child source/consumer traceability is accepted; its commencement interval remains separately unresolved.
 
 ## U-366 current update — 2 January 2027
 
