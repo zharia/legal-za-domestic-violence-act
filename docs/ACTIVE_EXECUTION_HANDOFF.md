@@ -3070,3 +3070,12 @@ The shared s 7(1) context now binds direct complainant evidence to the responden
 ## Batch 6 handoff — after 27-site prescribed-use closure
 
 The next A5 batch is ss 4 and 4A, followed by ss 5 and 5A, then ss 6, 8, 9, 10, 13 and 19. Extend the master `DVASection1PrescribedConsumerUse` inventory only after source-first grouping identifies distinct statutory use-sites. Each new generic evidence record must carry its canonical use-site, operational event identity, matter identity and opaque s 1 prescribed matter. Preserve all statutory trigger conditions. Do not infer prescribed-form content from excluded delegated instruments.
+
+
+## 2 January 2027 — U-242 s 6(5)(b) complainant copy/warrant prescribed-manner composition — VERIFICATION PENDING
+
+U-235 joined s 13(1)(a) ordinary service of the s 6(5)(b) certified final-order copy and original warrant to the correct complainant, final-order lifecycle, event and effective actor, but represented the two service records only as affected-recipient facts. That left the typed s 1 prescribed-manner evidence unjoined for this pair. U-242 adds separate `DVASection13OrdinaryServicePrescribedLinkFacts` records for the copy and warrant, requires each to be compliant and exactly equal to its corresponding service facts, and exposes the typed prescribed-use site, service-event and document identities through extraction theorems and the active core. Detached copy/warrant prescribed facts are rejected. The U-177 same-actor/separate-actor interpretation remains deliberately unresolved.
+
+Source record: `source/b2-s13-ordinary-s6-complainant-copy-warrant-prescribed-service-join-2027-01-02.md`. Code commits: `2dce34dc` (prescribed-link facts and lifecycle composition), `d190bf3c` (active-core projection), `05be963a` (proof-input correction). Code exact-head full CI [53238547344](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53238547344) has passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution and full formalisation build; executable model inventory is still running. **U-242 is not accepted until that final gate passes.**
+
+Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A–16F assurance, A5/U-157 semantic and reverse mapping, statutory interpretation/commencement holds, U-177 legal interpretation and independent qualified South African legal review remain open.
