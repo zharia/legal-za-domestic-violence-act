@@ -44,6 +44,13 @@ theorem dva_s1_care_giver_must_be_older_than_18
     18 < f.personAgeInYears :=
   h.1
 
+theorem dva_s1_care_giver_recipient_status_evidence_belongs_to_same_person
+    (f : DVASection1CareGiverFacts)
+    (h : DVASection1CareGiverQualifies f) :
+    f.careRecipientFacts.statusEvidence.personIdentity =
+      f.careRecipientFacts.personIdentity :=
+  h.2.2.1.1
+
 theorem dva_s1_care_giver_recipient_must_be_DVA_protected_class
     (f : DVASection1CareGiverFacts)
     (h : DVASection1CareGiverQualifies f) :
