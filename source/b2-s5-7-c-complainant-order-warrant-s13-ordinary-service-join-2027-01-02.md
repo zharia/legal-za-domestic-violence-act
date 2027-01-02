@@ -36,7 +36,8 @@ Code commits:
 - `47cb7bf3cf75fd7b9420cd4c60178b4d9f33a3a9` — initial U-241 composition.
 - `6a4d5685c6311bb507fdc6c43a165b626456df16` — typed s 13 prescribed-manner evidence.
 - `b12f72c2ab7538eb3e03361b6da977f359718ec1` — extraction repair.
-- `9fe160ce049d9ca8da634802c96753d4114d32eb` — proof and positive-fixture repair.
+- `9fe160ce049d9ca8da634802c96753d4114d32eb` — initial proof/fixture repair.
+- `54fe6903b51dc1e48f2ffbd7b96931ad912570f9` — completed positive-fixture reductions and corrected the source predicate extraction.
 - `68e5384c91f5f3fb82cc0d45ba44573d0769494b` — active-core projection.
 
 Corrected exact-head full CI is pending. Do not mark U-241 accepted until the latest module and active-core exact-head workflows pass every gate, including executable model inventory.
