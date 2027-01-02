@@ -1,7 +1,7 @@
 # A5 — peace-officer fourteen-occurrence disposition (U-303)
 
 **Date:** 2 January 2027  
-**Status:** implementation committed; exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed  
 **Scope:** every literal “peace officer” occurrence in the current consolidated DVA text, with particular attention to the missing s 18B(2)(e) typed consumer.
 
 ## Source and exact occurrence count
@@ -51,7 +51,7 @@ Positive and negative regressions cover a complete public-education complaint-su
 
 ## Verification and acceptance
 
-Implementation head: `b3dda585e5d91694cad278891fe0281f1d7db1e7`. Exact-head full CI is pending. Acceptance requires the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, complete Lean build and executable model inventory to pass. The previous main head's CI does not substitute for verification of this implementation head.
+Implementation head: `b3dda585e5d91694cad278891fe0281f1d7db1e7`. Exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed all gates, including executable model inventory. Acceptance requires the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, complete Lean build and executable model inventory to pass. The previous main head's CI does not substitute for verification of this implementation head.
 
 ## Quantified disposition and limits
 

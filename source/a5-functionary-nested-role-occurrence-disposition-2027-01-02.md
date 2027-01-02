@@ -1,7 +1,7 @@
 # A5 — nested functionary-role occurrence disposition (U-302)
 
 **Date:** 2 January 2027  
-**Status:** source-first occurrence classification complete; documentation-synchronised CI pending  
+**Status:** implementation ACCEPTED; documentation-synchronised CI pending  
 **Scope:** six section 1 functionary-role terms nested in the DVA functionary definition and their other current-Act uses.
 
 ## Source and counting method
