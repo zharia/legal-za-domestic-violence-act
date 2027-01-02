@@ -2,6 +2,7 @@ import DomesticViolenceActCore
 
 open DomesticViolenceAct
 
+set_option maxRecDepth 4096 in
 def main : IO Unit := do
   IO.println "South African Domestic Violence Act 116 of 1998 — current amended Act core"
   IO.println s!"Act components indexed: {allActComponents.length}"
