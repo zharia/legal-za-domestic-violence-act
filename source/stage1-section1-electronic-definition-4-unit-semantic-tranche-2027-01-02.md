@@ -27,4 +27,4 @@ The source-unit mappings U-282/U-284/U-285/U-286 have their own documentation-sy
 
 ## Quantification
 
-U-319 adds four detailed semantic source units. It is not yet counted in the accepted 136/184 section 1 semantic numerator or 672/720 unit-evidence numerator. If accepted, those counts advance to 140/184 and 676/720, leaving 44/184 and 44/720.
+U-319's four electronic-definition parent nodes are accepted. Section 1 detailed semantic evidence is 140/184; whole-Act unit-level evidence is 676/720. These are evidence-accounting measures, not legal-completeness percentages.
