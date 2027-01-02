@@ -11,25 +11,25 @@ The reconciled denominator is 720 source paths:
 | Partition | Denominator | Accepted evidence state | Outstanding |
 |---|---:|---:|---:|
 | AR-001–AR-090 nested source units | 494 unique IDs | 494 | 0 in the accepted Batch 1–9 source/model/test and reverse-traceability slices |
-| AR-091–AR-093 nested source units | 13 unique IDs | 0 final batch acceptance; source/model/test mapping recorded | 13 pending final exact-head acceptance |
+| AR-091–AR-093 nested source units | 13 unique IDs | 13 | 0 — Batch 10 accepted after exact-head full CI |
 | Section 1 detailed definition units | 184 | 62 in accepted detailed semantic tranches | 122 pending detailed semantic/proof/test acceptance |
 | Section 1 structural component node | 1 | 1 | 0 |
 | Preamble/Arrangement content units | 18 | 18 | 0 |
 | Preamble component node | 1 | 1 | 0 |
-| Supplemental Schedule source units | 9 | 0 final Batch 10 acceptance; source/model/test mapping recorded | 9 pending final exact-head acceptance |
-| **Total** | **720** | **576** | **144** |
+| Supplemental Schedule source units | 9 | 9 | 0 — Batch 10 accepted after exact-head full CI |
+| **Total** | **720** | **598** | **122** |
 
-**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 maps 13 nested IDs plus nine supplemental Schedule units; its final exact-head acceptance remains pending. Section 1 has 185 structural units, of which the 184 detailed definition units have 62 accepted detailed semantic tranches and 122 still outstanding; the component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
+**Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 62 accepted detailed semantic tranches and 122 still outstanding; the component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
 
-The 720/720 source-path locator mapping is accepted. The 576/720 figure above is a unit-level evidence accounting across the specifically documented acceptance slices, not a claim that the whole Act is legally complete or that all work packages use identical acceptance criteria. Do not collapse it into a single “legal correctness percentage”.
+The 720/720 source-path locator mapping is accepted. The 598/720 figure above is a unit-level evidence accounting across the specifically documented acceptance slices, not a claim that the whole Act is legally complete or that all work packages use identical acceptance criteria. Do not collapse it into a single “legal correctness percentage”.
 
 ## 2. ActRule review
 
 | Work | Accepted | Outstanding | Evidence |
 |---|---:|---:|---|
 | ActRule rows AR-001–AR-090 | 90/93 | 0 in Batches 1–9 | Batches 1–9 accepted; 494 unique nested IDs after eight shared edges are deduplicated. |
-| ActRule rows AR-091–AR-093 | 0/3 final batch acceptance | 3/3 | Batch 10 source/model/test mapping exists; final exact-head full CI and acceptance remain pending. |
-| 93-row ActRule inventory and source-path crosswalk | 93/93 | 0 mapping gaps | Mapping/routing is not equivalent to semantic acceptance. |
+| ActRule rows AR-091–AR-093 | 3/3 | 0 | Batch 10 accepted at code head c534b48; exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. |
+| 93-row ActRule inventory and source-path crosswalk | 93/93 | 0 mapping gaps | Batch 10 final acceptance is now recorded; global cross-section assurance remains separate. |
 
 ## 3. Section 1 / A5
 
