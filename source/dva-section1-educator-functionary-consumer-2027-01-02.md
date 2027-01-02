@@ -27,4 +27,4 @@ The named education enactments remain opaque qualification inputs. No external s
 
 ## Verification
 
-Implementation and documentation are recorded at the U-293 commit. Exact-head full CI must pass the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory before U-293 is accepted.
+U-293 is accepted at implementation/documentation head `a9efb092703395792086b74ee31f21647fd7863b`. Exact-head full CI [53295161006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295161006) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full Lean build and executable model inventory.

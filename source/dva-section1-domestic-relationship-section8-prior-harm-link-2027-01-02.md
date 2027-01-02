@@ -29,3 +29,8 @@ U-295 remains unaccepted until exact-head full CI passes the DVA-only import bou
 ## First CI attempt and proof correction
 
 The first exact-head run [53295806078](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295806078) exposed tuple-projection updates required by the additional relationship fields and missing unfolding of the positive relationship fixture in three regression proofs. The response projections now account for the added respondent-identity conjunct; the proof scripts explicitly unfold the typed relationship evidence. The full build had already confirmed the record/predicate definitions themselves were syntactically valid. A fresh exact-head full CI run is required.
+
+
+## Exact-head acceptance
+
+The initial U-295 run 53295806078 exposed response tuple projections and missing simp unfolding after adding the respondent-identity/relationship evidence fields. The corrections are in commit `ad3a661665543c206e50ba93875432bdb2239330`. U-295 is accepted at this exact head; Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all gates, including the 406-target Lean build and executable model inventory, at `ad3a661665543c206e50ba93875432bdb2239330`.

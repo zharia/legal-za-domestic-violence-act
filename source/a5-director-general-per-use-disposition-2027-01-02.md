@@ -40,3 +40,7 @@ The relevant active modules are imported into the DVA-only core. Existing exact-
 - Act 14 of 2021 s 2 inserted the definition; the project does not infer its commencement date from excluded proclamations.
 - No actual office-holder, appointment, consultation, repository establishment, directive issuance or failure report is authenticated by these model-level identity links.
 - This closes the bounded per-occurrence disposition for the section 1 Director-General term only. It does not close the remaining A5 terms, whole-Act Stage 1 semantic assurance, commencement/source holds or independent legal review.
+
+## Exact-head acceptance
+
+U-292 is accepted. Documentation-synchronised head `9664d1026edf` passed exact-head full CI [53294934071](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53294934071), including the full Lean build and executable model inventory.

@@ -29,3 +29,8 @@ Implementation head is recorded in the commit containing this source note. U-294
 ## First CI attempt and proof correction
 
 The first exact-head run, [53295586128](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53295586128), passed the DVA-only import boundary, whitespace, proof-hole scan, toolchain/Lake resolution and full formalisation build (406 targets). The executable model inventory failed because two positive end-of-file examples did not explicitly unfold the new relationship fixture. The two proof scripts now unfold both the DVA relationship predicate and the fixture. No model condition was removed or weakened. This repair is separately committed and requires a fresh exact-head full CI run.
+
+
+## Exact-head acceptance
+
+The initial implementation run 53295586128 exposed two missing simp unfoldings in positive regression proofs. The proof correction is in commit `13b5f14dd646c6d89bb863ed6fa20c04ac45b70f`. U-294 is accepted at the combined U-294/U-295 repair head `ad3a661665543c206e50ba93875432bdb2239330`; Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all gates, including the 406-target Lean build and executable model inventory, at `ad3a661665543c206e50ba93875432bdb2239330`.
