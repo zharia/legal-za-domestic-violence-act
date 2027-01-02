@@ -51,4 +51,4 @@ Whether “with regard to” requires broader collective consideration remains u
 - [x] Exact-head full CI including executable model inventory — CI 53307041335.
 - [x] Documentation-synchronised exact-head full CI — CI 53307041335.
 
-**Accounting:** U-324's seven nodes are not counted in the accepted 184-node semantic or 720-unit evidence numerators until exact-head full CI passes. U-083 and all source/effective-interval and independent legal-review holds remain open.
+**Accounting correction:** U-324 provides supplemental semantic revalidation of the seven domestic-relationship nodes already counted in the accepted U-256 baseline. The additional proof/test review is accepted, but it does not add seven new nodes to the 184-node numerator or 720-unit numerator. U-083 and all source/effective-interval and independent legal-review holds remain open.
