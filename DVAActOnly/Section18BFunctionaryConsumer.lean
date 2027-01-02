@@ -87,7 +87,7 @@ private def s18bHealthCareFunctionaryEvidence :
       personIdentity := 100
       qualifiesUnderReferencedDefinition := True
       belongsToCategoryOrClassDesignatedAsFunctionaryUnderDVASection18BDirective := True }
-    socialWorkerQualifies := False
+    socialWorkerEvidence := none
     publicHealthEstablishmentOfficialEvidence := none
     educatorEvidence := none
     careGiverEvidence := none
