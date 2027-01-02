@@ -476,3 +476,7 @@ The 676-row input membership was independently parsed and compared with the hist
 - No missing historical input IDs; no overlap error between the historical input and the seven later-added nodes.
 
 **Disposition:** historical input membership/provenance is closed. The original generator executable is not stored in this repository; this verification proves the exact input set against its historical source snapshot and deterministic category rule, not byte-for-byte execution of an unavailable generator binary.
+
+## 2 January 2027 — section 1 functionary/social-worker semantic mapping tranche
+
+The source-to-model/proof/test audit has been extended for four additional canonical section 1 definition-unit nodes: DVA:s1-def:L354:functionary, DVA:s-1:L356:a, DVA:s-1:L359:b and DVA:s1-def:L548:social-worker. Their active DVA-only predicates, route proofs, positive/negative regressions, source-version operations and reverse references are recorded in source/stage1-section1-functionary-social-worker-semantic-tranche-2027-01-02.md. The social-worker functionary route now binds its opaque external registration qualification to the same identified person. The four-node tranche is implemented; exact-head full CI is pending. This is 4 additional mapped nodes out of the 184-node section 1 definition-unit denominator (2.17% for this tranche), not a claim that only four nodes have prior model coverage or that the 184-node audit is complete. Stage 1 remains IN PROGRESS — NOT ACCEPTED.
