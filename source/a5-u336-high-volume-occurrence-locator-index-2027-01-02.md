@@ -5,13 +5,13 @@
 **Working text:** `source/domestic-violence-act-116-of-1998.md` (repository consolidated transcription).  
 **Cross-check:** `source/a5-secondary-consolidation-literal-occurrence-index-2027-01-02.md`.
 
-This file enumerates each matching transcription line, not a final legal occurrence denominator. Repeated hits on one line are counted separately. Table-of-contents hits are explicitly non-operative. The transcription line numbers must be reconciled against the current Act and amendment/source records before acceptance. This is not a claim that every use is a live operative consumer.
+This file enumerates each matching transcription line, not a final legal occurrence denominator. Repeated hits on one line are counted separately. Table-of-contents hits and appended Schedule/Laws Amended hits are explicitly non-operative DVA occurrences. The transcription line numbers must be reconciled against the current Act and amendment/source records before acceptance.
 
 ## complainant
 
 **Transcription count:** 210 literal hits on 202 lines.
 
-| Section | Literal hits |
+| Source context | Literal hits |
 |---|---:|
 | front-matter/TOC | 2 |
 | s 1 — Definitions | 94 |
@@ -33,11 +33,11 @@ This file enumerates each matching transcription line, not a final legal occurre
 | s 18 — Application of Act by prosecuting authority and members of South African Police Service | 2 |
 | s 18B — Directives by Departments of Health, Social Development, Basic Education, Higher | 6 |
 | s 19 — Regulations | 2 |
-| s 22 — Short title and commencement | 2 |
+| Schedule / Laws Amended (non-operative amendment text) | 2 |
 
 ### Line-level locators
 
-| Line | Section | Hits on line | Excerpt |
+| Line | Source context | Hits on line | Excerpt |
 |---:|---|---:|---|
 | 71 | front-matter/TOC | 1 | - 2.    Duty to assist and inform complainant of rights |
 | 74 | front-matter/TOC | 1 | - 3.    Arrest by peace officer without warrant and assistance to complainant |
@@ -239,14 +239,14 @@ This file enumerates each matching transcription line, not a final legal occurre
 | 2059 | s 18B — Directives by Departments of Health, Social Development, Basic Education, Higher | 1 | provide or refer the complainant for further services. |
 | 2076 | s 19 — Regulations | 1 | (i)    to a complainant or respondent who does not have the means to pay for fees of any |
 | 2082 | s 19 — Regulations | 1 | Aid South Africa to the complainant, respondent, a person with a disability, an older person |
-| 2202 | s 22 — Short title and commencement | 1 | "(a) Provided that the complainant is |
-| 2216 | s 22 — Short title and commencement | 1 | available to the complainant.’’. |
+| 2202 | Schedule / Laws Amended (non-operative amendment text) | 1 | "(a) Provided that the complainant is |
+| 2216 | Schedule / Laws Amended (non-operative amendment text) | 1 | available to the complainant.’’. |
 
 ## respondent
 
 **Transcription count:** 108 literal hits on 106 lines.
 
-| Section | Literal hits |
+| Source context | Literal hits |
 |---|---:|
 | s 1 — Definitions | 11 |
 | s 3 — Arrest by peace officer without warrant and assistance to complainant | 4 |
@@ -268,7 +268,7 @@ This file enumerates each matching transcription line, not a final legal occurre
 
 ### Line-level locators
 
-| Line | Section | Hits on line | Excerpt |
+| Line | Source context | Hits on line | Excerpt |
 |---:|---|---:|---|
 | 150 | s 1 — Definitions | 1 | “complainant” means any person who is or has been in a domestic relationship with a respondent and |
 | 155 | s 1 — Definitions | 1 | complainant dependent on, or subservient to, the respondent and includes— |
@@ -381,7 +381,7 @@ This file enumerates each matching transcription line, not a final legal occurre
 
 **Transcription count:** 196 literal hits on 181 lines.
 
-| Section | Literal hits |
+| Source context | Literal hits |
 |---|---:|
 | front-matter/TOC | 3 |
 | s 1 — Definitions | 6 |
@@ -401,11 +401,11 @@ This file enumerates each matching transcription line, not a final legal occurre
 | s 13 — Service of documents | 3 |
 | s 15 — Orders as to costs of service and directions | 2 |
 | s 18A — Directives for clerks of court | 3 |
-| s 22 — Short title and commencement | 6 |
+| Schedule / Laws Amended (non-operative amendment text) | 6 |
 
 ### Line-level locators
 
-| Line | Section | Hits on line | Excerpt |
+| Line | Source context | Hits on line | Excerpt |
 |---:|---|---:|---|
 | 80 | front-matter/TOC | 1 | - 5B.   Electronic communications service provider to furnish particulars to court |
 | 84 | front-matter/TOC | 1 | - 7.    Court’s powers in respect of protection order |
@@ -582,18 +582,18 @@ This file enumerates each matching transcription line, not a final legal occurre
 | 2002 | s 18A — Directives for clerks of court | 1 | ## 18A. Directives for clerks of court |
 | 2004 | s 18A — Directives for clerks of court | 1 | (1)   The Director-General must issue directives with which clerks of the court must comply in the |
 | 2012 | s 18A — Directives for clerks of court | 1 | taken against a clerk of the court who fails to comply with any directive. |
-| 2208 | s 22 — Short title and commencement | 1 | 116 of 1998), the court may not |
-| 2226 | s 22 — Short title and commencement | 1 | against any judge of a Superior Court, |
-| 2229 | s 22 — Short title and commencement | 1 | judge of a Superior Court, except with |
-| 2230 | s 22 — Short title and commencement | 1 | the consent of the head of that court |
-| 2231 | s 22 — Short title and commencement | 1 | or, in the case of a head of court or the |
-| 2235 | s 22 — Short title and commencement | 1 | Supreme Court of Appeal, as the case |
+| 2208 | Schedule / Laws Amended (non-operative amendment text) | 1 | 116 of 1998), the court may not |
+| 2226 | Schedule / Laws Amended (non-operative amendment text) | 1 | against any judge of a Superior Court, |
+| 2229 | Schedule / Laws Amended (non-operative amendment text) | 1 | judge of a Superior Court, except with |
+| 2230 | Schedule / Laws Amended (non-operative amendment text) | 1 | the consent of the head of that court |
+| 2231 | Schedule / Laws Amended (non-operative amendment text) | 1 | or, in the case of a head of court or the |
+| 2235 | Schedule / Laws Amended (non-operative amendment text) | 1 | Supreme Court of Appeal, as the case |
 
 ## protection order
 
 **Transcription count:** 83 literal hits on 82 lines.
 
-| Section | Literal hits |
+| Source context | Literal hits |
 |---|---:|
 | front-matter/TOC | 6 |
 | s 1 — Definitions | 4 |
@@ -611,11 +611,11 @@ This file enumerates each matching transcription line, not a final legal occurre
 | s 12 — Jurisdiction | 2 |
 | s 15 — Orders as to costs of service and directions | 1 |
 | s 19 — Regulations | 1 |
-| s 22 — Short title and commencement | 1 |
+| Schedule / Laws Amended (non-operative amendment text) | 1 |
 
 ### Line-level locators
 
-| Line | Section | Hits on line | Excerpt |
+| Line | Source context | Hits on line | Excerpt |
 |---:|---|---:|---|
 | 76 | front-matter/TOC | 1 | - 4.    Application for protection order |
 | 78 | front-matter/TOC | 1 | - 5.    Consideration of application and issuing of interim protection order |
@@ -698,9 +698,9 @@ This file enumerates each matching transcription line, not a final legal occurre
 | 1828 | s 12 — Jurisdiction | 1 | (3)   A protection order is enforceable throughout the Republic. |
 | 1865 | s 15 — Orders as to costs of service and directions | 1 | (2)   Notwithstanding subsection (1), the court must where a final protection order is issued in terms |
 | 2083 | s 19 — Regulations | 1 | or a child to assist them with an application for a protection order in terms of this Act; |
-| 2210 | s 22 — Short title and commencement | 1 | (i) to issue a protection order; or |
+| 2210 | Schedule / Laws Amended (non-operative amendment text) | 1 | (i) to issue a protection order; or |
 
 ## Acceptance still required
 
-For each term, map every occurrence to the primary-source section/subsection, classify definition/operative/cross-reference/heading/annotation/non-operative use, identify the exact typed predicate and consumer, and verify positive/negative/boundary proof/tests and reverse source traceability. Reconcile each occurrence to the source manifest and effective-interval status. The secondary literal index is a locator only; no term closes on these counts alone.
+For each term, map every occurrence to the primary-source section/subsection, classify it as a DVA definition, operative use, cross-reference, heading/metadata, amendment-schedule text or non-operative annotation, identify the exact typed predicate and consumer, and verify positive/negative/boundary proof/tests and reverse source traceability. Reconcile each DVA occurrence to the source manifest and effective-interval status. The secondary literal index is a locator only; no term closes on these counts alone.
 
