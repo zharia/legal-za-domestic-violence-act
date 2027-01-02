@@ -1,3 +1,9 @@
+## U-337 — STAGED; related-person occurrence disposition
+
+U-337 enumerates the 20 located related-person hits across s 1, s 7(5), s 8(5), s 9(1) and s 18(1), and maps each statutory group to the current DVA-only consumer module. Source record: source/a5-u337-related-person-20-hit-occurrence-disposition-2027-01-02.md.
+
+The existing consumer audit and positive/negative identity regressions are identified. U-083 remains an explicit legal interpretation hold. The remaining gates are primary Gazette line-by-line reconciliation and documentation-synchronised exact-head full CI. U-337 is not accepted and adds zero to the current **24/52 accepted; 28/52 open** A5 term count.
+
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
 U-336 line-indexed complainant (210), respondent (108), court (196) and protection order (83) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 597 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
