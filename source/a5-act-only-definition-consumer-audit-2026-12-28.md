@@ -400,3 +400,10 @@ The secondary comparison transcription contains six literal sheriff hits: the se
 ## U-305 — weapon fifteen-occurrence disposition — 2 January 2027
 
 The current comparison transcription contains 15 literal “weapon” occurrences: s 1 definition 1; s 7(2) 1; ss 9(1)–(3) 12; and s 18(1) 1. All 15/15 are classified against the DVA-only weapon predicate and the direct s 7, s 9 and s 18 consumer groups. The s 9 lifecycle and Ministerial value threshold preserve weapon identity; s 18's optional weapon evidence is definition-qualified. Source: `source/a5-weapon-fifteen-occurrence-disposition-2027-01-02.md`. Existing code head c534b48 passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454); U-305 accepted: documentation-synchronised exact-head full CI [53303402543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53303402543) passed all gates, including executable model inventory.
+
+
+## U-354 — A5 member-of-SAPS occurrence closure — 2 January 2027
+
+The exact A5 index records eleven literal occurrences at lines 453, 612, 649, 731, 856, 1655, 1668, 1676, 1967, 2045 and 2051 of the current comparison transcription. U-354 classifies the s 1 definition; s 2 assistance; s 2A recipient; s 3A report/entry actor; s 4A monitoring actor; s 8 harm-assessment and complainant-rights duties; s 9 weapon seizure; s 18 misconduct; and s 18B scene-assistance/complaint-institution topics.
+
+The external Police Service Act s 1 membership test remains opaque. The exact-string denominator does not absorb related “member of the Service” phrase variants. A SAPS member is not conflated with a peace officer or functionary. U-354 closes the bounded A5 term at 38/52 accepted, 14/52 open. Source: `source/a5-u354-saps-member-eleven-occurrence-a5-closure-2027-01-02.md`. Latest full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed.

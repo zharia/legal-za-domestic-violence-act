@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 18:00 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **38/52 (73.08%)**.
+- Remaining term dispositions: **14/52 (26.92%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **732** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-354 — member of the South African Police Service eleven-occurrence A5 closure — ACCEPTED
+
+U-354 maps all eleven exact occurrences across s 1, s 2, s 2A, s 3A, s 4A, s 8, s 9, s 18 and s 18B. It preserves same-member identity through the s 4A and s 8 consumers and keeps SAPS membership, peace-officer and functionary roles distinct. The external SAPS Act membership test remains opaque.
+
+Source: `source/a5-u354-saps-member-eleven-occurrence-a5-closure-2027-01-02.md`. A5 advances to **38/52 accepted; 14/52 open**.
+
 # Execution update — 2 January 2027, 17:59 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
@@ -402,7 +421,7 @@ U-336 has consolidated existing DVA-only definition models and consumer evidence
 The secondary index reports 210/108/196/83 raw hits for these four terms, but these are not authoritative occurrence denominators. U-336 therefore adds **zero** to the accepted A5 numerator: **27/52 accepted; 25/52 remain open**. Outstanding gates are primary-source occurrence denominator, provision-level operative/non-operative classification, per-use consumer/proof/test mapping, reverse traceability, and exact-head CI after repairs. No closure claim is made.
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **37/52 terms have accepted bounded per-occurrence dispositions and 15/52 remain open**. The remaining 15 are enumerated with existing evidence and required closure in `source/a5-remaining-15-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **38/52 terms have accepted bounded per-occurrence dispositions and 14/52 remain open**. The remaining 14 are enumerated with existing evidence and required closure in `source/a5-remaining-14-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 777 raw singular exact-string hits across the 17 remaining terms This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 

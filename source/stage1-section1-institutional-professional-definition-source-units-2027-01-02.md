@@ -48,3 +48,8 @@ This is source-unit mapping only. It does not by itself close A5's exhaustive pe
 
 
 U-289 is accepted. Implementation exact-head CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) and documentation-synchronised exact-head CI [53283422903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283422903) passed, including executable model inventory.
+
+
+## U-354 — A5 occurrence closure — 2 January 2027
+
+U-354 closes the eleven literal “member of the South African Police Service” occurrences. The s 1 parent remains linked to the opaque SAPS Act membership definition; no external membership-law content is imported. Exact DVA-only consumers are mapped across ss 2, 2A, 3A, 4A, 8, 9, 18 and 18B. Phrase variants and related “member of the Service” uses remain distinct from the exact-string denominator. SAPS member, peace officer and functionary are not collapsed. See `source/a5-u354-saps-member-eleven-occurrence-a5-closure-2027-01-02.md`.
