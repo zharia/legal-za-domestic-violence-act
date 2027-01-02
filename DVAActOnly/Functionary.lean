@@ -28,16 +28,6 @@ inductive DVASection1FunctionaryRoute
   | additionalPersonDesignatedUnderSection2A1
   deriving DecidableEq, Repr
 
-/-- The external professional qualification remains opaque, but it is bound
-to the person identified by the functionary record. -/
-structure DVASection1SocialWorkerFacts where
-  personIdentity : Nat
-  qualifiesUnderReferencedDefinition : Prop
-
-def DVASection1SocialWorkerQualifies
-    (facts : DVASection1SocialWorkerFacts) : Prop :=
-  facts.qualifiesUnderReferencedDefinition
-
 def dvaSection1FunctionaryRoutes : List DVASection1FunctionaryRoute :=
   [ .medicalPractitioner, .healthCarePersonnel, .socialWorker
   , .publicHealthEstablishmentOfficial, .educator, .careGiver
