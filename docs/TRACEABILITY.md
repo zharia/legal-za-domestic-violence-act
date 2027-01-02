@@ -1,3 +1,11 @@
+## U-157 / A5 status clarification — 2 January 2027
+
+The 52 section 1 definition candidates have been inventoried and given source-first, candidate-level dispositions; the 185-node section 1 source hierarchy is mapped; and the 72/72 prescribed-use slice is operationally joined. These are accepted bounded outputs, **not proof that every definition has every active consumer linked**. The section 1 coverage matrix correctly remains marked **A5 PARTIAL**. The remaining U-002/U-157 work is exhaustive per-use consumer reconciliation for the definition units, active DVA-only predicate/proof/test mapping, source/version disposition and reverse declaration-to-source coverage, together with global cross-section semantic-vacuity/identity assurance.
+
+A new bounded service-actor consumer tranche is recorded in `source/a5-section1-service-actor-definition-consumer-reconciliation-2027-01-02.md`: the clerk, sheriff and peace-officer service routes are reconciled across ss 5, 6 and 13 (U-232–U-234). This does **not** close A5 or U-157 globally.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231–U-234 accepted; Section 13 ordinary/shared/alternative service lifecycle integrity
 
 **Latest accepted code head:** `30c2caa18b7ec101d3779429d951faeffcc8a7c2`; exact-head full CI [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) passed all gates, including the executable model inventory. U-231 [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), U-232 [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882), and U-233 [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) also passed exact-head CI. U-231–U-234 are accepted bounded corrections.
@@ -620,7 +628,7 @@ Remaining traceability work is the whole-Act 720-row semantic review and 693-row
 - Batch 9 source review/crosswalk updated; exact-head full CI passed at `141114191423a48bf79f04cd795aa38609fac90c` ([workflow 53108655703](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53108655703)).
 
 
-## Batch 11 — A5 definition-consumer closure
+## Batch 11 — A5 definition-candidate inventory and bounded consumer dispositions
 
 All 52 section 1 definition candidates now have source-first consumer dispositions. The 72-site prescribed inventory is exact, duplicate-free and complete. The functionary scan and 46-hit domestic-violence consumer map are complete. U-155/U-156 close the s 3A same-incident evidence link and provision-specific incident/report/suspicion semantics. Exact-head full CI passed at `29ee5bc159d687514992fcd088ba8eae8f27a028` ([53110222352](https://github.com/zharia/legal-za-domestic-violence-act)).
 
