@@ -6,7 +6,7 @@ A denominator audit found that three later semantic revalidation batches had bee
 
 U-329 covers the section 1(1) contextual qualifier; prescribed; protection order and s 6 interim-order exclusion; related person; residence, inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. Documentation-synchronised exact-head full CI [53307727796](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307727796) passed all gates, including executable model inventory, at `9dc88b46a6593272cafc3f3f5c29e06870604353`. Source record: `source/stage1-section1-remaining-contextual-definitions-eleven-unit-semantic-tranche-2027-01-02.md`.
 
-**Quantified update:** section 1 detailed semantic evidence advances from 150/184 to **161/184 (87.50%)**, leaving **23/184**. Whole-Act unit-level evidence advances from 686/720 to **697/720**, leaving **23/720**. Structural source-path mapping remains 720/720. These are evidence-accounting counts, not legal-completeness percentages.
+**Quantified update:** U-329 adds eleven new nodes; section 1 detailed semantic evidence advances from 150/184 to **161/184 (87.50%)**, leaving **23/184**. Whole-Act unit-level evidence advances from 686/720 to **697/720**, leaving **23/720**. Structural source-path mapping remains 720/720. These are evidence-accounting counts, not legal-completeness percentages.
 
 ## U-325–U-328 — ACCEPTED; 16 detailed section 1 nodes
 
@@ -15,20 +15,8 @@ U-329 covers the section 1(1) contextual qualifier; prescribed; protection order
 - **U-327 (3 nodes):** weapon parent, six opaque FCA classes and residual-object alternative with grievous-bodily-harm OR dangerous-wound threshold. Full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed.
 - **U-328 (3 nodes):** capture parent and conjunctive manner/format children; 17 named consumer kinds and same-clerk/document identity links. Full CI [53307538778](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307538778) passed.
 
-**Quantified update:** section 1 detailed semantic evidence advances from 134/184 to **150/184 (81.52%)**, leaving **34/184**. Whole-Act unit-level evidence advances from 670/720 to **686/720**, leaving **34/720**. These are evidence-accounting measures, not legal-completeness percentages. Structural source-path mapping remains 720/720.
+**Quantified update:** U-325–U-328 add sixteen new nodes; section 1 detailed semantic evidence advances from 134/184 to **150/184 (81.52%)**, leaving **34/184**. Whole-Act unit-level evidence advances from 670/720 to **686/720**, leaving **34/720**. These are evidence-accounting measures, not legal-completeness percentages. Structural source-path mapping remains 720/720.
 
-## U-329 — STAGED; 11 remaining contextual/definition nodes
-
-U-329 covers the section 1(1) contextual qualifier, prescribed, protection order and s 6 exclusion, related person, residence and its two internal units, sheriff, social worker and “this Act”. Existing predicates and exact source mappings are inventoried in `source/stage1-section1-remaining-contextual-definitions-eleven-unit-semantic-tranche-2027-01-02.md`. Exact-head full CI [53307727796](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307727796) is running; do not count U-329 until executable model inventory passes.
-
-## U-325–U-328 — STAGED; 16 detailed section 1 nodes; CI pending
-
-- **U-325 (6 nodes):** third-party actor definition and nested participation units. Corrected paragraph (c)(i) source ID from L573:i to L572:i against B1/B2; exact-ID theorem, active-core projection and Main inventory updated.
-- **U-326 (4 nodes):** respondent parent, direct-act/third-party-use alternatives and shared common-object continuation.
-- **U-327 (3 nodes):** weapon parent, six opaque FCA classes and residual-object alternative with grievous-bodily-harm OR dangerous-wound threshold.
-- **U-328 (3 nodes):** capture parent and conjunctive manner/format children; 17 named consumer kinds and same-clerk/document identity links.
-
-Source records: `source/stage1-section1-third-party-actor-six-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-respondent-four-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-weapon-three-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-capture-three-unit-semantic-tranche-2027-01-02.md`. A5 and B2 matrix records now distinguish these staged nodes from accepted evidence. The current accepted numerator remains **151/184** and **687/720**; the 16 staged nodes are not counted. If all pass, the evidence counts become 167/184 and 703/720, leaving 17 nodes. Do not treat this as a legal-completeness percentage.
 
 ## U-319–U-324 — ACCEPTED; eight new nodes plus seven supplemental revalidations
 
@@ -36,11 +24,8 @@ Source records: `source/stage1-section1-third-party-actor-six-unit-semantic-tran
 - **U-320–U-323:** complainant, court, Director-General and disability parent nodes (four), accepted at documentation-synchronised full CI [53306979680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306979680).
 - **U-324:** domestic relationship parent and six route nodes (seven), supplemental revalidation of U-256 nodes already counted; accepted at documentation-synchronised full CI [53307041335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307041335). U-083 remains open; the formalisation is explicitly provisional on the judicial “with regard to” scope.
 
-**Quantified update:** section 1 detailed semantic evidence advances from 126/184 to **134/184 (72.83%)**, leaving **50/184**. Whole-Act unit-level evidence advances from 662/720 to **670/720**, leaving **50/720**. These are evidence-accounting counts, not legal-completeness percentages. Structural source-path mapping remains 720/720.
+**Quantified update:** U-319–U-323 add eight new nodes; U-324 revalidates seven nodes already counted under U-256. The corrected count is **134/184** and **670/720**. These are evidence-accounting counts, not legal-completeness percentages. Structural source-path mapping remains 720/720.
 
-## U-325 — STAGED; third-party actor six-unit audit and source-ID correction
-
-A cross-check found a source-ID defect: paragraph (c)(i) had been recorded as `DVA:s-1:L573:i` in the Lean source-unit map and U-270 note, while the validated B1 nested-unit register and B2 matrix identify it as `DVA:s-1:L572:i`. The Lean ID, exact two-ID theorem, active-core projection and Main inventory have been corrected. The source note records the discrepancy and the six-unit semantic contract. Exact-head full CI remains pending; do not count U-325's six nodes until it passes. Source: `source/stage1-section1-third-party-actor-six-unit-semantic-tranche-2027-01-02.md`.
 
 ## U-318 — ACCEPTED; three electronic-disclosure paragraph source units
 
@@ -52,19 +37,14 @@ U-318 maps s 1 definition “disclose by means of an electronic communications s
 
 U-316 coercive behaviour and U-317 communication are accepted. Documentation-synchronised exact-head full CI [53306270670](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306270670) passed all gates, including executable model inventory, at `632d9aa6fa0c86d638431c30933f237a7d89b09c`. The source/model/consumer evidence is in `source/stage1-section1-coercive-behaviour-and-communication-semantic-tranche-2027-01-02.md`.
 
-**Quantified update:** detailed section 1 semantic evidence advances from 131/184 to **133/184**, leaving **51/184**. Whole-Act unit-level evidence advances from 667/720 to **669/720**, leaving **51/720**.
+**Accounting:** U-316/U-317 are supplemental audits of U-252/U-253 already counted in the baseline; they add no new nodes. Current count at this point in the sequence remains 123/184 and 659/720.
 
-## U-318 — STAGED; three disclosure paragraph source units
-
-The three numbered paragraph units (a)–(c) of “disclose by means of an electronic communications service” now have an explicit source-unit bijection to send, store and link routes. Added canonical IDs, forward/reverse round-trip proofs, exact-image theorem, active-core exports and executable inventory output. The parent source unit remains separately mapped under U-278. Source record: `source/stage1-section1-electronic-disclosure-paragraph-semantic-tranche-2027-01-02.md`.
-
-U-318 is not counted yet. Exact-head full CI and documentation-synchronised exact-head CI, including executable model inventory, remain required. Current accepted count remains 133/184 and 669/720.
 
 ## U-315 — ACCEPTED; five related-person abuse source units
 
 U-315 is accepted after strengthened regression coverage for all four routes. Documentation-synchronised exact-head full CI [53305993210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305993210) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory at `f31d32472b53757e587595275f35c4218c815b4e`. The model now tests complementary violence/property-damage alternatives in every route, missing-threat negatives for each threat route, absence of both completed-act alternatives and a related-person identity mismatch.
 
-**Quantified update:** section 1 detailed semantic evidence advances to **131/184**, leaving **53/184**. Whole-Act unit-level evidence advances to **667/720**, leaving **53/720**. See `source/stage1-section1-related-person-abuse-semantic-tranche-2027-01-02.md`.
+**Quantified update:** U-315 adds five new nodes; detailed semantic evidence advances from 118/184 to **123/184**, leaving **61/184**. Whole-Act unit-level evidence advances from 654/720 to **659/720**, leaving **61/720**. See `source/stage1-section1-related-person-abuse-semantic-tranche-2027-01-02.md`.
 
 
 ## U-313/U-314 — ACCEPTED; eight detailed section 1 nodes
