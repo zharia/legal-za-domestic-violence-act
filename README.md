@@ -1,4 +1,14 @@
-## 2 January 2027 — U-249 section 5(1A)(b) designated social-worker identity continuity — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-250 section 5(1A)(a) Family Advocate identity and territorial-context integrity — IMPLEMENTED; VERIFICATION PENDING
+
+The s 5(1A)(a) model previously represented the Family Advocate's external qualification and the proposition that the application court lies within that advocate's area as uncorrelated propositions. It now carries identity-bearing qualification facts and area facts. The qualification identity must equal the Family Advocate identity; the area record must identify both that advocate and the exact application court; and the court-within-area proposition must hold.
+
+Added extraction theorems for the actor identity, court identity and area condition. Positive fixture updated. Negative regressions reject a different qualification person, false external qualification, different area advocate, different court, and false area condition. The referenced Mediation in Certain Divorce Matters Act remains opaque.
+
+Source record: `source/dva-section5-family-advocate-identity-and-area-2027-01-02.md`. Implementation commits: `bf92ee43`, `56fc08b8`, `6fa2d306`. Exact-head CI [53249985648](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249985648) has passed the DVA-only boundary, whitespace, proof-hole scan, pinned toolchain, Lake resolution and full Lean build; executable model inventory remains the final gate. Documentation-synchronised exact-head CI is also required before acceptance.
+
+**Boundary:** U-250 is a bounded section 5(1A)(a) correction; it does not close A5/U-157, whole-Act Stage 1, Batch 16A–16F, legal/source/commencement holds or independent South African legal review.
+
+## 2 January 2027 — U-249 section 5(1A)(b) designated social-worker identity continuity — ACCEPTED
 
 The s 5(1A)(b) designated-social-worker investigation route previously carried a worker identity and an uncorrelated qualification proposition under Children's Act s 47. The route now carries both the canonical DVA s 17 social-worker registration evidence and identity-bearing opaque s 47 designation evidence. Both evidence identities must equal the same designatedSocialWorkerIdentity. This preserves the existing cumulative s 17 + s 47 treatment recorded in the section 1 coverage matrix; neither external Act is formalised.
 
