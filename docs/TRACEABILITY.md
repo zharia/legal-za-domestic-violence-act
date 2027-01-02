@@ -270,7 +270,7 @@ The current 693-node output attachment relation has 483 attached IDs, 210 unatta
 
 ## 29 December 2026 — disposition of 26 component roots
 
-The 26 remaining unattached component roots are now explicitly classified as structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are all section 1 definition units requiring the A5 consumer audit. The raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown across 693 nodes. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`. This closes the structural disposition of all non-section-1 unattached nodes. The 184 section 1 definition units remain substantive A5 consumer work; no statutory unit has been deleted or force-attached.
+The 26 remaining unattached component roots are structural headings/container roots with no independent operative proposition; their child units remain separately represented. The remaining 184 unattached nodes are section 1 definition units. Their 52-term candidate-level A5 dispositions and 185-node source hierarchy mapping are accepted; the remaining work is exhaustive per-use consumer-to-active-predicate/proof/test and reverse declaration mapping, with source/version disposition. The raw output relation remains 483 attached / 210 unattached / 22 multiply attached / zero unknown across 693 nodes. See `source/b1-b2-unattached-component-root-disposition-2026-12-29.md`.
 
 
 ## 29 December 2026 — section 5B identification-information content refinement
