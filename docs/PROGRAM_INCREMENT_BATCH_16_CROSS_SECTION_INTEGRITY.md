@@ -1,3 +1,9 @@
+## U-238 — Batch 16F: s 11 publication trigger independence — CI PENDING
+
+The s 11(2)(a) identity-publication restriction is independent of the discretionary s 11(2)(b) court direction. Added named positive/negative regression witnesses for the no-direction, no-publication and identity-revealing-publication branches. The tests establish that no direction means no additional court/interests-of-justice gate, while the independent identity rule still applies whenever publication might reveal a party. The existing predicates are unchanged.
+
+Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running. U-238 remains pending. U-096 commencement interval is not resolved by these tests. Global Batch 16A–16F and U-157 remain open.
+
 ## U-237 — s 1 domestic-violence form inventory exhaustiveness — ACCEPTED
 
 The declared 16-form s 1 inventory is now proved duplicate-free and every constructor is proved present. This closes the internal list/type exhaustiveness gap left by the length theorem. It does not close legal exhaustiveness or the per-consumer A5/U-157 traceability audit.
