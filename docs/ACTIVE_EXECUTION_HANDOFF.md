@@ -1,3 +1,19 @@
+## 2 January 2027 — U-284 electronic-network parent and two alternative routes — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L289:electronic-communications-network` maps to the opaque referenced ECA s 1 network definition OR the DVA's express computer-system inclusion. The external ECA predicate remains opaque and the computer-system route is independently accepted by the DVA model.
+
+Source record: `source/stage1-section1-electronic-network-source-unit-2027-01-02.md`. Implementation commit: `50802a9780fd4e6b972dcafe0bd4b797c053d532`. Exact-head full CI is running.
+
+**Quantification:** U-284 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-283; if U-284 passes both acceptance gates, it will become 148/184 (80.43%). This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+
+The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
+
+Source record: `source/stage1-section1-electronic-identity-number-source-unit-2027-01-02.md`. Implementation exact-head full CI [53279550103](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279550103) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+
+**Quantification:** U-283 adds one parent node under verification. Accepted detailed section 1 coverage remains 147/184 (79.89%) after U-271–U-282; if U-283 passes documentation acceptance, it will become 148/184 (80.43%).
+
 ## 2 January 2027 — U-283 electronic identity-number parent and two alternative roles — IMPLEMENTED; VERIFICATION PENDING
 
 The single unnumbered parent `DVA:s1-def:L286:electronic-communications-identity-number` maps to the two existing technical label roles: origin OR destination. The label remains unrestricted and is not narrowed to a telephone number or natural-person identifier. No external identity or numbering scheme is imported.
