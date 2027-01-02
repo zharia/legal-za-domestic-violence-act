@@ -35,7 +35,7 @@ No Maintenance Act content or external procedural test is imported. The source-u
 - [x] Parent/paragraph/subparagraph nesting preserved.
 - [x] Open “including” category not misrepresented as an enacted child.
 - [x] Active-core import and executable inventory output added.
-- [ ] Exact-head full Lean CI including executable model inventory.
+- [x] Implementation exact-head full CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) passed, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
 
 ## Boundary
