@@ -1,7 +1,7 @@
 # U-339 — s 5B(8) plural “courts” consumer formalisation
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION COMMITTED — exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI passed  
 **Scope:** s 5B(8)(a) provider capability to furnish information to the courts; s 5B(8)(d) availability of the provider register and amendments to all courts.
 
 ## Defect identified
@@ -43,6 +43,6 @@ Main.lean now reports both obligations in the executable model inventory.
 - [x] Active-core projections added.
 - [x] Executable Main inventory lines added.
 - [x] Court-definition consumer closure note updated.
-- [ ] Exact-head full CI, including executable model inventory.
+- [x] Exact-head full CI, including executable model inventory — [53313680974](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53313680974) passed at `161507c27fd289a2d46d2dc7d98b732e8e03bae7`.
 
 **Accounting:** U-339 is an implementation repair to the accepted court consumer map. It does not add a new A5 candidate term. It must pass exact-head full CI before the repair is accepted.
