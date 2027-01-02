@@ -323,6 +323,11 @@ theorem act_only_core_s1_third_party_actor_nested_units_preserve_participation :
         dvaSection1ThirdPartyActorParticipationForSourceUnit :=
   dva_s1_third_party_actor_nested_units_are_exact_participation_image
 
+theorem act_only_core_s1_third_party_actor_paragraph_c_source_unit_ids_are_exact :
+    dvaSection1ThirdPartyActorParagraphCSourceUnitIds =
+      ["DVA:s-1:L572:i", "DVA:s-1:L575:ii"] :=
+  dva_s1_third_party_actor_paragraph_c_source_unit_ids_are_exact
+
 theorem act_only_core_s1_weapon_source_units_preserve_seven_classes :
     dvaSection1WeaponClasses =
       dvaSection1WeaponSourceUnits.flatMap
