@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Status:** INVENTORY ACCEPTED; 23 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
-**Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305.
+**Scope:** Exhaustive reconciliation of the 52-term A5 candidate inventory against accepted occurrence-disposition batches U-291–U-305 and U-344/U-345.
 
 ## Quantified position
 
@@ -12,7 +12,7 @@
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **845 raw singular exact-string hits** across these 23 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 28 terms
+## Accepted per-occurrence disposition baseline — 29 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -88,4 +88,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** finish U-336 complainant/respondent/protection-order occurrence closure and reverse traceability; complete U-337 domestic relationship/domestic violence/related-person consumer reconciliation; complete U-338 prescribed/emergency monetary relief; complete U-339 electronic-communications family and remaining institutional actors; then address disability, residence, third-party actor, functionary, integrated repository, SAPS member, and “this Act”. U-340–U-345 have recorded bounded capture/child/clerk/close-relationship/communication dispositions; their explicit legal/source holds remain open where stated.
+**Next batch order:** finish U-336 complainant/respondent/protection-order occurrence closure and reverse traceability; complete U-337 domestic relationship/domestic violence/related-person consumer reconciliation; complete U-338 prescribed/emergency monetary relief; complete U-339 electronic-communications family and remaining institutional actors; then address disability, residence, third-party actor, functionary, integrated repository, SAPS member, and “this Act”. U-340–U-343 have recorded bounded capture/child/clerk/close-relationship mappings, with explicit legal/source holds remaining open where stated. U-344 and U-345 are accepted A5 term closures.

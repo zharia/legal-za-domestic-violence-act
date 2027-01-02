@@ -1,6 +1,7 @@
 # Execution update — 2 January 2027, 17:39 SAST
 
-**Current main:** documentation update in progress; exact-head CI will be recorded after commit.
+**Current main:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory.
 
 ## A5 quantified position
 

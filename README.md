@@ -1,7 +1,7 @@
 ## Current execution — 2 January 2027
 
-**Current main:** `625776455b4a4b613f1d21807af0c1e74e942c9e`  
-**Exact-head full CI:** [53317850781](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53317850781) — running; previous code and documentation heads passed, including full Lean build and executable model inventory.
+**Current main:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory.
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
@@ -28,14 +28,14 @@ Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
 - Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
 - Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
 - ActRule inventory: **93/93**.
-- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **27/52**; **25/52 remain open** under U-335.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **29/52**; **23/52 remain open** under U-335.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
 - Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
 - Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
 
 Latest verified implementation head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`; exact-head full CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) passed. Later documentation changes require their own exact-head CI.
 
-## Current quantified checkpoint — 2 January 2027
+## Historical quantified checkpoint — earlier 2 January snapshot (superseded by the current execution summary above)
 
 - Unit-level evidence accounting: **654/720 accepted; 66/720 remain** under the documented unit partition and evidence gates.
 - ActRule semantic review: **93/93 accepted**.
