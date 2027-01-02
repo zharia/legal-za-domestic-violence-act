@@ -31,6 +31,21 @@ def dvaSection5ChildInvestigationRoutes :
 theorem dva_s5_1a_has_two_investigation_routes :
     dvaSection5ChildInvestigationRoutes.length = 2 := by decide
 
+/-- Opaque external qualification attached to the identified Family
+Advocate. The referenced Act's criteria remain outside the DVA-only model. -/
+structure DVASection5FamilyAdvocateQualificationFacts where
+  personIdentity : Nat
+  qualifiesUnderReferencedAct : Prop
+  deriving Repr
+
+/-- Opaque area-of-jurisdiction evidence tied to both the Family Advocate
+and the application court named in s 5(1A)(a). -/
+structure DVASection5FamilyAdvocateAreaFacts where
+  familyAdvocateIdentity : Nat
+  courtIdentity : Nat
+  courtWithinAdvocateArea : Prop
+  deriving Repr
+
 /-! ## Section 5(1A)(a): Family Advocate route -/
 
 structure DVASection5FamilyAdvocateInvestigationFacts where
@@ -44,8 +59,8 @@ structure DVASection5FamilyAdvocateInvestigationFacts where
   childAgeInYears : Nat
   childAffectedByProceedings : Prop
   familyAdvocateIdentity : Nat
-  familyAdvocateQualificationUnderReferencedAct : Prop
-  familyAdvocateAreaContainsApplicationCourt : Prop
+  familyAdvocateQualification : DVASection5FamilyAdvocateQualificationFacts
+  familyAdvocateArea : DVASection5FamilyAdvocateAreaFacts
   courtCausedInvestigation : Prop
 
 def DVASection5FamilyAdvocateInvestigationQualifies
@@ -56,8 +71,11 @@ def DVASection5FamilyAdvocateInvestigationQualifies
   f.childIdentity = f.childIdentityInProceedings ∧
   DVASection1Child f.childAgeInYears ∧
   f.childAffectedByProceedings ∧
-  f.familyAdvocateQualificationUnderReferencedAct ∧
-  f.familyAdvocateAreaContainsApplicationCourt ∧
+  f.familyAdvocateQualification.personIdentity = f.familyAdvocateIdentity ∧
+  f.familyAdvocateQualification.qualifiesUnderReferencedAct ∧
+  f.familyAdvocateArea.familyAdvocateIdentity = f.familyAdvocateIdentity ∧
+  f.familyAdvocateArea.courtIdentity = f.applicationCourtIdentity ∧
+  f.familyAdvocateArea.courtWithinAdvocateArea ∧
   f.courtCausedInvestigation ∧
   DVASection1CourtQualifies f.applicationCourtFacts ∧
   f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity
@@ -68,13 +86,30 @@ theorem dva_s5_1a_a_family_advocate_route_requires_DVA_child
     DVASection1Child f.childAgeInYears :=
   h.2.2.2.2.1
 
+theorem dva_s5_1a_a_family_advocate_qualification_is_same_person
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    f.familyAdvocateQualification.personIdentity = f.familyAdvocateIdentity :=
+  h.2.2.2.2.2.2.2.1
+
+theorem dva_s5_1a_a_family_advocate_area_is_same_person_and_court
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    f.familyAdvocateArea.familyAdvocateIdentity = f.familyAdvocateIdentity ∧
+    f.familyAdvocateArea.courtIdentity = f.applicationCourtIdentity := by
+  rcases h with ⟨hApplication,hCircumstances,hSameCourt,hSameChild,
+    hChild,hAffected,hAdvocateIdentity,hAdvocate,hAreaAdvocateIdentity,
+    hAreaCourtIdentity,hArea,hCaused,hDvaCourt,hCourtIdentity⟩
+  exact ⟨hAreaAdvocateIdentity,hAreaCourtIdentity⟩
+
 theorem dva_s5_1a_a_requires_qualified_DVA_court
     (f : DVASection5FamilyAdvocateInvestigationFacts)
     (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
     DVASection1CourtQualifies f.applicationCourtFacts ∧
       f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity := by
   rcases h with ⟨hApplication,hCircumstances,hSameCourt,hSameChild,
-    hChild,hAffected,hAdvocate,hArea,hCaused,hDvaCourt,hCourtIdentity⟩
+    hChild,hAffected,hAdvocateIdentity,hAdvocate,hAreaAdvocateIdentity,
+    hAreaCourtIdentity,hArea,hCaused,hDvaCourt,hCourtIdentity⟩
   exact ⟨hDvaCourt,hCourtIdentity⟩
 
 theorem dva_s5_1a_a_binds_same_child_and_court
@@ -183,8 +218,13 @@ private def section5FamilyAdvocateFixture :
     childAgeInYears := 12
     childAffectedByProceedings := True
     familyAdvocateIdentity := 30
-    familyAdvocateQualificationUnderReferencedAct := True
-    familyAdvocateAreaContainsApplicationCourt := True
+    familyAdvocateQualification := {
+      personIdentity := 30
+      qualifiesUnderReferencedAct := True }
+    familyAdvocateArea := {
+      familyAdvocateIdentity := 30
+      courtIdentity := 1
+      courtWithinAdvocateArea := True }
     courtCausedInvestigation := True }
 
 private def section5DesignatedSocialWorkerFixture :
@@ -218,6 +258,32 @@ example : DVASection5FamilyAdvocateInvestigationQualifies
 example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
     { section5FamilyAdvocateFixture with
       childIdentityInProceedings := 22 } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      familyAdvocateQualification := {
+        personIdentity := 32
+        qualifiesUnderReferencedAct := True } } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      familyAdvocateArea := {
+        familyAdvocateIdentity := 30
+        courtIdentity := 3
+        courtWithinAdvocateArea := True } } := by
+  simp [DVASection5FamilyAdvocateInvestigationQualifies,
+    section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5FamilyAdvocateInvestigationQualifies
+    { section5FamilyAdvocateFixture with
+      familyAdvocateArea := {
+        familyAdvocateIdentity := 32
+        courtIdentity := 1
+        courtWithinAdvocateArea := True } } := by
   simp [DVASection5FamilyAdvocateInvestigationQualifies,
     section5FamilyAdvocateFixture,DVASection1Child,DVASection1CourtQualifies]
 
