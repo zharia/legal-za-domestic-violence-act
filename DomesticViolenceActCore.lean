@@ -136,6 +136,7 @@ import DVAActOnly.Section7ChildSafeguards
 import DVAActOnly.DomesticViolenceForms
 import DVAActOnly.DomesticViolenceSourceUnits
 import DVAActOnly.EconomicAbuse
+import DVAActOnly.EconomicAbuseSourceUnits
 import DVAActOnly.SexualAbuse
 import DVAActOnly.EmotionalVerbalPsychologicalAbuse
 import DVAActOnly.Intimidation
@@ -1042,6 +1043,21 @@ theorem act_only_core_s1_child_exposure_source_units_preserve_alternatives :
       dvaSection1ChildExposureSourceUnits.flatMap
         dvaSection1ChildExposureModesForSourceUnit :=
   dva_s1_child_exposure_source_units_are_exact_mode_image
+
+theorem act_only_core_s1_economic_abuse_source_units_map_to_four_routes :
+    [DVASection1EconomicAbuseRoute.deprivation,
+     DVASection1EconomicAbuseRoute.disposal,
+     DVASection1EconomicAbuseRoute.useOfResources,
+     DVASection1EconomicAbuseRoute.coercion] =
+      dvaSection1EconomicAbuseSourceUnits.map
+        dvaSection1EconomicAbuseRouteForSourceUnit :=
+  dva_s1_economic_abuse_source_units_are_exact_route_image
+
+theorem act_only_core_s1_economic_abuse_coercion_source_units_preserve_targets :
+    dvaSection1EconomicCoercionTargets =
+      dvaSection1EconomicCoercionSourceUnits.map
+        dvaSection1EconomicCoercionTargetForSourceUnit :=
+  dva_s1_economic_coercion_source_units_are_exact_target_image
 
 theorem act_only_core_s1_controlling_behaviour_effect_inventory :
     dvaSection1ControllingBehaviourEffects.length = 2 :=
