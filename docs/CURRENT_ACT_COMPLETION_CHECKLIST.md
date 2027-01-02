@@ -1,3 +1,9 @@
+## U-238 — s 11 publication trigger-independence — CI PENDING
+
+Three named regression theorems now cover the s 11(2)(a)/(b) trigger distinction: no discretionary direction means no extra court/interests-of-justice gate; no publication means no identity-publication breach; and the identity-publication restriction remains operative without a direction. Existing predicates unchanged. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`.
+
+Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) pending. U-238 is not accepted until all gates pass. U-096 commencement remains unresolved.
+
 ## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
 
 **Accepted code head:** `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed every gate, including executable model inventory. The declared 16-form s 1 domestic-violence inventory is now proved duplicate-free and exhaustive over the declared form type. The section 1 matrix and source record were updated; the proof's limits are explicit: it does not establish that the declared type is legally exhaustive or close every definition consumer.
