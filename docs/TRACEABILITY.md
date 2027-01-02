@@ -1,17 +1,17 @@
 ## U-303 — 2 January 2027 — peace-officer 14-occurrence audit and s 18B(2)(e) consumer repair
 
-**Status:** implementation committed; exact-head full CI running.  
+**Status:** ACCEPTED — exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed.  
 **Implementation head:** `b3dda585e5d91694cad278891fe0281f1d7db1e7`.
 
 The current consolidated Act transcription contains 14 literal “peace officer” occurrences: 4 non-operative/definition/heading occurrences (Arrangement line 74, s 1 definition line 466 twice, s 3 heading line 696) and 10 operative occurrences (s 3(1) lines 698–699; s 3(2) line 702; s 3(3) line 707; s 5(3)(a) line 956; s 6(5) line 1390; s 7(2)(a)(ii) line 1514; s 13(1) line 1835; s 18B(2)(d) line 2045; s 18B(2)(e) line 2052).
 
 The audit found a missing typed link for s 18B(2)(e): the public-education topic names institutions where complaints may be lodged against a peace officer, but the directive topic inventory previously treated that matter as an opaque Boolean. Added `DVASection18BPublicEducationPeaceOfficerComplaintFacts`, a predicate requiring the public-education topic and an institution-availability proposition for every DVA-qualified peace-officer subject. Added positive and negative regressions, an extraction theorem, active-core projection and executable inventory entry. Institution identity/procedure and the Criminal Procedure Act qualification remain opaque. Existing s 18B(2)(d) scene-assistance actor linking remains separate.
 
-Source record: `source/a5-peace-officer-fourteen-occurrence-disposition-2027-01-02.md`. Do not mark accepted until exact-head full CI passes the complete Lean build and executable model inventory.
+Source record: `source/a5-peace-officer-fourteen-occurrence-disposition-2027-01-02.md`. U-303 accepted: exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed all gates, including executable model inventory.
 
 ## U-302 — 2 January 2027 — nested functionary-role occurrence audit
 
-**Status:** source-first occurrence classification complete; documentation-synchronised CI pending.  
+**Status:** implementation accepted; documentation-synchronised CI pending.  
 **Source record:** `source/a5-functionary-nested-role-occurrence-disposition-2027-01-02.md`.
 
 A direct exact-string scan of the current consolidated Act transcription classifies six nested functionary-role terms: care giver 2/2; educator 2/2; health care personnel 4/4; medical practitioner 3/3; official in the employ of a public health establishment 1/1; social worker 7/7. Total: **19/19 literal occurrences across 6/52 A5 terms**. Every occurrence is classified by provision and role: definition, functionary route, recipient duty or designated-worker provision. The active DVA-only functionary model contains all seven routes and identity-bound nested evidence; U-297 supplies positive end-to-end s 18B(3) coverage for all seven routes. Social-worker recipient and designated-worker stages remain distinct and are not collapsed into one individual where the DVA does not require that.
@@ -25,7 +25,7 @@ External professional registration, referenced statutory definitions and designa
 
 The current consolidated Act transcription contains exactly ten literal occurrences of “Minister” at lines 456, 629, 1206, 1715, 1956, 2008, 2070, 2087, 2122 and 2127. The first is the s 1 definition; the other nine are operative occurrences across ss 2A(1), 5B(9), 9(3)(b)(i), 18(2), 18A(2), 19(1) opening and paragraph (e), and 19A(2)(a)–(b). Each occurrence is classified against the current consolidated text and linked to its DVA-only model consumer. The second s 19(1) occurrence is a separate subject-matter limb, not a second Minister or a separate regulation-making power. The two s 19A(2) occurrences retain distinct submission and failure-reporting duties; failure reporting does not cure late submission.
 
-**Quantification:** Minister 10/10 literal occurrences classified; 9/9 operative occurrences linked. This is one bounded term-specific result, not a global A5 acceptance numerator. Existing model code is covered by exact-head full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000), which passed the DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory at code head `3f2dc781afb837beecd9dca10f8b78e79c11e4f8`. The current documentation head must pass the same full workflow before U-301 is accepted.
+**Quantification:** Minister 10/10 literal occurrences classified; 9/9 operative occurrences linked. This is one bounded term-specific result, not a global A5 acceptance numerator. Existing model code is covered by exact-head full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000), which passed the DVA-only boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory at code head `3f2dc781afb837beecd9dca10f8b78e79c11e4f8`. Implementation head `3f2dc781afb837beecd9dca10f8b78e79c11e4f8` passed exact-head full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000), including executable model inventory. U-301 implementation is accepted; documentation-synchronised CI remains pending.
 
 ## U-300 — 2 January 2027 — stale acceptance-status reconciliation
 
