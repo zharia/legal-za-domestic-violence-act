@@ -34,11 +34,11 @@ U-299 remains OPEN: the statutory scope of “a witness who is in a domestic rel
 
 **Project status: IN PROGRESS — NOT COMPLETE.** Green CI proves the encoded model and acceptance gates, not the correctness of unresolved statutory interpretations or external facts.
 
-## U-271 weapon parent and two alternative paragraphs — implementation accepted; documentation CI pending
+## U-271 weapon parent and two alternative paragraphs — ACCEPTED
 
 ## 2 January 2027 — U-271 weapon parent and two alternatives — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
-Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed; documentation CI pending. Three nodes added; accepted coverage 133/184 (72.28%).
+Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) and documentation-synchronised exact-head CI [53274415271](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274415271) passed, including executable model inventory. U-271 is accepted.
 
 ## 2 January 2027 — U-270 third-party actor parent and nested participation units — ACCEPTED
 
@@ -90,7 +90,7 @@ The sixteen top-level units map bijectively to the sixteen forms; paragraph (i)'
 
 The six route units map bijectively to the six relationship routes. CI [53254109991](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53254109991) passed.
 
-## U-255 damage-to-property parent and two mechanism source units — damage-to-property parent and two numbered mechanism children require source-unit mapping
+## U-255 damage-to-property parent and two mechanism source units — CLOSED (U-313/U-314)
 
 The section 1 parent `DVA:s1-def:L159:damage-to-property` and numbered children (a) and (b) are now mapped explicitly: (a) wilful damaging/destruction; (b) threats to damage/destroy. Both share the four unnumbered property-nexus alternatives, retained as a separate typed inventory. Added forward/reverse source-unit mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_damage_to_property_source_units_map_bijectively_to_mechanisms`, and Main inventory output listing the parent and child IDs. Existing same-actor, same-property, same-complainant, nexus and event regressions remain unchanged.
 
@@ -98,7 +98,7 @@ Source record: `source/stage1-section1-damage-to-property-source-units-2027-01-0
 
 **Quantification:** six accepted detailed semantic tranches cover 20/184 definition-unit nodes (10.87%). U-255 adds three parent/child nodes under verification; if accepted, the explicit tranche count will be 23/184 (12.5%). This is not the global A5 accepted numerator.
 
-## U-254 controlling-behaviour parent and four illustration source units — controlling-behaviour parent and four nested illustration source units require bijective mapping
+## U-254 controlling-behaviour parent and four illustration source units — CLOSED (U-313/U-314)
 
 The section 1 controlling-behaviour parent `DVA:s1-def:L146:controlling-behaviour` and its four nested units (a)–(d) are now mapped explicitly. The parent retains the dependence OR subservience effect gateway; the four child source units map bijectively to the four enacted “includes” illustrations. Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_controlling_behaviour_source_units_map_bijectively_to_illustrations`, and Main inventory output listing all four canonical IDs. The examples remain illustrative, not mandatory; the existing predicate and positive/negative semantic tests are unchanged.
 
@@ -106,7 +106,7 @@ Source record: `source/stage1-section1-controlling-behaviour-source-units-2027-0
 
 **Quantification:** five accepted detailed semantic tranches cover 15/184 definition-unit nodes (8.15%). U-254 adds five parent/child nodes under verification; if accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
 
-## U-253 communication definition parent source-unit reconciliation — non-electronic communication class must remain distinct from electronic communication in harassment consumers
+## U-253 communication definition parent source-unit reconciliation — CLOSED (U-316/U-317)
 
 The section 1 source unit `DVA:s1-def:L138:communication` is now explicitly identified in `DVAActOnly/Harassment.lean` and `Main.lean`. The existing model distinguishes the DVA's non-electronic “communication” class from the separately defined electronic-communication class and preserves the typed harassment event alternatives in paragraphs (c), (d), (h) and (i). Cross-class substitution is rejected and event identity is preserved. The residual “other means” medium is explicitly typed as `otherNonElectronicMeansOfImpartingInformationOrIdeas`, with positive and negative regressions.
 
@@ -114,7 +114,7 @@ The definition expressly applies to harassment; it is not extended to s 7(1)(gA)
 
 **Quantification:** the four accepted detailed semantic tranches cover 14/184 definition-unit nodes (7.61%). U-253 adds one definition parent and U-254 adds five parent/child nodes under verification; if both are accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
 
-## U-252 coercive-behaviour parent source-unit reconciliation — coercive-behaviour parent must be reconciled to its source-unit and operative typed consumers
+## U-252 coercive-behaviour parent source-unit reconciliation — CLOSED (U-316/U-317)
 
 The section 1 source unit `DVA:s1-def:L135:coercive-behaviour` is now explicitly identified in the active module and executable inventory. The existing DVA-only model preserves the two direction-specific routes, common compulsion/force condition and route-matched lawful-right condition. The active core exposes the two-route inventory and the no-invented-actor boundary. The form is consumed through the domestic-violence umbrella and typed complainant/respondent links in the s 4 allegation, s 5 interim-order and s 6 capture/final-order routes; a textual search miss outside s 1 is not treated as absence of typed use.
 
@@ -3620,9 +3620,9 @@ The existing section 2A(2)–(3) reporting/procedure/protection composition is n
 
 Both are bounded technical increments. Batch 16A–16F global acceptance, U-157 substantive assurance, the documented statutory interpretation/commencement holds and independent qualified South African legal review remain outstanding. Project status remains **IN PROGRESS — NOT COMPLETE**.
 
-## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — IMPLEMENTED; CI PENDING
+## U-212 — section 4A(11) expiry-report prescribed information/manner active-core projection — CLOSED
 
-The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI is pending. Do not close U-212 until all gates, including executable model inventory, pass.
+The expiry-report prescribed-information and prescribed-manner composition already existed in `Section4APrescribedLink.lean`, with each evidence record bound to the same report identity and negative mismatch theorems. The active core exposed the base expiry-report notice/clerk lifecycle but not this composed prescribed-use link. Added `act_only_core_s4a_11_expiry_report_uses_prescribed_information_and_manner` to expose the existing predicate unchanged. Source: `source/b2-s4a11-expiry-report-prescribed-active-core-2027-01-01.md`. Code commit: `976908f0088c905f23b43082224beac252dcfccf`; exact-head full CI [53203421097](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203421097) passed all gates, including executable model inventory. U-212 is accepted.
 
 
 
