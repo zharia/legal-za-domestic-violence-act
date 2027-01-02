@@ -5,7 +5,7 @@
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 35/52 accepted; 17/52 open**.
+- A5 candidate terms: **52/52 inventoried; 36/52 accepted; 16/52 open**.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
@@ -20,6 +20,7 @@
 - U-349: both “emergency monetary relief” occurrences mapped to the s 1 compensation/maintenance definition and s 7(4) order power; bounded A5 term closure accepted.
 - U-350: all ten “functionary” occurrences mapped to the seven-route definition and s 2A, s 4 and s 18B consumer families; bounded A5 term closure accepted.
 - U-351: all 39 “this Act” hits classified by referent: 36 DVA references, two Protection from Harassment Act references in Laws Amended, and one non-operative metadata hit; bounded A5 term closure accepted.
+- U-352: all five “third party actor” occurrences mapped to the six source units and the outsider, respondent-nexus and actor-conduct limbs; bounded A5 term closure accepted.
 - Legal/source holds U-056, U-076, U-078, U-083, U-096, U-177 and U-299, s 6A/commencement questions, and independent qualified South African legal review remain outstanding.
 
 The exact acceptance denominators are separate; they must not be added into a single completion percentage. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` and `docs/ACTIVE_EXECUTION_HANDOFF.md` for the controlling task queue and resume instructions.
