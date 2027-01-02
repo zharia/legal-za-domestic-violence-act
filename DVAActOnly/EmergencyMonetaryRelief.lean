@@ -327,7 +327,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
         beneficiaryIdentity := 25
         beneficiaryEvidenceIdentity := 25
         beneficiaryKind := .personWithDisability
-        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 25 (DVASection1DisabilityFacts.mk .mental .severe True True)
+        beneficiaryEvidence := DVASection1ProtectedPersonFacts.ofDisability 25 (DVASection1DisabilityFacts.mk .mental .moderate False True)
         beneficiaryInCareOfComplainant := True
         respondentHasDutyOfCareToBeneficiary := True
         maintenanceProceedingsPendingUnderReferencedAct := True }) := by
