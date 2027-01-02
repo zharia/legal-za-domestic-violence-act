@@ -59,9 +59,7 @@ def dvaRemainingSection1SourceUnitIds : List String :=
   dvaRemainingSection1SourceUnits.map dvaRemainingSection1SourceUnitId
 
 def dvaRemainingSection1ChildrenForParent :
-    DV
-ARemainingSection1SourceUnit → List DV
-ARemainingSection1SourceUnit
+    DVARemainingSection1SourceUnit → List DVARemainingSection1SourceUnit
   | .protectionOrder => [ .protectionOrderSection6InterimExclusion ]
   | .residence => [ .residenceExamples, .residenceUseCondition ]
   | _ => []
@@ -101,8 +99,11 @@ theorem dva_remaining_section1_related_person_preserves_three_alternatives
     (facts : DVASection1RelatedPersonEvidence)
     (qualifies : DVASection1RelatedPersonEstablished facts) :
     facts.familyMemberOfComplainant ∨
-    facts.householdMemberOfComplainant ∨
-    facts.closeRelationshipWithComplainant :=
+    facts.memberOfComplainantHousehold ∨
+    (∃ assessment, facts.closeRelationshipAssessment = some assessment ∧
+      DVASection1CloseRelationshipAssessmentValid assessment ∧
+      DVASection1CloseRelationshipAssessmentConcernsParties assessment
+        facts.complainantIdentity facts.relatedPersonIdentity) :=
   dva_s1_related_person_has_three_routes facts qualifies
 
 end DomesticViolenceAct
