@@ -6,7 +6,7 @@ This module formalises DVA ss 1 and 2A(1)–(2) only. It does not import profess
 
 ## Section 1 functionary classes
 
-DVASection1FunctionaryEvidence enumerates the six classes in the DVA definition—medical practitioner, health care personnel, social worker, public health establishment official, educator and care giver—plus a person designated under s 2A(1). Each external professional/public-service qualification is an opaque proposition; the additional-person route requires an opaque s 2A(1) designation proposition. The statutory class list is inventoried as seven routes.
+DVASection1FunctionaryEvidence enumerates the six classes in the DVA definition—medical practitioner, health care personnel, social worker, public health establishment official, educator and care giver—plus a person designated under s 2A(1). External professional/public-service qualifications remain opaque inputs. The social-worker route now uses `DVASection1SocialWorkerFacts`, carrying the identified person and the opaque registration qualification; the detailed functionary route requires that evidence identity to equal the functionary identity. The additional-person route requires the typed s 2A(1) designation facts. The statutory class list is inventoried as seven routes.
 
 ## Section 2A(1)–(2) trigger
 
