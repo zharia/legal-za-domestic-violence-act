@@ -1824,6 +1824,12 @@ theorem act_only_core_s1_emergency_maintenance_requires_DVA_protected_person
     DVASection1ProtectedPersonFactsQualifies f.beneficiaryEvidence :=
   h.1.1.2
 
+theorem act_only_core_s1_emergency_maintenance_requires_pending_proceedings
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.maintenanceProceedingsPendingUnderReferencedAct :=
+  dva_s1_emergency_maintenance_requires_pending_proceedings f h
+
 theorem act_only_core_s1_emergency_maintenance_binds_status_evidence_identity
     (f : DVASection1EmergencyMaintenanceFacts)
     (h : DVASection1EmergencyMaintenanceQualifies f) :
