@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — semantic-vacuity / unused-fact assurance  
-**Status:** IMPLEMENTED; exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed at `5d1c16a20492aa81f55a5d1f7dd282ef0ad6a41a`  
 **Module:** `DVAActOnly/CaptureConsumers.lean`
 
 ## Finding
@@ -23,4 +23,4 @@ This is a fixture-explicitness improvement: it prevents test authors from obtain
 
 This is a bounded Batch 16E correction. The global audit across all 201 reachable DVA-only modules, including declaration/field semantic consumption and U-157 reverse consumer-edge closure, remains open.
 
-**Acceptance condition:** exact-head full DVA-only CI, including the full Lean build and executable model inventory, must pass after this change.
+**Verification:** exact-head full DVA-only CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed the import-boundary, whitespace, proof-hygiene, pinned toolchain, full Lean build and executable model inventory stages.

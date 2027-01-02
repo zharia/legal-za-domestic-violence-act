@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — semantic-vacuity / unused-fact assurance  
-**Status:** IMPLEMENTED; exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI [53351215445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351215445) passed at `e00bd3421c31b42faa57703fba4bd851f42180b2`  
 **Scope:** DVA-only Lean fixtures and active predicates; no statutory text changed.
 
 ## Finding A — implicit professional-qualification assumptions
@@ -34,4 +34,4 @@ External professional registration/qualification criteria remain opaque evidence
 
 This is a bounded 16E correction, not completion of the global semantic-vacuity audit. The global audit still needs to review all 201 reachable modules for unused structure fields, implicit fixture assumptions, vacuous implications, disconnected metadata, duplicate/shadow declarations and source-to-predicate/test reverse use. It must also establish a unique consumer-edge denominator for U-157.
 
-**Acceptance condition:** exact-head full DVA-only CI, including the 408-target Lean build and executable model inventory, must pass after these changes. No Batch 16E package-level completion is claimed by this bounded increment.
+**Verification history:** CI [53350738248](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53350738248) first failed on the newly required s 5(7)(b) fixture field and simplification of the new neutral functionary constructor. CI [53350993241](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53350993241) then isolated the missing `functionaryBase` unfolding in the dependent `Reporting.lean` regressions. Those call sites were corrected in `e00bd3421c31b42faa57703fba4bd851f42180b2`; exact-head full CI [53351215445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351215445) passed the 408-target Lean build and executable model inventory. No Batch 16E package-level completion is claimed by this bounded increment.
