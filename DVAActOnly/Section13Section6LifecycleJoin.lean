@@ -522,9 +522,12 @@ theorem dva_s13_s6_complainant_ordinary_service_requires_copy_prescribed_evidenc
       f.complainantCopyPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
         f.complainantCopyServiceFacts.serviceFacts.documentIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hCopyLinked, _, hCopySame, _⟩
-  rw [← hCopySame] at hCopyLinked
+  have hLinkedImmediate :
+      f.complainantCopyPrescribedLinkFacts.serviceFacts.serviceFacts.serviceEffectedImmediately := by
+    rw [← hCopySame]
+    exact hImmediate
   exact dva_s13_1_a_service_requires_prescribed_manner_evidence
-    f.complainantCopyPrescribedLinkFacts hCopyLinked hImmediate
+    f.complainantCopyPrescribedLinkFacts hCopyLinked hLinkedImmediate
 
 theorem dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evidence
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
@@ -537,9 +540,12 @@ theorem dva_s13_s6_complainant_ordinary_service_requires_warrant_prescribed_evid
       f.complainantWarrantPrescribedLinkFacts.prescribedMannerEvidence.matterIdentity =
         f.complainantWarrantServiceFacts.serviceFacts.documentIdentity := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hWarrantLinked, _, hWarrantSame⟩
-  rw [← hWarrantSame] at hWarrantLinked
+  have hLinkedImmediate :
+      f.complainantWarrantPrescribedLinkFacts.serviceFacts.serviceFacts.serviceEffectedImmediately := by
+    rw [← hWarrantSame]
+    exact hImmediate
   exact dva_s13_1_a_service_requires_prescribed_manner_evidence
-    f.complainantWarrantPrescribedLinkFacts hWarrantLinked hImmediate
+    f.complainantWarrantPrescribedLinkFacts hWarrantLinked hLinkedImmediate
 
 theorem dva_s13_s6_complainant_ordinary_service_rejects_wrong_copy_document
     (f : DVASection13Section6ComplainantOrdinaryServiceLifecycleFacts)
