@@ -230,7 +230,7 @@ The parent and child source-unit mappings prove the exact three-route image; pos
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 27/52 accepted; 25/52 open**.
+- A5 candidate terms: **52/52 inventoried; 38/52 accepted; 14/52 open**.
 - Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - No open GitHub issues or pull requests were found.
@@ -340,7 +340,7 @@ The earlier failed runs were caused by incomplete fixture updates and an incorre
 | Section 1 structural source/model matrix | 185/185 | 0 mapping gaps; semantic assurance is separate |
 | Whole-Act source-path mapping | 720/720 | 0 mapping gaps; stage-1 semantic/proof/test acceptance remains |
 | ActRule inventory | 93/93 | 0 mapping gaps; global semantic assurance remains |
-| A5 definition candidates | 52/52 inventoried; 27/52 term dispositions accepted | 25 term dispositions open |
+| A5 definition candidates | 52/52 inventoried; 38/52 term dispositions accepted | 14 term dispositions open |
 | Prescribed-use inventory | 72/72 | 0 inventory gaps; per-use semantic/proof/reverse-traceability acceptance remains |
 | Batch 16A–16F | 6/6 packages defined | 6/6 still require whole-Act cross-section acceptance |
 | Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
@@ -377,7 +377,7 @@ The successful run 53313415045 verified the implementation before the latest add
 | Section 1 structural source/model matrix | 185/185 | 0 mapping gaps; semantic assurance is separate |
 | Whole-Act source-path mapping | 720/720 | 0 mapping gaps; stage-1 semantic/proof/test acceptance remains |
 | ActRule inventory | 93/93 | 0 mapping gaps; global semantic assurance remains |
-| A5 definition candidates | 52/52 inventoried; 27/52 term dispositions accepted | 25 term dispositions open |
+| A5 definition candidates | 52/52 inventoried; 38/52 term dispositions accepted | 14 term dispositions open |
 | Prescribed-use inventory | 72/72 | 0 inventory gaps; per-use semantic/proof/reverse-traceability acceptance remains |
 | Batch 16A–16F | 6/6 packages defined | 6/6 still require whole-Act cross-section acceptance |
 | Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
@@ -420,7 +420,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 - Section 1 structural source/model matrix: **185/185 accepted; 0 mapping gaps**.
 - Whole-Act source-path mappings: **720/720; 0 mapping gaps**.
 - ActRule inventory: **93/93; 0 mapping gaps**. Global semantic assurance remains separate.
-- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **27/52**. Outstanding: **27/52**. U-335 records the remaining 25; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
+- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **38/52**. Outstanding: **14/52**. The canonical remaining-term register contains 14 terms; U-336 remains staged for complainant/respondent/court/protection-order occurrence closure and adds zero until its source-first acceptance gates pass.
 - Prescribed-use inventory: **72/72**. Per-use consumer/proof/reverse-traceability acceptance remains open; the 72 inventory is not itself closure.
 - Batch 16A–16F: **6/6 packages defined; 0/6 global package sweeps accepted**. Bounded corrections exist, but global whole-Act assurance is outstanding.
 - Legal/source interpretation holds: **7 named holds U-056/U-076/U-078/U-083/U-096/U-177/U-299**, plus s 6A and commencement/effective-interval questions. Independent qualified South African legal review: **not obtained**.
@@ -563,7 +563,7 @@ The 720/720 source-path mapping and unit-level evidence accounting are accepted.
 | Detailed section 1 semantic tranches | **184/184** | **0** | U-330–U-334 close the final 23 unique nodes; exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed; later exact-head CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) also passed. |
 | Structural section 1 source/model matrix | 185/185 | 0 mapping gaps | Structural mapping only. |
 | Prescribed-use sites | 72/72 | 0 inventory/join gaps | Does not close the other 51 candidate terms. |
-| Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | 27/52 terms closed | 27/52 terms open | U-335 records the 28-term queue and 874 provisional secondary-transcription hits; primary-source reconciliation and occurrence-by-occurrence consumer/proof/reverse-traceability closure remain outstanding. |
+| Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | 38/52 terms closed | 14/52 terms open | Canonical register: `source/a5-remaining-14-term-occurrence-closure-register-2027-01-02.md`; 732 raw singular discovery hits remain to reconcile against primary-source occurrence lists, typed consumers, proof/test and reverse traceability. |
 
 Recent bounded A5 occurrence dispositions: Director-General 13/13; domestic relationship 10/10; Minister 10/10; nested functionary roles 19/19 across six terms; peace officer 14/14; sheriff 6/6; weapon 15/15. These are separate term-specific slices and must not be added as if they were disjoint statutory consumers. U-155/U-156 also record the 46-hit domestic-violence umbrella scan. These results do not create a global A5 acceptance numerator.
 
@@ -584,7 +584,7 @@ Independent qualified South African legal review has not been obtained and remai
 
 ## 6. Next execution order — refreshed 2 January 2027
 
-1. Close the remaining 24/52 A5 term-level per-occurrence audits against primary-source occurrence lists, typed consumers, proof/test and reverse traceability; then complete Batch 16A–16F global assurance in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
+1. Close the remaining 14/52 A5 term-level per-occurrence audits against primary-source occurrence lists, typed consumers, proof/test and reverse traceability; then complete Batch 16A–16F global assurance in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
 2. Section 1's 184 detailed semantic nodes are accepted; do not reopen that denominator absent a concrete defect. Reconcile the 720 accepted whole-Act unit-level evidence records with the global Batch 16 assurance ledger.
 3. Reconcile every occurrence of all 52 A5 candidate terms against the current Act source, active predicate, proof/test, reverse source ID and effective interval. Maintain a defensible global denominator; do not infer one from candidate or prescribed-use inventories.
 4. Complete Batch 16A–16F global cross-section sweeps for actor/protected-person, order/court/proceeding, incident/communication/evidence, statutory alternatives, semantic vacuity and reverse traceability.

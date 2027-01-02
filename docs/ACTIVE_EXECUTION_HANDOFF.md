@@ -230,7 +230,7 @@ The parent and child source-unit mappings prove the exact three-route image; pos
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 27/52 accepted; 25/52 open**.
+- A5 candidate terms: **52/52 inventoried; 38/52 accepted; 14/52 open**.
 - Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - No open GitHub issues or pull requests were found.
@@ -340,7 +340,7 @@ The earlier failed runs were caused by incomplete fixture updates and an incorre
 | Section 1 structural source/model matrix | 185/185 | 0 mapping gaps; semantic assurance is separate |
 | Whole-Act source-path mapping | 720/720 | 0 mapping gaps; stage-1 semantic/proof/test acceptance remains |
 | ActRule inventory | 93/93 | 0 mapping gaps; global semantic assurance remains |
-| A5 definition candidates | 52/52 inventoried; 27/52 term dispositions accepted | 25 term dispositions open |
+| A5 definition candidates | 52/52 inventoried; 38/52 term dispositions accepted | 14 term dispositions open |
 | Prescribed-use inventory | 72/72 | 0 inventory gaps; per-use semantic/proof/reverse-traceability acceptance remains |
 | Batch 16A–16F | 6/6 packages defined | 6/6 still require whole-Act cross-section acceptance |
 | Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
@@ -377,7 +377,7 @@ The successful run 53313415045 verified the implementation before the latest add
 | Section 1 structural source/model matrix | 185/185 | 0 mapping gaps; semantic assurance is separate |
 | Whole-Act source-path mapping | 720/720 | 0 mapping gaps; stage-1 semantic/proof/test acceptance remains |
 | ActRule inventory | 93/93 | 0 mapping gaps; global semantic assurance remains |
-| A5 definition candidates | 52/52 inventoried; 27/52 term dispositions accepted | 25 term dispositions open |
+| A5 definition candidates | 52/52 inventoried; 38/52 term dispositions accepted | 14 term dispositions open |
 | Prescribed-use inventory | 72/72 | 0 inventory gaps; per-use semantic/proof/reverse-traceability acceptance remains |
 | Batch 16A–16F | 6/6 packages defined | 6/6 still require whole-Act cross-section acceptance |
 | Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
