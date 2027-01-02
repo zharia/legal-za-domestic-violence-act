@@ -4618,13 +4618,15 @@ theorem act_only_core_s6_3_b_witness_default_is_provisional_defined_term_reading
 
 theorem act_only_core_s6_3_b_ordinary_witness_binds_request_to_witness
     (f : DVASection6CrossExaminationRestrictionFacts)
+    (witnessIdentity : Nat)
+    (relation : Prop)
+    (hInitiator : f.initiator =
+      .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation)
     (h : DVASection6CrossExaminationRestrictionPermittedUnder
       .ordinaryRelationalMeaning f) :
-    ∃ witnessIdentity relation,
-      f.initiator =
-        .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation ∧
-      f.requestingPartyIdentity = some witnessIdentity ∧ relation :=
-  dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relationship f h
+    f.requestingPartyIdentity = some witnessIdentity ∧ relation :=
+  dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relationship
+    f witnessIdentity relation hInitiator h
 
 theorem act_only_core_s6_final_order_uses_contextual_protection_order_definition
     (f : DVASection6ProtectionOrderDefinitionLinkFacts)

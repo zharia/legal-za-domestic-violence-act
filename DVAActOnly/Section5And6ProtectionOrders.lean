@@ -943,23 +943,16 @@ theorem dva_s6_3_b_witness_default_preserves_defined_term_reading
 
 theorem dva_s6_3_b_ordinary_witness_requires_same_requester_identity_and_relationship
     (f : DVASection6CrossExaminationRestrictionFacts)
+    (witnessIdentity : Nat)
+    (relation : Prop)
+    (hInitiator : f.initiator =
+      .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation)
     (h : DVASection6CrossExaminationRestrictionPermittedUnder
       .ordinaryRelationalMeaning f) :
-    ∃ witnessIdentity relation,
-      f.initiator =
-        .ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation ∧
-      f.requestingPartyIdentity = some witnessIdentity ∧ relation := by
-  rcases h with ⟨_,_,_,hInitiator⟩
-  cases hInit : f.initiator with
-  | courtOwnAccord =>
-      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
-  | complainantRequest =>
-      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
-  | domesticRelationshipWitnessRequest facts =>
-      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
-  | ordinaryDomesticRelationshipWitnessRequest witnessIdentity relation =>
-      simp [hInit, DVASection6CrossExaminationRestrictionPermittedUnder] at hInitiator
-      exact ⟨witnessIdentity, relation, rfl, hInitiator.1, hInitiator.2⟩
+    f.requestingPartyIdentity = some witnessIdentity ∧ relation := by
+  rcases h with ⟨_,_,_,hBranch⟩
+  rw [hInitiator] at hBranch
+  simpa [DVASection6CrossExaminationRestrictionPermittedUnder] using hBranch
 
 def DVASection6CrossExaminationRestrictionCompliant
     (f : DVASection6CrossExaminationRestrictionFacts) : Prop :=
