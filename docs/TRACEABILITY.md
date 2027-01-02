@@ -7,7 +7,7 @@ Source record: `source/b2-s10-3-outcome-notice-s13-ordinary-service-lifecycle-jo
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global assurance, U-157 nested-unit reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
 
 
-The quantified controlling completion ledger is `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md` (2 January 2027). It distinguishes the 52 definition candidates, 184 section 1 definition-unit nodes, 72 prescribed-use sites, 720 source-register units and the 693 nested-unit reverse-traceability remainder; none of these denominators is interchangeable.
+The quantified controlling completion ledger is `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md` (2 January 2027). It distinguishes the 52 definition candidates, 184 section 1 definition-unit nodes, 72 prescribed-use sites, 720/720 accepted source-path mappings, and 693 total nested-register units (structurally mapped with reverse-ID traceability; 483 AR-attached, 210 unattached, 22 multiply attached, zero unknown). The open gate is Stage 1 semantic/version/proof/test acceptance, not missing source-path IDs.
 
 ## 2 January 2027 — U-240 s 4A(8) notice / s 13(1)(a) ordinary-service composition — ACCEPTED
 
