@@ -2680,7 +2680,13 @@ theorem act_only_core_s13_s6_complainant_ordinary_service_uses_same_copy_warrant
       f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
         DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
       f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts :=
+        DVASection6ComplainantServiceActorIdentity f.section6LifecycleFacts.serviceFacts ∧
+      DVASection13ActorRouteMatchesSection6ComplainantService
+        f.section6LifecycleFacts.serviceFacts
+        f.complainantCopyServiceFacts.serviceFacts.serviceActorFacts.route ∧
+      DVASection13ActorRouteMatchesSection6ComplainantService
+        f.section6LifecycleFacts.serviceFacts
+        f.complainantWarrantServiceFacts.serviceFacts.serviceActorFacts.route :=
   dva_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient_and_effective_actor
     f h
 
