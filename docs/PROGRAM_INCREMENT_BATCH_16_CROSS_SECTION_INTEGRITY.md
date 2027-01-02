@@ -106,9 +106,9 @@ Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A�
 
 ---
 
-## Superseding continuation — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
+## Historical checkpoint — 2 January 2027: U-225–U-230 cross-section lifecycle compositions accepted
 
-**Latest accepted code head:** `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. U-219–U-230 are accepted bounded technical corrections.
+Historical U-219–U-230 checkpoint: code head `1230ea51de431a3ddfaefebd7f5971d0a7d2cd45`; exact-head full CI [53217904181](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53217904181) passed every gate, including executable model inventory. Subsequent accepted U-239–U-241 are recorded in the current checkpoints above.
 
 **U-225 — s 10(1)(a) prescribed application evidence:** wrappers for variation-application, court-decision and clerk-notice routes require the typed prescribed-use record to contain the exact application facts used by the corresponding s 10/s 6 lifecycle. Extraction binds use-site, application-notice event and protection-order matter to the same s 6 final order; detached-application rejection and active-core projections are included. Exact-head CI [53215006925](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53215006925) passed at `87ab7d632111c304f2e38a7ecfd94b40915b7ec4`.
 
