@@ -130,7 +130,7 @@ The reconciled denominator is 720 source paths:
 
 **Arithmetic and provenance:** AR Batches 1–9 record 502 source-unit occurrences across the nine ten-rule batches (40, 49, 66, 70, 83, 56, 47, 29 and 62). Eight shared source edges are duplicated across batches, leaving 494 unique accepted AR nested IDs. Batch 10 accepts 13 nested IDs plus nine supplemental Schedule units after exact-head full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454). Section 1 has 185 structural units, of which the 184 detailed definition units have 184 accepted detailed semantic tranches and 0 still outstanding; U-306 accepts the 21-node harassment parent/paragraph/nested-unit slice. The component node is structurally accepted. The Preamble/Arrangement review accepts 18/18 content units plus its separately registered component node.
 
-The 720/720 source-path locator mapping is accepted. The 697/720 figure above is a unit-level evidence accounting across the specifically documented acceptance slices, not a claim that the whole Act is legally complete or that all work packages use identical acceptance criteria. Do not collapse it into a single “legal correctness percentage”.
+The 720/720 source-path mapping and unit-level evidence accounting are accepted. This is formalisation/evidence completeness, not legal correctness or whole-project completion.
 
 ## 2. ActRule review
 
@@ -146,7 +146,7 @@ The 720/720 source-path locator mapping is accepted. The 697/720 figure above is
 |---|---:|---:|---|
 | Section 1 candidate term inventory | 52/52 | 0 inventory gaps | Candidate inventory is not exhaustive per-use closure. |
 | Detailed definition source-unit mapping | 184/184 | 0 mapping gaps | Semantic/proof/test acceptance is separately tracked. |
-| Detailed section 1 semantic tranches | 161/184 | 23/184 | U-257–U-260 and U-306–U-312 provide the accepted detailed semantic-tranche numerator; U-306's documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed. U-271–U-290 primarily close source-unit mapping, not this semantic numerator. |
+| Detailed section 1 semantic tranches | **184/184** | **0** | U-330–U-334 close the final 23 unique nodes; exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed; later exact-head CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) also passed. |
 | Structural section 1 source/model matrix | 185/185 | 0 mapping gaps | Structural mapping only. |
 | Prescribed-use sites | 72/72 | 0 inventory/join gaps | Does not close the other 51 candidate terms. |
 | Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | No defensible aggregate numerator yet | Open | Candidate-level and bounded term-specific work exists; the denominator requires consolidated primary-source per-occurrence reconciliation. |
@@ -171,7 +171,7 @@ Independent qualified South African legal review has not been obtained and remai
 ## 6. Next execution order — refreshed 2 January 2027
 
 1. Close the remaining 28/52 A5 term-level per-occurrence audits against primary-source occurrence lists, typed consumers, proof/test and reverse traceability; then complete Batch 16A–16F global assurance in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
-2. Continue the remaining 58 detailed section 1 semantic nodes in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
+2. Section 1's 184 detailed semantic nodes are accepted; do not reopen that denominator absent a concrete defect. Reconcile the 720 accepted whole-Act unit-level evidence records with the global Batch 16 assurance ledger.
 3. Reconcile every occurrence of all 52 A5 candidate terms against the current Act source, active predicate, proof/test, reverse source ID and effective interval. Maintain a defensible global denominator; do not infer one from candidate or prescribed-use inventories.
 4. Complete Batch 16A–16F global cross-section sweeps for actor/protected-person, order/court/proceeding, incident/communication/evidence, statutory alternatives, semantic vacuity and reverse traceability.
 5. Resolve source/legal holds (U-056/U-076/U-078/U-083/U-096/U-177/U-299 and s 6A/commencement) only with admitted primary sources or qualified legal interpretation. Obtain independent qualified South African legal review before any whole-Act completion declaration.
