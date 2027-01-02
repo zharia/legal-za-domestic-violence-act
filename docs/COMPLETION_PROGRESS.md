@@ -229,7 +229,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 
 **Open issue U-124:** the s 3(3)(b) prescribed list, notice and explanation facts are not yet explicitly recipient-bound to the same DVA-defined complainant; the explanation is not explicitly bound to the same notice. The current actor/assistance interpretation is documented in the AR-010 review. U-124 requires identity-bound recipient and same-notice regressions before AR-010 can be treated as fully closed at the consumer-identity level.
 
-**Remaining work:** continue AR-011–AR-020 (s 3A, s 4 and s 4A), then ten-rule batches through AR-093; complete the remaining section 1 definition-consumer audit beyond “prescribed”; complete Stage 1 semantic/version/proof/test acceptance across all 720 source units; structural source-path and reverse-ID mapping is already accepted; finish semantic-vacuity and cross-section identity review; resolve bounded commencement/interpretation holds; obtain independent South African legal review. A successful Lean build is not legal completeness.
+**Historical worklist (superseded):** at this checkpoint the next step was AR-011–AR-020. Subsequent AR-001–AR-093 batch-level source/model/test acceptance is now complete. Current remaining work is the Stage 1 semantic/version/proof/test gate across 720 source units (structural path/reverse-ID mapping accepted), exhaustive A5 per-use definition-consumer closure across 52 terms/184 definition nodes, global Batch 16A–16F assurance, A1 source-currency/effective-interval review, statutory interpretation/commencement holds and independent South African legal review. A successful Lean build is not legal completeness.
 
 # Current-Act completion progress
 
