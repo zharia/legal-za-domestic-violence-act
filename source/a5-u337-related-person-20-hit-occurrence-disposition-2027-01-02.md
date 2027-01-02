@@ -53,6 +53,21 @@ The consumer audit records no additional operative “related person” use in s
 
 **U-083 remains open.** This per-occurrence disposition does not resolve the legal meaning of “with regard to” and the five close-relationship criteria. The formal model retains the existing alternatives and court-assessment input without inventing a cumulative statutory test.
 
+
+## Primary Gazette collation map
+
+The exact enacted wording for each section group is available in the repository's Gazette collations:
+
+| Located occurrences | Controlling enacted source | Gazette operation / locator |
+|---|---|---|
+| s 1 rows 1–10 | section 1 exact-text collations: harassment/intimidation/physical abuse; social worker through weapon; Minister through sexual harassment; and the related-person B1 record | Act 14/2021 s 2 substitutes s 1 in full; printed pp. 4–18. Relevant files include source/section-1-harassment-intimidation-physical-abuse-exact-collation.md, source/section-1-new-definitions-minister-through-sexual-harassment-exact-collation.md and source/section-1-new-definitions-social-worker-through-weapon-exact-collation.md. |
+| s 7 rows 11–14 | source/section-7-exact-gazette-collation.md | Act 14/2021 s 13; printed folios 44, 46 and 48. |
+| s 8 rows 15–16 | source/section-8-exact-gazette-collation.md | Act 14/2021 s 14; printed pp. 48–50. |
+| s 9 rows 17–18 | source/section-9-exact-gazette-collation.md | Act 14/2021 s 15; printed pp. 50 and 52. |
+| s 18 rows 19–20 | source/section-18-exact-gazette-collation.md | Act 14/2021 s 23; printed folios 56–58; s 18(1) wording and retained/amended boundaries recorded. |
+
+These are the controlling Gazette text records for the relevant statutory groups. The outstanding task is narrower than locating the source: map each of the 20 transcription line locators to the exact Gazette paragraph and record the current-text/source-manifest crosswalk in this U-337 register. The amendment's proclamation-dependent effective interval remains unresolved under the project source mandate and is not inferred here.
+
 ## Acceptance gates
 
 - [x] 20 located hits enumerated by section and source line.
@@ -61,7 +76,8 @@ The consumer audit records no additional operative “related person” use in s
 - [x] Distinct risk, prior-harm, threat and best-interests subjects preserved.
 - [x] Existing positive/negative consumer regressions identified.
 - [x] U-083 interpretation hold explicitly retained.
-- [ ] Primary Gazette line-by-line collation of all 20 locators recorded in this tranche.
+- [x] Controlling Gazette collation identified for each of the five statutory section groups.
+- [ ] Each of the 20 line locators mapped to its exact Gazette paragraph and source-manifest entry.
 - [ ] Exact-head documentation-synchronised full CI for this U-337 record.
 
 **Accounting:** U-337 is staged and adds zero to the accepted A5 term numerator until the two remaining gates pass. Current baseline remains 24/52 accepted and 28/52 open.
