@@ -10,14 +10,14 @@
 |---|---|
 | `DVA:s1-def:L301:emergency-monetary-relief` | emergency monetary relief parent |
 | `DVA:s-1:L303:a` | compensation route |
-| `DVA:s-1:L305:i` | medical expenses |
-| `DVA:s-1:L307:ii` | relocation costs |
-| `DVA:s-1:L309:iii` | household necessities |
-| `DVA:s-1:L311:iv` | loss of income |
-| `DVA:s-1:L313:v` | other specified expenses |
-| `DVA:s-1:L314:vi` | counselling |
-| `DVA:s-1:L315:vii` | other monetary loss |
-| `DVA:s-1:L316:b` | maintenance route |
+| `DVA:s-1:L306:i` | medical, optical, dental and related expenses |
+| `DVA:s-1:L308:ii` | relocation and accommodation expenses |
+| `DVA:s-1:L310:iii` | household necessities |
+| `DVA:s-1:L312:iv` | loss of earnings |
+| `DVA:s-1:L314:v` | education expenses |
+| `DVA:s-1:L316:vi` | psychosocial services and counselling expenses |
+| `DVA:s-1:L318:vii` | transportation costs |
+| `DVA:s-1:L320:b` | maintenance route |
 
 ## Active model and semantic conditions
 
