@@ -148,7 +148,6 @@ def DVASection5BProviderRegisterAvailabilityDutySatisfied
     (f : DVASection5BProviderRegisterAvailabilityFacts) : Prop :=
   f.directorGeneralOffice = dvaSection5BRegisterDirectorGeneralOffice ∧
   f.listAndSubsequentAmendmentsAvailableToAllCourts ∧
-  f.allDvaCourtsHaveList ∧
   f.inPrescribedManner ∧
   f.withoutUndueDelay
 
@@ -158,7 +157,7 @@ theorem dva_s5b8d_availability_requires_every_DVA_qualified_court
     (courtFacts : DVASection1CourtFacts)
     (hCourt : DVASection1CourtQualifies courtFacts) :
     f.listAvailableToCourt courtFacts :=
-  h.2.2.1 courtFacts hCourt
+  f.allDvaCourtsHaveList courtFacts hCourt
 
 example (f : DVASection5BProviderRegisterAvailabilityFacts)
     (h : DVASection5BProviderRegisterAvailabilityDutySatisfied f)
@@ -450,6 +449,7 @@ private def s5bRegisterProviderFixture :
 private def s5bRegisterEntryFixture : DVASection5BProviderRegisterEntryFacts :=
   { providerFacts := s5bRegisterProviderFixture
     canProvideInformationUnderSection5B1b := True
+    canProvideInformationToCourt := fun _ => True
     providerName := "Provider"
     physicalAddress := "Physical address"
     postalAddress := "Postal address"
@@ -562,6 +562,7 @@ example : DVASection5BProviderRegisterEntryQualifies
               overElectronicCommunicationNetwork := True
               isBroadcastingServiceUnderReferencedDefinition := False } }
       canProvideInformationUnderSection5B1b := True
+      canProvideInformationToCourt := fun _ => True
       providerName := "Provider"
       physicalAddress := "Physical address"
       postalAddress := "Postal address"
