@@ -61,7 +61,7 @@ def main : IO Unit := do
   IO.println "Section 1 clerk-of-the-court parent source unit: DVA:s1-def:L117:clerk-of-the-court"
   IO.println s!"Section 1 clerk-of-the-court role source units: {dvaSection1ClerkOfCourtSourceUnitIds}"
   IO.println s!"Section 1 clerk-of-the-court source-unit inventory: {dvaSection1ClerkOfCourtSourceUnits.length}"
-  IO.println s!"Section 1 clerk-of-the-court mapped roles: {dvaSection1ClerkOfCourtRolesForSourceUnit .unnumberedDefinition}"
+  IO.println "Section 1 clerk-of-the-court mapped roles: clerk; assistant clerk"
   IO.println "Section 1 care giver: age over 18; DVA protected recipient; daily-needs responsibility OR substantial contact"
   IO.println "Section 1 capture: document stored in DVA repository using s 6A(3)(i) directive manner AND format (opaque)"
   IO.println "Section 1 medical practitioner: registration under the referenced Act"
