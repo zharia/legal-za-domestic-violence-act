@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — sexual abuse (2 source units) — U-308
 
 **Date:** 2 January 2027  
-**Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed  
 **Parent:** `DVA:s1-def:L518:sexual-abuse`  
 **Source hierarchy:** `source/stage1-section1-sexual-abuse-source-units-2027-01-02.md`  
 **Semantic source record:** `source/dva-section1-sexual-abuse-2026-12-27.md`

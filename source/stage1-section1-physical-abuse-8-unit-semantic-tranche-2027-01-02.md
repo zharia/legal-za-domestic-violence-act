@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — physical abuse (8 source units) — U-309
 
 **Date:** 2 January 2027  
-**Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed  
 **Parent:** `DVA:s1-def:L460:physical-abuse`  
 **Source hierarchy:** `source/stage1-section1-physical-abuse-source-units-2027-01-02.md`  
 **Semantic/consumer record:** `source/dva-section1-physical-abuse-open-includes-act-only-link-2026-12-29.md`
@@ -27,7 +27,7 @@ The model retains the nine enumerated mechanisms and separately admits `otherInc
 
 ## Verification
 
-U-261 source-unit mapping passed exact-head full CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and documentation-synchronised full CI [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545). The existing physical-abuse consumer correction passed full CI [52412128373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412128373). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. Documentation-synchronised full CI for U-309 remains pending.
+U-261 source-unit mapping passed exact-head full CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and documentation-synchronised full CI [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545). The existing physical-abuse consumer correction passed full CI [52412128373](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52412128373). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including full Lean build and executable model inventory. U-309 accepted: documentation-synchronised full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed.
 
 ## Boundary and quantification
 

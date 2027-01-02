@@ -1,7 +1,7 @@
 # Stage 1 section 1 semantic tranche — intimidation (5 source units) — U-310
 
 **Date:** 2 January 2027  
-**Status:** source/model/test reconciliation complete; documentation-synchronised CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed  
 **Parent:** `DVA:s1-def:L426:intimidation`  
 **Source hierarchy:** `source/stage1-section1-intimidation-source-units-2027-01-02.md`
 
@@ -23,7 +23,7 @@ All eight routes require the same intent-to-compel gateway and a compelled choic
 
 ## Verification
 
-U-266 source-unit mapping passed exact-head full CI [53273267456](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273267456) and documentation-synchronised full CI [53273355915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273355915). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the full Lean build and executable model inventory. Documentation-synchronised full CI for U-310 remains pending.
+U-266 source-unit mapping passed exact-head full CI [53273267456](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273267456) and documentation-synchronised full CI [53273355915](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273355915). The current whole-repository code head `c534b48efbb14d326c8d583cdf1bbb9c27b4ea41` passed full CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454), including the full Lean build and executable model inventory. U-310 accepted: documentation-synchronised full CI [53304941455](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304941455) passed.
 
 ## Boundary and quantification
 
