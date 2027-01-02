@@ -16,7 +16,8 @@ structure DVASection2BFailureFacts where
   reportIdentity : Nat := 0
   section2AFacts : DVASection2AFunctionaryReportingFacts
   reporterAgeInYears : Nat
-  protectedPersonEvidence : DVASection1ProtectedPersonEvidence
+  protectedPersonIdentity : Nat
+  protectedPersonEvidence : DVASection1ProtectedPersonFacts
   knowsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
   believesPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
   reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence : Prop
@@ -29,6 +30,11 @@ def DVASection2BAdultReporter (f : DVASection2BFailureFacts) : Prop :=
 def DVASection2BReportingDutySatisfied (f : DVASection2BFailureFacts) : Prop :=
   f.reportMadeToPermittedSection2B1Recipient ∧ f.reportMadeAsSoonAsPossible
 
+def DVASection2BProtectedPersonEvidenceLinked
+    (f : DVASection2BFailureFacts) : Prop :=
+  f.protectedPersonEvidence.personIdentity = f.protectedPersonIdentity ∧
+    DVASection1ProtectedPersonFactsQualifies f.protectedPersonEvidence
+
 def DVASection2BReportingTrigger
     (f : DVASection2BFailureFacts) : Prop :=
   f.knowsPersonIsOrHasBeenSubjectedToDomesticViolence ∨
@@ -39,7 +45,7 @@ def DVASection2BFailureOffence
     (f : DVASection2BFailureFacts) : Prop :=
   ¬ DVASection2AReportingCircumstancesApplyToReporter f.section2AFacts f.reporterIdentity ∧
     DVASection2BAdultReporter f ∧
-    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
+    DVASection2BProtectedPersonEvidenceLinked f ∧
     DVASection2BReportingTrigger f ∧
     ¬ DVASection2BReportingDutySatisfied f
 
@@ -52,7 +58,13 @@ theorem dva_s2b_failure_offence_requires_residual_adult_route
 theorem dva_s2b_failure_offence_requires_protected_person
     (f : DVASection2BFailureFacts)
     (h : DVASection2BFailureOffence f) :
-    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence := h.2.2.1
+    DVASection2BProtectedPersonEvidenceLinked f := h.2.2.1
+
+theorem dva_s2b_failure_offence_requires_same_protected_person_identity
+    (f : DVASection2BFailureFacts)
+    (h : DVASection2BFailureOffence f) :
+    f.protectedPersonEvidence.personIdentity = f.protectedPersonIdentity :=
+  (dva_s2b_failure_offence_requires_protected_person f h).1
 
 theorem dva_s2b_failure_offence_requires_epistemic_trigger_and_duty_failure
     (f : DVASection2BFailureFacts)
@@ -148,7 +160,8 @@ example : DVASection2BFailureOffence
         reporterIdentity := 101
         functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -156,14 +169,15 @@ example : DVASection2BFailureOffence
         furtherServicesProvided := False
         referralMade := False }
       reporterAgeInYears := 18
-      protectedPersonEvidence := .child 17
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 17 }
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reportMadeToPermittedSection2B1Recipient := False
       reportMadeAsSoonAsPossible := False } := by
   simp [DVASection2BFailureOffence,DVASection2BAdultReporter,
-    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection2BProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection2BFailureOffence
     { reporterIdentity := 101
@@ -171,7 +185,8 @@ example : ¬ DVASection2BFailureOffence
         reporterIdentity := 101
         functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -179,7 +194,8 @@ example : ¬ DVASection2BFailureOffence
         furtherServicesProvided := False
         referralMade := False }
       reporterAgeInYears := 17
-      protectedPersonEvidence := .child 16
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 16 }
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -194,7 +210,8 @@ example : ¬ DVASection2BFailureOffence
         reporterIdentity := 101
         functionaryEvidence := functionaryMedical 101 False
         informationObtainedInCourseOfDuties := False
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := False
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
         reportCompletedWithoutDelay := False
@@ -202,7 +219,8 @@ example : ¬ DVASection2BFailureOffence
         furtherServicesProvided := False
         referralMade := False }
       reporterAgeInYears := 30
-      protectedPersonEvidence := .olderPerson True
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .olderPerson True }
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := False
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -219,7 +237,8 @@ example : ¬ DVASection2BFailureOffence
         reporterIdentity := 77
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := False
@@ -227,7 +246,8 @@ example : ¬ DVASection2BFailureOffence
         furtherServicesProvided := False
         referralMade := False }
       reporterAgeInYears := 40
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -243,7 +263,8 @@ example : DVASection2BFailureOffence
         reporterIdentity := 77
         functionaryEvidence := functionaryMedical 77 True
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := False
@@ -251,7 +272,8 @@ example : DVASection2BFailureOffence
         furtherServicesProvided := False
         referralMade := False }
       reporterAgeInYears := 40
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
       believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
       reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -261,5 +283,38 @@ example : DVASection2BFailureOffence
     DVASection2BReportingTrigger,DVASection2BReportingDutySatisfied,
     DVASection2AReportingCircumstancesApplyToReporter,DVASection2AReportingTrigger,DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,functionaryMedical,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
+
+
+example : ¬ DVASection2BFailureOffence
+    { reporterIdentity := 101
+      section2AFacts := {
+        reporterIdentity := 101
+        functionaryEvidence := functionaryMedical 101 False
+        informationObtainedInCourseOfDuties := False
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
+        protectedPersonMayBeComplainant := False
+        reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
+        reportCompletedWithoutDelay := False
+        riskAssessmentConducted := False
+        furtherServicesProvided := False
+        referralMade := False }
+      reporterAgeInYears := 30
+      protectedPersonIdentity := 90
+      protectedPersonEvidence := {
+        personIdentity := 91
+        statusEvidence := .child 12 }
+      knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
+      believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
+      reportMadeToPermittedSection2B1Recipient := False
+      reportMadeAsSoonAsPossible := False } := by
+  simp [DVASection2BFailureOffence,DVASection2BProtectedPersonEvidenceLinked,
+    DVASection2BAdultReporter,DVASection2BReportingTrigger,
+    DVASection2BReportingDutySatisfied,DVASection2AReportingCircumstancesApplyToReporter,
+    DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
+    functionaryMedical,DVASection1ProtectedPersonFactsQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
