@@ -15,6 +15,11 @@ Batch 16E bounded corrections **U-374 and U-375 ACCEPTED**. U-374 removed implic
 
 U-376 ACCEPTED: bounded 16E review of 11/11 high-risk sentinel-zero event identity families across ss 2, 3, 4, 4A, 5, 7, 8 and 13. The reviewed predicates require positive identity only when the corresponding application/service/notice/affidavit/execution event is triggered; untriggered routes retain no artificial identity obligation. Added explicit zero-identity negative regressions for s 4A(10) and s 5(2). Exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed at `2d0aeb994347165fb62ca0e6d59ee6252c514b21`, including the 408-target Lean build and executable model inventory with zero Lean compiler warnings. Source: `source/b2-u376-conditional-event-identity-sentinel-audit-2027-01-02.md`. Global 201-module audit remains open.
 
+## U-377 — section 2A/2B report-identity consumer-edge audit — ACCEPTED
+
+**2/2 report-identity families reviewed.** The s 2A report identity is linked across functionary facts, procedure, prescribed form/manner evidence and permitted recipient; the s 2B report identity is linked across failure/procedure, protection, prescribed evidence and initial/submission recipient. Both routes require positive identity only when the report event is triggered/made and reject zero identity on that branch. No-trigger/no-report paths remain unburdened. Exact-head code CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed. Source: `source/b2-u377-section2-report-identity-consumer-edge-audit-2027-01-02.md`. U-157's global consumer-edge denominator remains open.
+
+
 
 ## U-375 — explicit capture-consumer fixture assumptions — 2 January 2027
 

@@ -18,4 +18,4 @@ Section 2B(2) requires the report to be made in the prescribed form, state the r
 
 ## Verification
 
-Code commits: `626a69bc615b0fb17acf433c7f08159a2e691327` (predicate and regression theorems) and `d6235dad1373cccc9321e4b3f3c0382f3289b519` (active-core projection). Exact-head CI is pending; do not close U-197 until the DVA-only import boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory pass.
+Code commits: `626a69bc615b0fb17acf433c7f08159a2e691327` (predicate and regression theorems) and `d6235dad1373cccc9321e4b3f3c0382f3289b519` (active-core projection). Exact-head full DVA-only CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed at `2d0aeb994347165fb62ca0e6d59ee6252c514b21`, including the import boundary, proof-hole scan, pinned toolchain, full Lean build and executable model inventory. This closes the s 2B report-identity technical gate only. The former sentence's reference to U-197 was erroneous: U-197 is the separately completed s 10 court-decision-to-s 6 lifecycle join, not this s 2B report-identity work.
