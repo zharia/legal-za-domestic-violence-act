@@ -1,4 +1,12 @@
-# Execution update — 2 January 2027, 17:24 SAST
+# Execution update — 2 January 2027, 17:27 SAST
+
+## U-342 — clerk 31-occurrence consumer map and role inventory — implementation committed; CI pending
+
+U-342 maps all 31 located “clerk of the court” occurrences across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to the existing DVA-only consumer modules. The two statutory roles (clerk and assistant clerk) now have duplicate-free and exhaustive inventory proofs, active-core projections and executable Main output. The external Magistrates' Courts Act s 13 appointment condition remains opaque.
+
+Source: `source/a5-u342-clerk-of-court-31-occurrence-disposition-2027-01-02.md`. Implementation commit: `0eadc9bcf530c9fc1e272ed8ada1635cca6a4cc7`. Exact-head full CI is pending. The A5 term remains open for current-source/version/effective-interval reconciliation and independent legal review; no A5 numerator change is claimed.
+
+# Previous execution update — 2 January 2027, 17:24 SAST
 
 **Current main:** `f9c2fd0a40619caf16b13536d1894f684825f0c2`  
 **Exact-head full CI:** [53316869836](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53316869836) — Lean build passed; executable model inventory is running.

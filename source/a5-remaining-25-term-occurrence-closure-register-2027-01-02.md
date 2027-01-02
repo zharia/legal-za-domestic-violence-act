@@ -44,7 +44,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 |---|---:|---|---|
 | capture | 9 | U-340 maps all nine occurrences to the s 1 definition and existing s 4/s 4A/s 5/s 6 document-specific consumers; current-head full CI passed | A5 closure remains open under U-082: exhaustive document-universe/omission-duplication assurance, provenance, and s 6A repository/directive establishment/availability evidence |
 | child | 25 | U-341 maps all 25 hits to the definition and ss 2A, 2B, 4, 5, 7, 18B and 19 consumer families | exact current primary-source paragraph reconciliation, Act 14/2021 s 2 effective-interval disposition, and per-use reverse-traceability acceptance remain open |
-| clerk of court | 31 | U-275; capture clerk identity links | classify each clerk occurrence and distinguish office, actor and captured-document roles |
+| clerk of court | 31 | U-342 maps all 31 hits across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to the DVA-only consumer families; clerk/assistant-clerk role inventory has duplicate-free and exhaustive proofs | exact current-source/version/effective-interval acceptance and independent legal review; external Magistrates' Courts Act s 13 appointment test remains opaque |
 | close relationship | 4 | U-083/U-251/U-276/U-324 | resolve per-use context; retain U-083 legal interpretation hold |
 | communication | 40 | U-253/U-317 | classify electronic/non-electronic uses and harassment/other statutory contexts |
 | complainant | 210 | U-320/U-336 | U-336 has line-indexed all 210 hits, separated 2 TOC + 2 Schedule hits, 94 s 1 definition hits and 112 operative section hits; per-occurrence disposition staged pending exact-head CI |
