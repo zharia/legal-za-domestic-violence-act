@@ -3,7 +3,7 @@
 **Issue:** U-249  
 **Date:** 2 January 2027  
 **Implementation:** `DVAActOnly/Section5ChildInvestigation.lean`  
-**Status:** Implemented; exact-head verification pending.
+**Status:** ACCEPTED — exact-head full CI passed.
 
 ## Source and legal boundary
 
@@ -38,4 +38,4 @@ Added `dva_s5_1a_b_designated_social_worker_qualification_is_same_person` and `d
 
 This is a bounded identity-continuity correction for the s 5(1A)(b) external designated-social-worker route. It does not formalise the Children's Act s 47 criteria, resolve commencement/version questions for that Act, or establish that the DVA section 1 “social worker” definition governs this separately cross-referenced phrase. It does not close A5/U-157 or the 184-node section 1 audit, global Batch 16A–16F, Stage 1, legal/source/commencement holds or independent South African legal review.
 
-Implementation commits: `d30d67ba` (bind both qualifications), `418b545b` (expose both identity links), `885165d2` (correct s 47 extraction projection). The initial attempts exposed a theorem-projection mismatch and failed CI; they are repair history, not acceptance evidence. The corrected exact-head run [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) is the current verification gate. Do not accept U-249 until it and the documentation-synchronised exact-head run pass.
+Implementation commits: `d30d67ba` (bind both qualifications), `418b545b` (expose both identity links), `885165d2` (correct s 47 extraction projection). The initial attempts exposed a theorem-projection mismatch and failed CI; they are repair history, not acceptance evidence. Exact-head full CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) passed at implementation head `885165d276c7d343f91ebce43dd588d74e1bd519`. Documentation-synchronised head `8b10f0b1a98f3ebe75d59758b95505e14a9df763` passed exact-head full CI [53249826336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249826336), including executable model inventory. U-249 is accepted.
