@@ -75,12 +75,6 @@ theorem dva_s1_controlling_behaviour_illustration_source_unit_roundtrip
         illustration := by
   cases illustration <;> rfl
 
-theorem dva_s1_controlling_behaviour_source_units_are_exact_illustration_image :
-    dvaSection1ControllingBehaviourIllustrations =
-      dvaSection1ControllingBehaviourSourceUnits.map
-        dvaSection1ControllingBehaviourIllustrationForSourceUnit := by
-  rfl
-
 theorem dva_s1_controlling_behaviour_source_unit_inventory_has_four_entries :
     dvaSection1ControllingBehaviourSourceUnits.length = 4 := by
   decide
@@ -91,6 +85,13 @@ def dvaSection1ControllingBehaviourIllustrations :
   , .exploitingResourcesOrCapacitiesForPersonalGain
   , .deprivingMeansForIndependenceResistanceOrEscape
   , .regulatingEverydayBehaviour ]
+
+theorem dva_s1_controlling_behaviour_source_units_are_exact_illustration_image :
+    dvaSection1ControllingBehaviourIllustrations =
+      dvaSection1ControllingBehaviourSourceUnits.map
+        dvaSection1ControllingBehaviourIllustrationForSourceUnit := by
+  rfl
+
 
 theorem dva_s1_controlling_behaviour_has_four_express_illustrations :
     dvaSection1ControllingBehaviourIllustrations.length = 4 := by decide
