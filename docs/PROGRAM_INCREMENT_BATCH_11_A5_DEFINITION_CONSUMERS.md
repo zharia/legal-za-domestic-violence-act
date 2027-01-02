@@ -1,3 +1,10 @@
+## 2 January 2027 — four-node section 1 functionary/social-worker mapping tranche
+
+Mapped four additional canonical source units: DVA:s1-def:L354:functionary; DVA:s-1:L356:a; DVA:s-1:L359:b; and DVA:s1-def:L548:social-worker. Each now has an explicit active DVA-only predicate, source/version reference, proof/test anchor and reverse source-unit reference. The social-worker route now binds its opaque s 17 registration qualification to the same identified functionary. Source record: source/stage1-section1-functionary-social-worker-semantic-tranche-2027-01-02.md; nested audit addendum: source/whole-act-nested-unit-audit-2026-12-29.md.
+
+**Quantification:** 4 additional nodes mapped out of the 184-node section 1 definition-unit denominator (2.17% for this tranche). This is not the global accepted numerator and does not imply that only four nodes had prior model coverage. The remaining 180 nodes are not covered by this tranche. Full A5/U-157 and Stage 1 remain OPEN; exact-head full CI is pending.
+
+---
 # Program Increment — Batch 11: Section 1 definition-consumer audit (A5)
 
 **Status:** Candidate inventory accepted; exhaustive definition-consumer closure remains OPEN (2 January 2027)  
