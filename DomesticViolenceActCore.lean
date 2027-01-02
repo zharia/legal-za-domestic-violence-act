@@ -44,6 +44,7 @@ import DVAActOnly.Section19ADirectorGeneralConsumer
 import DVAActOnly.Relationships
 import DVAActOnly.Section1DomesticRelationshipResidenceLink
 import DVAActOnly.RespondentAttribution
+import DVAActOnly.ThirdPartyActorSourceUnits
 import DVAActOnly.RespondentSourceUnits
 import DVAActOnly.RespondentParentChildRelationshipLink
 import DVAActOnly.RespondentComplainantLink
@@ -293,6 +294,12 @@ theorem act_only_core_s1_respondent_source_units_preserve_two_routes :
       dvaSection1RespondentSourceUnits.map
         dvaSection1RespondentRouteKindForSourceUnit :=
   dva_s1_respondent_source_units_are_exact_route_image
+
+theorem act_only_core_s1_third_party_actor_nested_units_preserve_participation :
+    dvaSection1ThirdPartyActorParticipationKinds =
+      dvaSection1ThirdPartyActorParagraphCSourceUnits.map
+        dvaSection1ThirdPartyActorParticipationForSourceUnit :=
+  dva_s1_third_party_actor_nested_units_are_exact_participation_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
