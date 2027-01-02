@@ -1,4 +1,14 @@
-## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
+## 2 January 2027 — current implementation checkpoint (U-240)
+
+**Latest accepted code head:** `b3807683d40b62ca2a84f28b483ba6f2e2eff1f1`; exact-head full CI [53234898809](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234898809) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory.
+
+**New consumer joins:** U-239 joins the s 10(3) varied/set-aside notice to s 13(1)(a) service on both parties, preserving permitted service-actor alternatives. U-240 joins the s 4A(8) notice to the station-commander and respondent s 13(1)(a) service records by exact document, recipient and event identity, preserving independent actor qualification and s 4A(8) annexure confidentiality.
+
+**A5/U-157 status remains PARTIAL:** the 52-term candidate inventory and 72/72 prescribed-use sub-inventory are accepted bounded outputs. The full 184-node definition-unit consumer/source-version/proof/test reconciliation and 693 nested-unit reverse-traceability work remain open. This matrix is a consumer-discovery and bounded-acceptance record, not a claim of exhaustive whole-Act closure.
+
+---
+
+## Historical checkpoint — 31 December 2026
 
 **Latest accepted code commit:** 6481d69111daa08489f6c879740169e65b72f68b on main. Exact-head full CI [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed, including the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The earlier regression-hardening attempt failed on incorrect conjunction projections; those proofs were corrected against the actual evidence structure and the exact-head run above passed.
 
