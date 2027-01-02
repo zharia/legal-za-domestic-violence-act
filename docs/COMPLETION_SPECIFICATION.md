@@ -25,18 +25,18 @@ This specification is governed by the repository's mandatory [AGENTS.md scope lo
 - **A1 — principal Act source evidence:** technical source-evidence closure was recorded on 1 January 2027. The 35-component / 49-operation provision-version register, targeted Gazette page-image coverage, consolidated discrepancy register and 720/720 B1 source-path mapping are recorded. Independent qualified legal review remains a separate external gate.
 - **A2 — amendment chronology/version indexing:** complete within the identified five-amending-Act corpus. The permitted-text interval register records dates only where the Acts themselves provide them; other proclamation-dependent or unstated intervals remain unresolved.
 - **A3 — commencement:** s 6A (U-055) and other effective intervals not established by the permitted Act/amending-Act text remain unresolved. This is a documented source-boundary limitation, not authority to search or import excluded proclamations.
-- **A5 — definitions:** 50/52 per-occurrence term dispositions are accepted. U-078 (harassment) and U-083 (close relationship) remain open for qualified legal interpretation; both candidate readings are represented. The 184/184 detailed section 1 semantic tranche is accepted, but global definition-consumer/proof/test/reverse-declaration assurance remains within U-157.
-- **Whole-Act semantics:** 720/720 source paths are structurally mapped, but U-157 source-unit-to-active-predicate/proof/test and reverse assurance remains open. Batch 16A–16F global assurance remains 0/6 accepted. Bounded technical corrections do not substitute for the global sweeps.
+- **A5 — definitions:** 50/52 per-occurrence term dispositions are accepted. U-078 (harassment) and U-083 (close relationship) remain open for qualified legal interpretation; both candidate readings are represented. The 184/184 detailed section 1 semantic tranche is accepted. Per-occurrence definition-use consumer closure and prescribed-use consumer/proof/reverse assurance remain open.
+- **Whole-Act unit-level evidence:** 720/720 accepted. This is distinct from Batch 16 global cross-section semantic assurance, which remains 0/6.
 - **External acceptance:** independent qualified South African legal review remains outstanding and cannot be replaced by Lean compilation or CI.
 
 ### Required execution order from this checkpoint
 
 1. Preserve A1/A2 as technically closed; do not recreate completed source collations without a specific newly identified discrepancy.
 2. Keep A3 commencement/effective-interval questions explicitly unresolved where the permitted texts do not supply a date. Record the exact blocker and continue with independent work.
-3. Finish A5's two interpretation-sensitive term dispositions only through qualified legal determination; preserve both model alternatives until then.
-4. Continue U-157 source-unit semantic and bidirectional traceability acceptance across the 720-unit register.
-5. Complete Batch 16A–16F global cross-section integrity sweeps and their positive/negative/boundary regressions.
-6. Close remaining issue-specific interpretation holds and obtain independent legal review.
+3. Finish A5's per-occurrence definition-use consumer and prescribed-use consumer/proof/reverse assurance. Establish a unique use-site/consumer-edge denominator before claiming a percentage; do not reopen the accepted 184/184 semantic tranche or 720/720 unit-evidence denominator.
+4. Complete Batch 16A–16F global cross-section integrity sweeps and their positive/negative/boundary regressions.
+5. Resolve issue-specific legal holds only through qualified interpretation; preserve alternative readings until determined.
+6. Obtain independent qualified South African legal review.
 7. Reconcile documentation and verify exact-HEAD CI before any completion claim.
 
 The former 19 December 2026 A1–A3 execution queue below is historical planning evidence and is superseded by the dated gate dispositions above. It must not reopen completed A1/A2 work or import excluded commencement instruments.

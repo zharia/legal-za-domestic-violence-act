@@ -672,21 +672,21 @@ These context-specific rules prevent repeated labels from being collapsed into o
 | 1001 | `(7)(c), on the complainant, the clerk of the court must—` | Cross-reference continuation, not a new statutory label. |
 | 1551 | `(a), be produced at the said enquiry as evidence.` | Cross-reference continuation, not a new statutory label. |
 
-## 5. Current remaining work — semantic acceptance, not structural extraction
+## 5. Current remaining work — use-site and cross-section assurance
 
-The original extraction-stage task list below is superseded by the later A1 technical source-evidence closure and the 720/720 B1 source-path reconciliation. Do not repeat completed structural or Gazette-collation work without a newly identified discrepancy.
+The structural register and whole-Act unit-level evidence are accepted at **720/720**. The original extraction-stage task list below is superseded by the A1 technical source-evidence closure, the 720/720 B1 source-path reconciliation and the 720/720 unit-level evidence acceptance. Do not repeat completed structural, semantic-tranche or Gazette-collation work without a specifically identified defect.
 
-1. Complete U-157: map each operative source unit to its active DVA predicate or reasoned non-formalisation, with positive/negative/boundary proofs and regression tests.
-2. Complete reverse traceability from each active declaration, theorem and test to the exact current Act source unit and its source/version disposition.
+1. Complete the remaining A5 definition-use consumer and prescribed-use consumer/proof/reverse assurance. Bind each operative use-site to its exact DVA paragraph, active predicate, positive/negative/boundary regression and reverse declaration path. Establish a unique use-site/consumer-edge denominator before reporting completion.
+2. Complete Batch 16A–16F global cross-section assurance: actor/protected-person continuity; order/court/proceeding continuity; incident/communication/document chronology; statutory alternatives and conditionality; semantic vacuity/unused facts/reachability; correction and reverse traceability.
 3. Preserve explicit unresolved legal interpretation and commencement boundaries; do not fill them with external instruments or inferred law.
 4. Reconcile any newly discovered discrepancy against the permitted enacted text and update the A1 discrepancy register with exact evidence.
 5. Obtain independent qualified South African legal review as a separate external acceptance gate.
 
 ## 6. Current acceptance boundary
 
-**Structural status:** 693/693 nested source-unit IDs and 27/27 Preamble/Schedule source units reconcile to the 720/720 B1 source-path ledger. The A1 technical source-evidence closure records the 35-component / 49-operation provision-version register, targeted Gazette page-image coverage and current discrepancy dispositions. A2 source chronology and provision-version indexing are complete within the identified five-amending-Act corpus.
+**Accepted:** 693/693 nested source-unit IDs and 27/27 Preamble/Schedule source units reconcile to the 720/720 B1 source-path ledger; whole-Act unit-level evidence is 720/720; A1 technical source evidence and A2 chronology/version indexing are complete within their stated scope.
 
-**Not implied by structural closure:** this register does not establish that every source unit has faithful active Lean semantics, proof/test coverage, reverse declaration traceability, resolved commencement, settled statutory interpretation or independent legal approval. Those remain U-157, the A3 commencement holds, issue-specific legal holds and the independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
+**Not implied by these acceptances:** global cross-section semantic integrity, exhaustive definition-use consumer closure, settled statutory interpretation, resolved commencement or independent legal approval. Those remain the A5 per-use consumer gate, Batch 16A–16F, A3 commencement holds, issue-specific legal holds and independent-review gate. The register's comparison transcription is a structural locator aid, not substantive legal authority; only the enacted Act and permitted amending-Act provisions supply legal propositions.
 
 ## Source-line refresh after Preamble marginal line-number correction — 23 December 2026
 

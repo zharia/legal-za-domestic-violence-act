@@ -1,25 +1,6 @@
-## U-372 — multiline proof-shortcut scan gap closed — 2 January 2027
-
-**Status:** ACCEPTED — exact-head full CI [53345609531](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53345609531) passed at `d9df91cb69210f5ffc414fe16f8aef5e58716d1a`, including proof-shortcut rejection, pinned toolchain/Lake resolution, full Lean build and executable model inventory.
-
-### Finding
-
-The workflow's prior expression detected `by trivial` and `by assumption` only when the tactic followed `by` on the same line. It missed tactic invocations on subsequent tactic lines and after semicolon sequencing. The active source contained 26 such `trivial` invocations: three in `DVAActOnly/Section18BDirectives.lean`, one in `DVAActOnly/Section18BPublicEducationComplaintSubjects.lean`, and 22 in `DVAActOnly/Section5BProviderRegisterAndCosts.lean`.
-
-### Correction
-
-- Replaced all 26 `trivial` tactic invocations with explicit `True.intro` constructions or explicit elimination from `False`.
-- Preserved the existing predicates, fixtures, statutory conditions and negative regressions; this is proof-script hygiene, not a change in legal semantics.
-- Strengthened `.github/workflows/lean.yml` to detect shortcut tactics at the beginning of tactic lines and after sequencing/branch separators, in addition to same-line `by` forms.
-- Verified the three affected Lean modules contain zero remaining `trivial` or `assumption` tokens at the accepted code head.
-
-### Acceptance boundary
-
-U-372 closes the identified CI scanner blind spot and the 26 proof-script occurrences. It does not close Batch 16E globally: the whole-core semantic-vacuity, unused-fact, disconnected-metadata, duplicate-declaration and reachability audit remains open. Batch 16A–16F remains **0/6 globally accepted**. No A5 or statutory interpretation count changes.
-
 # Current execution checkpoint — 2 January 2027
 
-**Last verified baseline before this documentation reconciliation:** `main` at `3b548c42af78be6c43ce15c3bad11f009f43b465`; exact-head CI [53344923330](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53344923330) passed. The run executed the DVA-only import boundary, pinned Lean/Lake setup, whitespace and proof-hole checks, full Lean build and executable model inventory. This documentation/source-record batch requires its own exact-head CI before acceptance.
+**Last verified baseline before this documentation reconciliation:** `main` at `4cf18058ba8392d48c2a8db15322ee9dd55d591b`; exact-head CI [53345717727](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53345717727) passed. The run includes the DVA-only import boundary, pinned Lean/Lake setup, whitespace and proof-shortcut checks, full Lean build and executable model inventory. The current documentation batch requires its own exact-head CI before acceptance.
 
 ## Source-gate position
 
@@ -29,7 +10,8 @@ U-372 closes the identified CI scanner blind spot and the 26 proof-script occurr
 | A2 — amendment chronology/version index | **Complete within the identified five-amending-Act corpus** | Intervals not established by permitted enacted text remain explicitly unresolved. |
 | A3 — commencement/currency | **Blocked where permitted Act text supplies no commencement date** | U-055 / s 6A and other proclamation-dependent intervals remain unresolved. No proclamation may be imported as proof. |
 | A5 — section 1 definitions | **50/52 per-occurrence dispositions accepted** | U-083 close relationship and U-078 harassment remain qualified legal-interpretation holds. |
-| Section 1 detailed semantic tranche | **184/184 accepted** | This is not the whole-Act U-157 acceptance gate. |
+| Section 1 detailed semantic tranche | **184/184 accepted** | Distinct from the remaining A5 definition-use consumer audit. |
+| Whole-Act unit-level evidence | **720/720 accepted** | No outstanding units in this bounded evidence denominator. Batch 16 global assurance remains separate. |
 
 A1's technical closure is supported by the 35-component / 49-operation provision-version register, targeted Gazette page-image coverage, consolidated discrepancy register and 720/720 B1 source-path map. A2's source chronology and provision-version indexing are complete within the identified corpus. A3 is not an invitation to search excluded proclamations: commencement dates absent from the permitted Act/amending-Act text remain unresolved. The only commencement date established by that corpus is s 19A's publication commencement on 28 January 2022.
 
@@ -41,16 +23,17 @@ A1's technical closure is supported by the 35-component / 49-operation provision
 | A5 per-occurrence dispositions | **50/52 (96.15%)** | **2/52** | U-083 and U-078 remain legally unresolved. |
 | Section 1 detailed semantic tranche | 184/184 | 0 | Bounded semantic/proof/test tranche accepted. |
 | Section 1 structural mapping | 185/185 | 0 | Structural mapping, not legal approval. |
-| Whole-Act source-path mapping | 720/720 | 0 mapping gaps | U-157 substantive predicate/proof/test and reverse assurance remains open. |
-| ActRule inventory | 93/93 | 0 inventory gaps | Inventory, not whole-Act semantic acceptance. |
-| Prescribed-use inventory | 72/72 | 0 inventory gaps | Per-use consumer/proof/reverse assurance remains open. |
+| Whole-Act unit-level evidence | **720/720** | **0** | Accepted evidence accounting; not global cross-section assurance. |
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps | Structural source-path mapping accepted. |
+| ActRule inventory | 93/93 | 0 inventory gaps | Inventory, not a substitute for cross-section assurance. |
+| Prescribed-use inventory | 72/72 | 0 inventory gaps | Per-use consumer/proof/reverse assurance remains open; edge denominator not yet established. |
 | Batch 16A–16F global assurance | 0/6 | 6 packages | No global sweep has been accepted. |
 
 These denominators overlap and measure different deliverables. **No aggregate completion percentage is claimed.**
 
 ## Remaining work — ordered execution queue
 
-1. **U-157 / whole-Act semantic acceptance:** substantiate each operative nested source unit's forward and reverse route to an active DVA predicate, positive/negative/boundary proof and regression test, or record a reasoned non-formalisation. Structural IDs and 720/720 source paths are not semantic acceptance.
+1. **A5/U-157 definition-use consumer closure:** finish the per-occurrence consumer map for the 52 definition candidates and 72 prescribed-use sites. Bind every operative use to its exact DVA paragraph, active predicate, source/version disposition, positive/negative/boundary proof and regression test; establish a unique use-site/consumer-edge denominator before reporting a percentage. Do not reopen the accepted 184/184 semantic tranche or 720/720 unit-evidence denominator.
 2. **Batch 16A–16F:** complete all six global sweeps: actor/protected-person continuity; order/court/proceeding continuity; incident/communication/document chronology; statutory alternatives and conditionality; semantic vacuity/unused facts/reachability; correction and reverse traceability. Bounded U-158–U-246 fixes do not close these global packages.
 3. **A5 legal holds:** obtain qualified interpretations for U-078 (harassment belief-scope) and U-083 (close-relationship criteria). Preserve represented alternatives until determination.
 4. **Other interpretation holds:** U-056 transitional applicability; U-076 s 15(2)(c)–(d) cross-reference anomaly; U-096 s 18(1) authorisation proviso; U-177 s 6(5) common-actor question; U-299 s 6(3)(b) witness scope.

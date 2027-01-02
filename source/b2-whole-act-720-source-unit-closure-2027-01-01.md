@@ -37,9 +37,9 @@ Every module named in the source-unit matrices is imported by the active DVA-onl
 
 **Status: ACCEPTED.** 720/720 source paths have a source-unit-to-model/disposition mapping and reverse traceability.** The 693 nested-unit denominator and 27 Preamble/Schedule denominator reconcile exactly.
 
-This closure does **not** claim that every cross-section logical relationship is free of semantic vacuity, that all source-version/commencement intervals are resolved, or that external legal review is complete. Those remain separate acceptance gates:
-- A1/B1 current-source and effective-interval audit, including Gazette/source visual review;
-- cross-section identity and semantic-vacuity assurance;
-- U-083 and U-096 interpretation;
-- commencement holds and external/delegated-law qualifications;
-- Stage 10 independent South African legal review.
+This closure does **not** claim that every cross-section logical relationship is free of semantic vacuity, that all source-version/commencement intervals are resolved, or that external legal review is complete. The 720/720 unit-level evidence acceptance and source-path mapping are closed bounded deliverables. Separate remaining gates are:
+- A5 definition-use consumer and prescribed-use consumer/proof/reverse assurance; do not reopen the accepted 184/184 section 1 semantic tranche or 720/720 unit-level evidence denominator;
+- Batch 16A–16F global cross-section identity, chronology, conditionality and semantic-vacuity assurance;
+- U-078/U-083 and other named statutory interpretation holds;
+- A3 commencement/effective-interval holds, including s 6A, where the permitted enacted texts do not supply a date;
+- independent qualified South African legal review.
