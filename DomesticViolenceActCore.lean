@@ -1021,6 +1021,19 @@ theorem act_only_core_s1_controlling_behaviour_illustration_inventory :
     dvaSection1ControllingBehaviourIllustrations.length = 4 :=
   dva_s1_controlling_behaviour_has_four_express_illustrations
 
+theorem act_only_core_s1_controlling_behaviour_source_units_map_bijectively_to_illustrations :
+    (∀ unit : DVASection1ControllingBehaviourSourceUnit,
+      dvaSection1ControllingBehaviourSourceUnitForIllustration
+        (dvaSection1ControllingBehaviourIllustrationForSourceUnit unit) = unit) ∧
+    (∀ illustration : DVASection1ControllingBehaviourIllustration,
+      dvaSection1ControllingBehaviourIllustrationForSourceUnit
+        (dvaSection1ControllingBehaviourSourceUnitForIllustration illustration) =
+          illustration) ∧
+    dvaSection1ControllingBehaviourSourceUnits.length = 4 := by
+  exact ⟨dva_s1_controlling_behaviour_source_unit_illustration_roundtrip,
+    dva_s1_controlling_behaviour_illustration_source_unit_roundtrip,
+    dva_s1_controlling_behaviour_source_unit_inventory_has_four_entries⟩
+
 theorem act_only_core_s1_coercive_behaviour_inventory :
     dvaSection1CoerciveBehaviourMechanisms.length = 2 :=
   dva_s1_coercive_behaviour_has_two_alternatives
