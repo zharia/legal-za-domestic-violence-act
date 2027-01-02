@@ -1,4 +1,4 @@
-# A5 U-335 — remaining 28-term per-occurrence closure register
+# A5 U-335 — remaining 27-term per-occurrence closure register
 
 **Date:** 2 January 2027  
 **Status:** INVENTORY ACCEPTED; 28 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
@@ -10,9 +10,9 @@
 - Terms with a bounded, accepted per-occurrence disposition: **24/52**.
 - Terms still requiring complete per-occurrence disposition: **28/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **1,114 raw exact-string hits** across these 28 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **918 raw exact-string hits** across these 27 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 24 terms
+## Accepted per-occurrence disposition baseline — 25 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -29,6 +29,7 @@ Further accepted per-occurrence dispositions:
 - Sheriff — U-304.
 - Weapon — U-305.
 - Domestic relationship — U-294/U-295/U-298 classify all 10/10 literal hits across s 1, s 6(3)(b), s 8(5)(d), s 9(2)(a)–(b) and s 18(1)(b).
+- Court — `source/section-1-court-definition-consumer-closure-2026-12-25.md` classifies all identified operative DVA court uses in the 3 April 2024 comparison snapshot; U-336 confirms the 196 raw hits and separates TOC/Schedule/external-Act references.
 
 **Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
 
@@ -44,7 +45,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | close relationship | 4 | U-083/U-251/U-276/U-324 | resolve per-use context; retain U-083 legal interpretation hold |
 | communication | 40 | U-253/U-317 | classify electronic/non-electronic uses and harassment/other statutory contexts |
 | complainant | 210 | U-320/U-336 | U-336 has line-indexed all 210 hits, separated 2 TOC + 2 Schedule hits, 94 s 1 definition hits and 112 operative section hits; per-occurrence disposition staged pending exact-head CI |
-| court | 196 | U-277/U-321 | classify court type, jurisdiction, evaluative role, application/issuance/variation and non-operative references |
+
 | disclose by means of an electronic communications service | 1 | U-278/U-318/U-334 | classify the single parent occurrence and its three child routes/consumer paths |
 | disability | 8 | U-248/U-280/U-323 | classify status evidence, functional limitation, severity and all protected-person/functionary uses |
 
