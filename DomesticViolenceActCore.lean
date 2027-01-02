@@ -4632,5 +4632,27 @@ theorem act_only_core_s4a_8_notice_service_uses_same_document_recipients_events_
     dva_s4a_8_notice_service_retains_qualified_section13_actors f h⟩
 
 
+theorem act_only_core_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event
+    (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts)
+    (h : DVASection5ComplainantOrdinaryServiceLifecycleCompliant f) :
+    f.certifiedOrderServiceFacts.serviceFacts.documentIdentity =
+        f.orderLifecycleFacts.orderIdentity ∧
+      f.originalWarrantServiceFacts.serviceFacts.documentIdentity =
+        f.serviceReturnFacts.warrantIdentity ∧
+      f.certifiedOrderServiceFacts.serviceFacts.personAffectedIdentity =
+        f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.certifiedOrderServiceFacts.servedPersonIdentity =
+        some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.originalWarrantServiceFacts.serviceFacts.personAffectedIdentity =
+        f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.originalWarrantServiceFacts.servedPersonIdentity =
+        some f.orderLifecycleFacts.orderFacts.applicationComplainantIdentity ∧
+      f.certifiedOrderServiceFacts.serviceFacts.serviceEventIdentity =
+        f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity ∧
+      f.originalWarrantServiceFacts.serviceFacts.serviceEventIdentity =
+        f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity :=
+  dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_event f h
+
+
 
 end DomesticViolenceAct
