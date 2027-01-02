@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-334 — disclosure-by-electronic-service parent
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`, including executable model inventory.
 **Scope:** One unnumbered definition parent; the three numbered children were separately accepted under U-318.
 
 ## Canonical source unit
@@ -34,7 +34,7 @@ The service qualification is common to all routes. Network and access-capability
 - [x] Common DVA-service condition and route-specific network/access conditions preserved.
 - [x] Stored-communication identity continuity tested.
 - [x] Existing positive/negative regressions and U-318 child mapping inventoried.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53309086250.
+- [x] Documentation-synchronised exact-head full CI — CI 53309086250.
 
 **Accounting:** U-334 adds one new node to the 184-node semantic denominator only after exact-head full CI passes. The three child nodes were already accepted under U-318 and are not counted again.
