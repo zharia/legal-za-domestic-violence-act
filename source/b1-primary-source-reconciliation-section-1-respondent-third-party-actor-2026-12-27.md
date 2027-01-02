@@ -28,3 +28,10 @@ Exact-head full CI [52175049149](https://github.com/zharia/legal-za-domestic-vio
 The respondent definition parent has two alternative child routes: direct commission/alleged commission and use/alleged use of a third-party actor. The unnumbered common-object continuation (“an act of domestic violence against the complainant”) applies to both and is not a third route. Both alternatives retain the shared domestic-relationship gateway.
 
 Implementation: `DVAActOnly/RespondentSourceUnits.lean`, route-kind mappings, exact-image theorem, shared-gateway projection and executable Main inventory. Exact-head full CI pending.
+
+
+## U-270 source-unit mapping — 2 January 2027
+
+The third-party-actor parent has three cumulative limbs: (a) the actor is not in a domestic relationship with the complainant; (b) the actor conspired with, was procured by, or was used by the respondent; and (c) the actor committed/allegedly committed an act or aided/allegedly aided the respondent. Paragraph (c) has two nested alternative source units.
+
+Implementation: `DVAActOnly/ThirdPartyActorSourceUnits.lean`, explicit three-nexus and two-participation inventories, outsider-evidence theorem, active-core projection and executable Main inventory. Exact-head full CI pending.

@@ -29,5 +29,5 @@ The external offence classification remains opaque and is not imported as a DVA 
 - [x] Four effect routes mapped as disjunctive alternatives.
 - [x] External-offence non-limitation theorem linked to the qualifier.
 - [x] Exact-image proof, active-core projection and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53273726237](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273726237) passed at implementation head `171709cc3899c2b83317ec5af5e9095228c8273d`, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
