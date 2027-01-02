@@ -1,3 +1,15 @@
+## U-313/U-314 — STAGED; eight source units; exact-head CI pending
+
+The next bounded batch is U-313 controlling behaviour (five source nodes: parent plus four “includes” illustrations) and U-314 damage to property (three source nodes: parent plus two mechanisms). Source/proof/test reconciliation is recorded in `source/stage1-section1-controlling-and-property-damage-semantic-tranche-2027-01-02.md`.
+
+Existing active modules: `DVAActOnly/ControllingBehaviour.lean` and `DVAActOnly/DamageToProperty.lean`. The staged audit records source-unit bijections, exact-image proofs, positive/negative regression coverage, actor/respondent and complainant/property identity joins, and the non-exhaustive status of controlling-behaviour illustrations. No code was changed in this tranche; the source record is an audit of existing model evidence and awaits exact-head CI before acceptance.
+
+**Accounting before acceptance:** unit-level evidence 654/720 accepted, 66 outstanding; detailed section 1 semantic tranches 118/184 accepted, 66 outstanding. U-313/U-314's eight nodes are not yet included in either accepted numerator. If exact-head full CI passes, the bounded denominators advance to 662/720 and 126/184, leaving 58/720 and 58/184 respectively. These are work-accounting measures, not legal-completeness percentages.
+
+The last accepted documentation-synchronised tranche is U-311/U-312 at CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571). The prior current-head CI [53305602395](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305602395) had completed the Lean build and was still running the executable model inventory at last inspection. This new documentation commit requires its own exact-head full CI.
+
+**Next execution:** (1) verify the new exact-head full CI; (2) accept or repair U-313/U-314 based on the executable inventory; (3) select the next enacted-order section 1 semantic tranche from the remaining 58+ nodes; (4) continue the global A5 per-occurrence and Batch 16A–16F audits. Do not declare project completion while legal/source holds or independent review remain open.
+
 ## U-311/U-312 — ACCEPTED; current section 1 semantic count 118/184
 
 U-311 emotional/verbal/psychological abuse (9 units) and U-312 spiritual abuse (4 units) are accepted. Documentation-synchronised exact-head full CI [53305333571](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305333571) passed all gates, including executable model inventory. Together with accepted U-307–U-310, the 35-node tranche batch raises detailed section 1 semantic coverage from 83/184 to **118/184 (64.13%)**, leaving **66/184**.
