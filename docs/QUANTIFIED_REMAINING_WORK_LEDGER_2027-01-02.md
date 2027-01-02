@@ -1,6 +1,6 @@
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **23/52 terms have accepted bounded per-occurrence dispositions and 29/52 remain open**. The remaining 29 are enumerated with existing evidence and required closure in `source/a5-remaining-29-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **24/52 terms have accepted bounded per-occurrence dispositions and 28/52 remain open**. The remaining 28 are enumerated with existing evidence and required closure in `source/a5-remaining-28-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 1,114 raw exact-string hits across the 29 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
@@ -154,7 +154,7 @@ Independent qualified South African legal review has not been obtained and remai
 
 ## 6. Next execution order — refreshed 2 January 2027
 
-1. Close the remaining 29/52 A5 term-level per-occurrence audits against primary-source occurrence lists, typed consumers, proof/test and reverse traceability; then complete Batch 16A–16F global assurance in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
+1. Close the remaining 28/52 A5 term-level per-occurrence audits against primary-source occurrence lists, typed consumers, proof/test and reverse traceability; then complete Batch 16A–16F global assurance in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
 2. Continue the remaining 58 detailed section 1 semantic nodes in enacted order, in bounded batches with source-to-predicate/proof/test/consumer/reverse-traceability evidence.
 3. Reconcile every occurrence of all 52 A5 candidate terms against the current Act source, active predicate, proof/test, reverse source ID and effective interval. Maintain a defensible global denominator; do not infer one from candidate or prescribed-use inventories.
 4. Complete Batch 16A–16F global cross-section sweeps for actor/protected-person, order/court/proceeding, incident/communication/evidence, statutory alternatives, semantic vacuity and reverse traceability.
