@@ -189,7 +189,8 @@ private def s2RecipientSection2AFacts :
     reportIdentity := 240
     functionaryEvidence := s2RecipientSocialWorker 40
     informationObtainedInCourseOfDuties := True
-    protectedPersonEvidence := .child 12
+    protectedPersonIdentity := 1
+    protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
     protectedPersonMayBeComplainant := True
     reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
     reportCompletedWithoutDelay := True
@@ -249,7 +250,8 @@ example : DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -287,7 +289,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -327,7 +330,8 @@ example : DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -390,7 +394,8 @@ example : DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -454,7 +459,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -492,7 +498,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -531,7 +538,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
@@ -569,7 +577,8 @@ example : ¬ DVASection2BRecipientDefinitionLinked
         reportIdentity := 250
         section2AFacts := s2RecipientSection2AFacts
         reporterAgeInYears := 30
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+        protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         knowsPersonIsOrHasBeenSubjectedToDomesticViolence := True
         believesPersonIsOrHasBeenSubjectedToDomesticViolence := False
         reasonablySuspectsPersonIsOrHasBeenSubjectedToDomesticViolence := False
