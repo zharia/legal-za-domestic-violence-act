@@ -164,6 +164,7 @@ import DVAActOnly.SpiritualAbuse
 import DVAActOnly.SpiritualAbuseSourceUnits
 import DVAActOnly.DamageToProperty
 import DVAActOnly.ElderAbuse
+import DVAActOnly.ElderAbuseSourceUnit
 import DVAActOnly.CoerciveBehaviour
 import DVAActOnly.ControllingBehaviour
 import DVAActOnly.ChildExposure
