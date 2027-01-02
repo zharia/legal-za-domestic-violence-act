@@ -81,3 +81,8 @@ The four corresponding B1 rows (harassment definition parent, paragraph (a), sub
 The earlier header's date of 14 April 2023 was derived from Proclamation R.117, which is outside the binding project corpus. It is superseded. The permitted Act text makes commencement proclamation-dependent but does not itself supply the proclamation date. The effective interval is therefore **unresolved** in this project; no date is asserted. The delegated National Instruction is likewise excluded and is not used as corroboration or an acceptance source.
 
 The active DVA-only model remains `DVAActOnly/Harassment.lean`. Its two belief-scope readings, the common-scope compatibility default and the paragraph-A scope inventory remain explicit. U-078 remains open pending qualified legal interpretation.
+
+
+## U-370 — active-core scope inventory — 2 January 2027
+
+The active core now proves the exact two-entry, duplicate-free belief-scope inventory and that the public qualification alias retains the common-scope reading. Main reports both readings and labels U-078 unresolved. Exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed all gates. The Act 14/2021 s 2 effective interval remains unresolved under the permitted source corpus; the former proclamation-derived 14 April 2023 date is superseded. U-078 remains open.

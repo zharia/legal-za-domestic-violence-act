@@ -55,3 +55,8 @@ U-265 source hierarchy and mapping passed documentation-synchronised full CI [53
 ## Quantification
 
 U-306 adds 21 accepted detailed semantic source units. The prior detailed semantic-tranche ledger was 62/184; with this tranche it becomes **83/184 (45.11%)**, leaving **101/184** detailed section 1 units outside accepted semantic tranches. This is not the global A5 per-occurrence acceptance numerator, and it does not resolve U-078 or independent legal review.
+
+
+## U-370 — active-core exposure of U-078 alternatives — 2 January 2027
+
+The active core now exposes exact inventory equality, duplicate-freedom and the common-scope provisional default for the two paragraph-(a) belief readings. Main identifies the two alternatives and the unresolved U-078 hold. Exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed. The Act 14/2021 s 2 commencement interval remains unresolved under the permitted Act-only corpus; no proclamation date is asserted.
