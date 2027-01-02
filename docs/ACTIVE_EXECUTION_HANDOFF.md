@@ -1,3 +1,12 @@
+## U-307–U-310 — four section 1 semantic tranches — DOCUMENTATION CI PENDING
+
+- U-307 sexual harassment: 7 units, four routes, six paragraph-(b) conduct kinds, explicit/implicit modes, three content-nature alternatives and actor/target identity.
+- U-308 sexual abuse: 2 units, four disjunctive effects and external-offence non-limitation theorem.
+- U-309 physical abuse: 8 units, nine enumerated mechanisms plus separate open “includes” residual, substance-class distinctions and paragraph-specific non-consent.
+- U-310 intimidation: 5 units, eight route kinds, shared intent-to-compel and lawful-right gates, with electronic/fear conditions confined to paragraph (d).
+
+Source records: `source/stage1-section1-sexual-harassment-7-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-sexual-abuse-2-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-physical-abuse-8-unit-semantic-tranche-2027-01-02.md`, `source/stage1-section1-intimidation-5-unit-semantic-tranche-2027-01-02.md`. Existing mapping CIs and current full code CI [53301984454](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53301984454) passed. The combined 22 nodes are not counted as accepted until documentation-synchronised full CI passes. If accepted, detailed semantic coverage advances from 83/184 to 105/184, leaving 79/184.
+
 ## U-307–U-309 — three section 1 semantic tranches — DOCUMENTATION CI PENDING
 
 - U-307 sexual harassment: 7 units (definition parent, four paragraphs, two nested paragraph-(b) units); four routes, six conduct kinds, explicit/implicit expression, three content natures, actor/target identity, request/refusal and disclosure joins.
