@@ -538,7 +538,7 @@ theorem dva_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_a
       f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
       f.ordinaryServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
         some f.servicePrescribedLinkFacts.serviceFacts.clerkFacts := by
-  exact h.2 hDirected
+  exact (h.2 hDirected).2
 
 theorem dva_s13_s5_no_order_ordinary_service_rejects_wrong_notice
     (f : DVASection13Section5NoOrderOrdinaryServiceLifecycleFacts)
