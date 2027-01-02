@@ -4,7 +4,7 @@
 **Date:** 2 January 2027  
 **Source units:** `DVA:s-1:L123:a`, `DVA:s-1:L125:b`, `DVA:s-1:L127:c`, `DVA:s-1:L129:d`, `DVA:s-1:L131:e`  
 **Implementation:** `DVAActOnly/Relationships.lean`, `DomesticViolenceActCore.lean`, `Main.lean`  
-**Status:** Implemented; exact-head full CI pending.
+**Status:** Implementation accepted by exact-head full CI; documentation-synchronised verification pending.
 
 ## Source and exact mapping
 
@@ -36,4 +36,4 @@ The existing five-criterion inventory and same-party assessment evidence remain 
 
 ## Verification
 
-Implementation commits: `d53903da` (source-unit/criterion bijection and round-trip proofs), `7cd40aaf` (active-core projection), `5fb8bf14` (executable inventory output). Exact-head full CI is pending; do not accept U-251 until the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory all pass on the implementation head and the documentation-synchronised head.
+Implementation commits: `d53903da` (source-unit/criterion bijection and round-trip proofs), `7cd40aaf` (active-core projection), `5fb8bf14` (executable inventory output), `8f94cd58` (exact-image proof), and `798e38aa` (active-core exact-image projection). Exact-head full CI [53251314523](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251314523) passed at implementation/source head `a059d3f25b5825f5c00a2f715dbce318ef288a26`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-251 is accepted.
