@@ -146,6 +146,8 @@ def main : IO Unit := do
   IO.println s!"Section 1 close-relationship criteria: {dvaSection1CloseRelationshipCriteria.length}"
   IO.println "Section 1 close-relationship child source units: DVA:s-1:L123:a; DVA:s-1:L125:b; DVA:s-1:L127:c; DVA:s-1:L129:d; DVA:s-1:L131:e"
   IO.println s!"Section 1 close-relationship source-unit inventory: {dvaSection1CloseRelationshipSourceUnits.length}"
+  IO.println s!"Section 1 close-relationship parent source unit: {dvaSection1CloseRelationshipParentSourceUnitIds}"
+  IO.println s!"Section 1 close-relationship parent criterion count: {dvaSection1CloseRelationshipParentCriteria.length}"
   IO.println s!"Section 1 protected-person classes: {dvaSection1ProtectedClasses.length}"
   IO.println s!"Section 1 disability impairment kinds: {dvaSection1ImpairmentKinds.length}"
   IO.println s!"Section 1 functionary classes: {dvaSection1FunctionaryClasses.length}"
