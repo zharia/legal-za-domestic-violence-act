@@ -1,3 +1,9 @@
+## U-238 — s 11 publication trigger-independence regressions — CI PENDING
+
+Added three named theorems to `DVAActOnly/Section11AttendancePublication.lean`: `dva_s11_no_direction_does_not_require_qualified_court`, `dva_s11_no_publication_does_not_trigger_identity_prohibition`, and `dva_s11_identity_prohibition_applies_without_court_direction`. They exercise the independent s 11(2)(a) identity-publication rule and conditional s 11(2)(b) direction rule without changing either compliance predicate.
+
+Source record: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head full CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) was running at checkpoint time. U-238 is pending until the complete executable model inventory and all other gates pass. The s 11(2) commencement interval/U-096 remains open.
+
 ## U-237 — ACCEPTED
 
 Exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed at code head `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`. The 16-form s 1 domestic-violence inventory now has duplicate-free and exhaustive-membership proofs, supplementing its existing length theorem. Source record: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix update: `source/section-1-definitions-coverage-matrix.md`. This is accepted internal enumeration assurance only.
