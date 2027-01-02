@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 18:02 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **39/52 (75.00%)**.
+- Remaining term dispositions: **13/52 (25.00%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **522** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-355 — complainant 210-occurrence A5 closure — ACCEPTED
+
+U-355 accounts for all 210 hits: two TOC headings, 94 s 1 definition hits, 112 operative DVA-section hits and two Schedule/Laws Amended hits. The 112 operative uses are classified by section and consumer type, distinguishing identity-bound individual complainants from attendee, directive-subject and recipient-category uses.
+
+Source: `source/a5-u355-complainant-210-occurrence-a5-closure-2027-01-02.md`. A5 advances to **39/52 accepted; 13/52 open**. Respondent and protection-order per-occurrence closure remain staged.
+
 # Execution update — 2 January 2027, 18:00 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
@@ -406,10 +425,10 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 
 ## U-336 — STAGED; four high-volume A5 terms
 
-U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 is not accepted and adds zero to the A5 numerator. Full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed; primary-source per-occurrence reconciliation and reverse traceability remain open. Current A5 term disposition is **38/52 accepted; 14/52 outstanding**.
+U-336 consolidates the existing DVA-only definition and consumer evidence for complainant, respondent, court and protection order. Source record: `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. Secondary-index raw hits (210/108/196/83) are discovery locators only, not accepted denominators. U-336 remains staged for respondent and protection-order closure; its complainant term was separately accepted under U-355 (210/210 hits classified). Full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed. Current A5 term disposition is **39/52 accepted; 13/52 outstanding**.
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **38/52 terms have accepted bounded per-occurrence dispositions and 14/52 remain open**. The remaining 14 are enumerated with existing evidence and required closure in `source/a5-remaining-14-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **39/52 terms have accepted bounded per-occurrence dispositions and 13/52 remain open**. The remaining 13 are enumerated with existing evidence and required closure in `source/a5-remaining-13-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 777 raw singular exact-string hits across the 17 remaining terms This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 

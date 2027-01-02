@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 18:02 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **39/52 (75.00%)**.
+- Remaining term dispositions: **13/52 (25.00%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **522** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-355 — complainant 210-occurrence A5 closure — ACCEPTED
+
+U-355 accounts for all 210 hits: two TOC headings, 94 s 1 definition hits, 112 operative DVA-section hits and two Schedule/Laws Amended hits. The 112 operative uses are classified by section and consumer type, distinguishing identity-bound individual complainants from attendee, directive-subject and recipient-category uses.
+
+Source: `source/a5-u355-complainant-210-occurrence-a5-closure-2027-01-02.md`. A5 advances to **39/52 accepted; 13/52 open**. Respondent and protection-order per-occurrence closure remain staged.
+
 # Execution update — 2 January 2027, 18:00 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
