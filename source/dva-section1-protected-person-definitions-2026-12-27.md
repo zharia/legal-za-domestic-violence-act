@@ -25,3 +25,14 @@ DVAActOnly.Reporting now stores DVASection1ProtectedPersonEvidence rather than a
 ## Verification
 
 The first build after adding the section 1 module found that the decide tactic did not unfold the child predicate automatically. The two child boundary proofs now unfold DVASection1Child explicitly. The linked s 2B model's exact-head verification is pending after this correction. No external Act or regulation is imported.
+
+## U-248 identity-bound protected-person consumer correction — 2 January 2027
+
+The base DVASection1ProtectedPersonEvidence remains the status-class evidence (child, person with a disability, older person). Added DVASection1ProtectedPersonFacts to bind that status evidence to a person identity. This prevents the protected-person qualification from being paired with an unrelated subject in consumers.
+
+- Sections 2A(2) and 2B(1): each reporting facts record now carries a protectedPersonIdentity and requires the identity-bound evidence to match it.
+- Care-recipient facts: status-evidence identity must equal the care recipient's personIdentity.
+- Section 7(4)(b): nested beneficiary evidence identity must equal beneficiaryEvidenceIdentity, which must equal beneficiaryIdentity.
+- Section 4 on-behalf care-recipient fixture uses the identity-bound record.
+
+Positive class tests remain for child, disability and older person. Negative mismatched-identity regressions and extraction theorems are in the active DVA-only modules. The Older Persons Act qualification remains opaque. Full details: source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md. Exact-head CI pending.
