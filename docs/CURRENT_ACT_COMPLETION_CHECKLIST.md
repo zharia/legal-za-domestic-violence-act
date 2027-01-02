@@ -4,13 +4,13 @@ The section 1 parent `DVA:s1-def:L159:damage-to-property` and numbered children 
 
 Source record: `source/stage1-section1-damage-to-property-source-units-2027-01-02.md`. Implementation commits: `a3d74ecb`, `fba7395a`, `2adef914`. Exact-head full CI pending.
 
-**Quantification:** 15/184 definition-unit nodes (8.15%) are covered by the five accepted detailed semantic tranches. U-254 adds five parent/child nodes and U-255 adds three parent/child nodes under verification; if both are accepted, the explicit tranche count will be 23/184 (12.5%). This is not the global A5 accepted numerator.
+**Quantification:** six accepted detailed semantic tranches cover 20/184 definition-unit nodes (10.87%). U-255 adds three parent/child nodes under verification; if accepted, the explicit tranche count will be 23/184 (12.5%). This is not the global A5 accepted numerator.
 
-## 2 January 2027 — U-254 controlling-behaviour parent and four illustration source units — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
+## 2 January 2027 — U-254 controlling-behaviour parent and four illustration source units — ACCEPTED
 
 The section 1 controlling-behaviour parent `DVA:s1-def:L146:controlling-behaviour` and its four nested units (a)–(d) are now mapped explicitly. The parent retains the dependence OR subservience effect gateway; the four child source units map bijectively to the four enacted “includes” illustrations. Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_controlling_behaviour_source_units_map_bijectively_to_illustrations`, and Main inventory output listing all four canonical IDs. The examples remain illustrative, not mandatory; the existing predicate and positive/negative semantic tests are unchanged.
 
-Source record: `source/stage1-section1-controlling-behaviour-source-units-2027-01-02.md`. Implementation commits: `fff9f8ec`, `f9ef2b81`, `f2e23648`. Exact-head full CI [53253202644](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253202644) passed at implementation head `8c6237d8a479bdeda07939c680fc154981af535d`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-254 is accepted.
+Source record: `source/stage1-section1-controlling-behaviour-source-units-2027-01-02.md`. Implementation commits: `fff9f8ec`, `f9ef2b81`, `f2e23648`. Exact-head full CI [53253202644](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253202644) passed at implementation head `8c6237d8a479bdeda07939c680fc154981af535d`; documentation-synchronised head `36fbe9d98e918d6629d1f5b2be03143eb32ff50b` passed [53253425897](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253425897), including executable model inventory. U-254 is accepted.
 
 **Quantification:** five accepted detailed semantic tranches cover 15/184 definition-unit nodes (8.15%). U-254 adds five parent/child nodes under verification; if accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
 
