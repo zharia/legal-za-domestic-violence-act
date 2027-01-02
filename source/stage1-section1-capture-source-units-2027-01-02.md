@@ -34,3 +34,6 @@ This source-unit mapping does not import directive content, infer that s 6A comm
 - [x] Active-core import and executable Main inventory added.
 - [x] Implementation exact-head full CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) passed, including executable model inventory.
 - [x] Source-record exact-head CI [53282632474](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282632474) passed. Project-wide documentation synchronisation remains pending.
+
+
+U-288 is accepted. Implementation exact-head CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) and documentation-synchronised exact-head CI [53282951136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282951136) passed, including executable model inventory.
