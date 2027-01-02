@@ -32,5 +32,5 @@ No third-party actor qualification or identity predicate was changed. Actor/resp
 - [x] Two nested paragraph-(c) participation alternatives preserved.
 - [x] All-six-route outsider test linked to the parent limb.
 - [x] Exact-image proof, active-core projection and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Exact-head full CI [53274057827](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274057827) passed at implementation head `eba8bbde0c6037e84c04abbbefdfae8b96277ac0`, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53274147965](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274147965) passed. U-270 accepted.

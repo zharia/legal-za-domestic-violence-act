@@ -21,3 +21,10 @@ The Firearms Control Act section 1 classifications remain an external input for 
 ## Disposition
 
 **B1 validated:** one inserted parent with two alternative labelled children (a)/(b); six FCA-defined items in (a), and a separate residual-object severity test in (b). No Lean code changed.
+
+
+## U-271 source-unit mapping — 2 January 2027
+
+The weapon definition parent has two alternatives: paragraph (a) enumerates six weapon classes whose classification remains opaque under the Firearms Control Act; paragraph (b) is the residual-object route, excludes paragraph (a) objects, and requires likelihood of grievous bodily harm OR a dangerous wound if used to commit an assault.
+
+Implementation: `DVAActOnly/WeaponSourceUnits.lean`, two-entry source inventory, exact-image theorem, active-core projection and executable Main inventory. Exact-head full CI pending.
