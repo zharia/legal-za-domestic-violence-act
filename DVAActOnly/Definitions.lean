@@ -236,6 +236,18 @@ def dvaSection1FunctionaryClasses : List String :=
 theorem dva_s1_functionary_has_seven_statutory_routes :
     dvaSection1FunctionaryClasses.length = 7 := by decide
 
+example : DVASection1FunctionaryQualifies
+    (.socialWorker
+      { personIdentity := 77
+        qualifiesUnderReferencedDefinition := True }) := by
+  simp [DVASection1FunctionaryQualifies,DVASection1SocialWorkerQualifies]
+
+example : ¬ DVASection1FunctionaryQualifies
+    (.socialWorker
+      { personIdentity := 77
+        qualifiesUnderReferencedDefinition := False }) := by
+  simp [DVASection1FunctionaryQualifies,DVASection1SocialWorkerQualifies]
+
 example : ¬ DVASection1FunctionaryQualifies
     (.additionalPersonDesignatedUnderSection2A1
       { designatedPersonIdentity := 13
