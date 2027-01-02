@@ -1,6 +1,6 @@
 ## Current status — 2 January 2027
 
-**Verified main head:** `5d1c16a20492aa81f55a5d1f7dd282ef0ad6a41a`; exact-head full CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed.
+**Verified main head:** `2d0aeb994347165fb62ca0e6d59ee6252c514b21`; exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed.
 
 - Section 1 detailed semantic tranche: **184/184 accepted**.
 - Whole-Act unit-level evidence: **720/720 accepted**; source-path mapping: **720/720**.
@@ -8,13 +8,15 @@
 - Prescribed-use sites: **72/72 inventoried and operationally joined**; U-157's unique consumer-edge and reverse-declaration completeness remains a separate audit.
 - DVA-only module reachability: **201/201** (199 direct core imports plus two transitive dependencies).
 - Batch 16A–16D: **4/4 bounded packages accepted**.
-- Batch 16E–16F: **0/2 global packages accepted**. U-374 and U-375 are accepted bounded fixture-explicitness corrections within 16E; the global 201-module semantic-vacuity/unused-fact and U-157 consumer-edge audit remains open.
+- Batch 16E–16F: **0/2 global packages accepted**. U-374, U-375 and U-376 are accepted bounded fixture/identity sub-audits within 16E; the global 201-module semantic-vacuity/unused-fact and U-157 consumer-edge audit remains open.
 
 The 184/184, 720/720 and 201/201 results are bounded evidence inventories; they do not establish whole-core semantic non-vacuity or prove that every reachable declaration/field is consumed. No aggregate completion percentage is claimed.
 
-**Accepted hygiene work:** U-372 removed 26 proof-shortcut tactic uses and hardened the CI scan; U-373 removed the two resulting unused binders and a redundant s 9 proof command. U-374 removed implicit qualification and prescribed-notification fixture defaults; its two failed CI attempts were corrected and final exact-head CI [53351215445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351215445) passed. U-375 removed implicit clerk-qualification and repository-identity defaults from the capture fixture; exact-head full CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed.
+**Accepted hygiene work:** U-372 removed 26 proof-shortcut tactic uses and hardened the CI scan; U-373 removed the two resulting unused binders and a redundant s 9 proof command. U-374 removed implicit qualification and prescribed-notification fixture defaults; its two failed CI attempts were corrected and final exact-head CI [53351215445](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351215445) passed. U-375 removed implicit clerk-qualification and repository-identity defaults from the capture fixture; exact-head CI [53351404994](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53351404994) passed. U-376 reviewed 11/11 high-risk conditional event-identity families and added s 4A(10)/s 5(2) zero-identity regressions; exact-head CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed with zero Lean compiler warnings.
 
 **Still open:** U-157 / Batch 16E whole-core declaration/field consumption, semantic-vacuity and reverse-use audit; Batch 16F global correction/reverse-traceability sweep; U-056/U-076/U-078/U-083/U-096/U-177/U-299 interpretation holds; U-055/s 6A and other commencement intervals; independent qualified South African legal review.
+
+---
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Workstream:** Batch 16E — semantic-vacuity / unused-fact assurance  
-**Status:** IMPLEMENTED; exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed at `2d0aeb994347165fb62ca0e6d59ee6252c514b21`  
 **Review denominator:** 11/11 high-risk event-identity families reviewed.
 
 ## Scope
@@ -33,5 +33,7 @@ Reviewed sentinel-zero event identity fields in five active DVA modules. The tes
 - Added explicit zero-identity negative regressions for s 4A(10) and s 5(2).
 - No statutory predicate was broadened; no event identity is required on an untriggered route merely because its field exists.
 - This is a bounded 11-family sample, not the complete audit of every default-zero field in all 201 reachable modules.
+
+**Verification:** exact-head full DVA-only CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed the import-boundary, whitespace, proof-hygiene, pinned toolchain, full 408-target Lean build and executable model inventory stages with zero Lean compiler warnings.
 
 **Remaining:** continue the same conditional-trigger review across the remaining active modules and complete U-157 source-to-consumer/proof/test/reverse-declaration closure. Batch 16E remains open.

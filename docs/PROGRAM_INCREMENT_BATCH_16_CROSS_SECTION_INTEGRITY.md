@@ -13,7 +13,7 @@ Batch 16E bounded corrections **U-374 and U-375 ACCEPTED**. U-374 removed implic
 
 ## U-376 — conditional event-identity sentinel audit — 2 January 2027
 
-Bounded 16E review of 11/11 high-risk sentinel-zero event identity families across ss 2, 3, 4, 4A, 5, 7, 8 and 13. The reviewed predicates require positive identity only when the corresponding application/service/notice/affidavit/execution event is triggered; untriggered routes retain no artificial identity obligation. Added explicit zero-identity negative regressions for s 4A(10) and s 5(2). Source: `source/b2-u376-conditional-event-identity-sentinel-audit-2027-01-02.md`. Exact-head CI pending; global 201-module audit remains open.
+U-376 ACCEPTED: bounded 16E review of 11/11 high-risk sentinel-zero event identity families across ss 2, 3, 4, 4A, 5, 7, 8 and 13. The reviewed predicates require positive identity only when the corresponding application/service/notice/affidavit/execution event is triggered; untriggered routes retain no artificial identity obligation. Added explicit zero-identity negative regressions for s 4A(10) and s 5(2). Exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed at `2d0aeb994347165fb62ca0e6d59ee6252c514b21`, including the 408-target Lean build and executable model inventory with zero Lean compiler warnings. Source: `source/b2-u376-conditional-event-identity-sentinel-audit-2027-01-02.md`. Global 201-module audit remains open.
 
 
 ## U-375 — explicit capture-consumer fixture assumptions — 2 January 2027

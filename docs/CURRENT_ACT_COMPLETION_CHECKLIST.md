@@ -842,7 +842,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 - [ ] **16E — Semantic-vacuity and unused-fact audit:** inspect all active predicates and consumers for tautologies, unused fields, disconnected facts, vacuous implications, duplicate definitions, unsupported propositions and unconsumed declarations. The active import graph reaches 201/201 tracked DVA-only modules (199 direct imports plus two transitive dependencies); reachability is not semantic-use acceptance.
   - [x] U-374 bounded correction: explicit qualification fixture inputs and removal of the s 5(7)(b) prescribed-notification default; global audit remains open.
   - [x] U-375 bounded correction: capture-consumer fixture requires explicit clerk qualification and stored-repository identity; global audit remains open.
-  - [ ] U-376 bounded audit: conditional event-identity sentinel review across 11 high-risk families; s 4A(10) and s 5(2) zero-identity negative regressions added; exact-head CI pending.
+  - [x] U-376 bounded audit: 11/11 conditional event-identity sentinel families reviewed; s 4A(10) and s 5(2) zero-identity negative regressions added; exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed.
 - [ ] **16F — Final correction and acceptance:** for each confirmed defect, update source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
 ### 2. U-185 — s 5–6 event-correlation and application continuity — CLOSED; exact-head full CI passed
