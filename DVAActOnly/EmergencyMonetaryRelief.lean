@@ -156,7 +156,7 @@ theorem dva_s1_emergency_maintenance_child_beneficiary_requires_under_18
       exact False.elim hImpossible
   | olderPerson qualification =>
       have hImpossible : False := by
-        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
           hChildClass, hEvidence] using h.1.1
       exact False.elim hImpossible
 
@@ -214,7 +214,7 @@ example : DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
     DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
@@ -231,8 +231,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -252,8 +252,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
 
 
 example : DVASection1EmergencyMonetaryReliefQualifies
@@ -270,8 +270,8 @@ example : DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -287,8 +287,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -308,8 +308,8 @@ example : DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -325,8 +325,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -346,8 +346,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1DisabilityQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
     (.maintenance
@@ -363,7 +363,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
     DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
@@ -380,7 +380,7 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
     DVASection1ProtectedPersonQualifies]
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
@@ -397,8 +397,8 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 
 example : ¬ DVASection1EmergencyMonetaryReliefQualifies
@@ -417,9 +417,9 @@ example : ¬ DVASection1EmergencyMonetaryReliefQualifies
   simp [DVASection1EmergencyMonetaryReliefQualifies,
     DVASection1EmergencyMaintenanceQualifies,
     DVASection1EmergencyMaintenanceBeneficiaryQualifies,
-    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+    DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
     DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
     DVASection1ProtectedPersonFactsQualifies,
-    DVASection1ProtectedPersonQualifies,DVASection1Child]
+    DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
