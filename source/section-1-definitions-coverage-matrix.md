@@ -10,7 +10,7 @@ Accepted code head `1c3f2d8f9a07b60e9ed930ab55b3d34df0b546ff`; exact-head full C
 
 **New consumer joins:** U-239 joins the s 10(3) varied/set-aside notice to s 13(1)(a) service on both parties, preserving permitted service-actor alternatives. U-240 joins the s 4A(8) notice to the station-commander and respondent s 13(1)(a) service records by exact document, recipient and event identity, preserving independent actor qualification and s 4A(8) annexure confidentiality.
 
-**A5/U-157 status remains PARTIAL:** the 52-term candidate inventory and 72/72 prescribed-use sub-inventory are accepted bounded outputs. The full 184-node definition-unit consumer/source-version/proof/test reconciliation and 693 nested-unit reverse-traceability work remain open. This matrix is a consumer-discovery and bounded-acceptance record, not a claim of exhaustive whole-Act closure.
+**A5/U-157 status remains PARTIAL:** the 52-term candidate inventory and 72/72 prescribed-use sub-inventory are accepted bounded outputs. The full 184-node definition-unit consumer/source-version/proof/test reconciliation remains open. Structural source-path and reverse-ID mapping for all 693 nested units plus 27 Preamble/Schedule units is accepted; the broader Stage 1 semantic/version/proof/test acceptance remains open. This matrix is a consumer-discovery and bounded-acceptance record, not a claim of exhaustive whole-Act closure.
 
 ---
 
