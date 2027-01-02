@@ -1,4 +1,4 @@
-# A5 U-335 — remaining 27-term per-occurrence closure register
+# A5 U-335 — remaining 26-term per-occurrence closure register
 
 **Date:** 2 January 2027  
 **Status:** INVENTORY ACCEPTED; 28 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
@@ -12,7 +12,7 @@
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **908 raw exact-string hits** across these 27 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 25 terms
+## Accepted per-occurrence disposition baseline — 26 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -30,6 +30,7 @@ Further accepted per-occurrence dispositions:
 - Weapon — U-305.
 - Domestic relationship — U-294/U-295/U-298 classify all 10/10 literal hits across s 1, s 6(3)(b), s 8(5)(d), s 9(2)(a)–(b) and s 18(1)(b).
 - Court — `source/section-1-court-definition-consumer-closure-2026-12-25.md` classifies all identified operative DVA court uses in the 3 April 2024 comparison snapshot; U-336 confirms the 196 raw hits and separates TOC/Schedule/external-Act references.
+- Related person — `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md` classifies all 20/20 hits: 10 in s 1, four in s 7, two in s 8, two in s 9 and two in s 18. U-083 remains an interpretation hold.
 
 **Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
 
@@ -63,7 +64,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | member of the South African Police Service | 11 | U-289/U-333 | classify definition, actor, peace-officer and other operative references |
 | prescribed | 67 | U-290/U-329; 72/72 prescribed-use inventory | classify all 72 prescribed-use entries by prescribed instrument, actor, information, manner and proof/consumer path |
 | protection order | 83 | U-290/U-329 | classify application, interim/final order, issue, variation, service, enforcement and exclusions |
-| related person | 20 | U-290/U-329/U-083 | classify family, household and court-assessed close-relationship routes at every use |
+
 | residence | 29 | U-290/U-329 | classify residence/private residence, shared residence, place identity and each section-specific use |
 | respondent | 108 | U-269/U-326 | classify direct, third-party, application, order, service, breach, variation and identity-bound uses |
 | third party actor | 5 | U-270/U-325 | classify actor, outsider, respondent nexus, participation/aiding and attribution uses |
