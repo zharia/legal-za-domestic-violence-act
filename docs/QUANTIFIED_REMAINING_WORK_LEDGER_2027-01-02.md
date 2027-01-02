@@ -1,4 +1,4 @@
-## U-337 — STAGED; related-person 20-hit disposition
+## U-337 — ACCEPTED; related-person 20-hit disposition
 
 U-337 records all 20 located related-person hits and the associated active consumer families. Primary Gazette paragraph/page crosswalk, source-version register and consumer/proof evidence are reconciled; documentation-synchronised exact-head full CI [53311126591](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53311126591) passed. U-337 is accepted at 20/20. U-083 remains a separate interpretation hold. Current A5 term accounting is **27/52 accepted; 25/52 outstanding**.
 
