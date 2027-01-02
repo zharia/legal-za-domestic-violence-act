@@ -25,6 +25,17 @@ Existing version-aware code is not automatically accepted as current-law semanti
 
 The completion denominator is the current Act's operative units: Preamble, definitions and interpretation, sections 2–22, and the Schedule, subject to express repeal, commencement and unresolved-status qualifications established by the permitted statutory text. The objective is complete current-text coverage, semantic fidelity, source traceability and exact-head verification.
 
+
+
+## 1B. External operational evidence is not an acceptance gate — 2 January 2027
+
+The DVA may define a term by reference to an external office, instrument, repository, directive, professional status or other statutory concept. The formalisation must preserve the DVA's own condition as an opaque proposition where the permitted DVA text does not supply its content. It must not import the external source or assert the proposition true.
+
+For “capture”, the model may represent the DVA-qualified integrated electronic repository and the s 6A(3)(i) directive-provided manner and format as opaque inputs. Actual establishment, publication, content, appointment, availability or operational performance of those referenced arrangements are not acceptance prerequisites and must not be added to the Act-only completion denominator.
+
+This does not erase a statutory commencement question. Where the permitted Act/amending-Act text does not establish whether or when a provision commenced, retain a provision-specific unresolved commencement boundary. Do not infer a date or operational fact. An unresolved boundary is documented honestly; it does not authorise importing excluded evidence or indefinitely blocking independent Act-only formalisation work.
+
+
 ## 2. Excluded material
 
 Nothing outside that permitted corpus may be treated as a source of DVA law or formalised as DVA content. This expressly excludes:

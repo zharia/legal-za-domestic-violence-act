@@ -16,7 +16,7 @@
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 47/52 accepted; 5/52 open**
+- A5 candidate terms: **52/52 inventoried; 48/52 accepted; 4/52 open**
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.

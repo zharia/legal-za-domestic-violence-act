@@ -1,3 +1,9 @@
+## Current checkpoint — U-366 accepted — 2 January 2027
+
+Implementation HEAD `54906bf8cf5292f73aed5de107c8612fed430f37`; exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed. U-366 completes the capture statutory source-use-site/consumer bijection (17/17), including completeness, uniqueness, exact mapping and reverse coverage. U-082 and the A5 capture term are accepted within the Act-only corpus.
+
+A5 is **48/52 accepted; 4/52 open**: child, clerk of the court, close relationship, harassment. External repository/directive operation is excluded from the acceptance denominator; s 6A commencement remains an unresolved statutory boundary. Whole-Act Batch 16A–16F remains 0/6 globally accepted; U-157, named statutory interpretation holds and independent legal review remain outstanding.
+
 
 
 ## U-365 — clerk paragraph/role reconciliation — 2 January 2027

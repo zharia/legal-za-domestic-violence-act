@@ -1,3 +1,9 @@
+## U-366 current update — 2 January 2027
+
+Capture/U-082 is accepted within the Act-only corpus. The 17 statutory source-use-site classes map exactly to the 17 consumer kinds; Lean proves constructor completeness, uniqueness, identifier uniqueness, exact mapping and reverse consumer coverage. Exact-head full CI [53332051006](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53332051006) passed at implementation head `54906bf8cf5292f73aed5de107c8612fed430f37`.
+
+A5 term dispositions: **48/52 accepted; 4/52 open** (child, clerk of the court, close relationship, harassment). The DVA's s 6A commencement boundary remains unresolved; external repository/directive operation is not an acceptance criterion under the binding scope mandate.
+
 ## Current quantified status — 2 January 2027
 
 Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
