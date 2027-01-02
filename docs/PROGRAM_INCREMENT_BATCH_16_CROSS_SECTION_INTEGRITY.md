@@ -1,3 +1,13 @@
+## U-373 — s 5B/s 9 Lean warning cleanup — 2 January 2027
+
+**Accepted:** exact-head full CI [53346817749](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53346817749) passed at `a38450628ebb5b87d53c54f7f6c5254933491b82`, including the full 408-target Lean build and executable model inventory. The final job log contains **zero Lean compiler warnings**.
+
+- Replaced two unused `hCourt` binders in s 5B(8) fixtures with anonymous binders; the quantified court-availability proposition is unchanged.
+- Replaced the s 9(1) negative regression's `simpa ... using` pattern with `simp ... at hQualified`; the simplifier already closes the contradiction, so the redundant subsequent tactic was removed.
+- No statutory predicate, qualification, identity join, fixture value or regression assertion was weakened.
+
+**U-373 ACCEPTED** as proof/linter hygiene only. Whole-core Batch 16E vacuity/unused-fact audit remains open; Batch 16A–16F global acceptance remains 0/6. Project remains **IN PROGRESS — NOT COMPLETE**.
+
 ## U-372 — multiline proof-shortcut scan gap closed — 2 January 2027
 
 **Status:** ACCEPTED — exact-head full CI [53345609531](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53345609531) passed at `d9df91cb69210f5ffc414fe16f8aef5e58716d1a`, including proof-shortcut rejection, pinned toolchain/Lake resolution, full Lean build and executable model inventory.
