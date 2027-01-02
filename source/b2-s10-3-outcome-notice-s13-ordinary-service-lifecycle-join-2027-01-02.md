@@ -20,8 +20,7 @@ Added `DVASection10Section13OutcomeNoticeServiceFacts` and `DVASection10Section1
 
 - complainant-side and respondent-side s 13 ordinary-service records to use the exact s 10(3) notice identity;
 - each affected-person identity to match the corresponding s 10(3) recipient;
-- both s 13 service records to use the clerk route;
-- both service actors to be a DVA-qualified actor permitted by s 13(1)(a);
+- each s 13 service record to satisfy the ordinary-service predicate, including qualification of the actual clerk, sheriff or peace officer under s 13(1)(a);
 - the s 10(3) prescribed-notice record to be attached to the exact same s 10(3) notice facts.
 
 The two recipient service events remain independently identified. No equality or inequality between those event identities is imposed because the Act does not prescribe whether the two services must share an event. The conditional s 10(3) trigger is preserved: absent a variation/set-aside outcome, the composition imposes no s 13 service requirement for this notice.
@@ -31,8 +30,9 @@ Named extraction theorems and negative mismatch theorems reject a substituted no
 ## Verification
 
 Code commits:
-- `c1e84fcf0a4e208211a3b919797d8110452cf56c` — lifecycle composition.
-- `de2936b4a02e7d4a8a972e983e7459ac2eb5940a` — active-core projection.
+- `c1e84fcf0a4e208211a3b919797d8110452cf56c` — initial composition.
+- `a46af392c1f3ab1a4313d7a90ec383452ef60097` — source-accurate correction preserving any s 13(1)(a) permitted actor.
+- `efc796b808d926fcafab73f1627c58ff10e56862` — corrected active-core projection.
 
 The first implementation over-constrained s 13 service to the s 10 clerk personally performing both services. This was corrected: s 10(3) retains the clerk's responsibility to cause service, while each actual s 13(1)(a) service independently uses a DVA-qualified actor from the statutory list. The two s 13 event identities remain independent. Exact-head full CI is pending for the corrected code/core heads; do not mark U-239 accepted until both module and core workflows pass.
 
