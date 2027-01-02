@@ -55,3 +55,12 @@ The paragraph (f) alternatives and the single paragraph (g) property nexus are r
 - [ ] Complete the remaining A5 consumer and cross-reference review.
 
 **This closes the source hierarchy and two bounded element corrections only. It does not close U-078, A5, B1 or the Act as a whole.**
+
+
+## U-265 source-unit mapping — 2 January 2027
+
+The section 1 harassment parent has nine top-level paragraphs and eleven nested Roman units: (a)(i)–(ii), (b)(i)–(ii), (h)(i)–(iii), and (i)(i)–(iv). The nine top-level units map to the nine paragraph constructors; paragraph (a) maps to two operational mechanisms, yielding ten mechanisms overall. Nested units map to their distinct route, non-requirement clarifier or disclosure-effect inventory.
+
+The unresolved paragraph (a) trailing belief-clause scope remains represented by both existing readings and is not decided by this source mapping. This preserves U-078 for legal/source resolution.
+
+Implementation: `DVAActOnly/HarassmentSourceUnits.lean`, active-core exact-image projections and executable Main inventory. Exact-head full CI pending.

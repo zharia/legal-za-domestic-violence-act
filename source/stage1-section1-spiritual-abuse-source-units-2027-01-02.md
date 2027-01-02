@@ -30,4 +30,4 @@ No constituent predicate was changed. Paragraph (a)'s belief nexus and incitemen
 - [x] Forward/reverse mappings, round-trip proofs and exact-image theorem.
 - [x] Active-core projection and executable inventory.
 - [x] Exact-head full CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53272968522](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272968522) passed. U-264 accepted.
