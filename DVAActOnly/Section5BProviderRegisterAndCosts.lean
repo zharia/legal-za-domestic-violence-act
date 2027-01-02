@@ -533,7 +533,7 @@ example : DVASection5BProviderRegisterAvailabilityDutySatisfied
       listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := True
       listAvailableToCourt := fun _ => True
-      allDvaCourtsHaveList := by intro courtFacts hCourt; trivial
+      allDvaCourtsHaveList := by intro courtFacts hCourt; exact True.intro
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
@@ -545,7 +545,7 @@ example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
       listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := False
       listAvailableToCourt := fun _ => True
-      allDvaCourtsHaveList := by intro courtFacts hCourt; trivial
+      allDvaCourtsHaveList := by intro courtFacts hCourt; exact True.intro
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
@@ -698,12 +698,12 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostLiabilityFixture_information_costs :
     s5bCostLiabilityFixture.informationProvisionCostsActuallyIncurred := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostLiabilityFixture_notification_costs :
     ¬ s5bCostLiabilityFixture.notificationCostsActuallyIncurred := by
   change ¬ False
-  trivial
+  intro hFalse; exact False.elim hFalse
 
 @[simp] private theorem s5bCostLiabilityFixture_information_event_identity :
     s5bCostLiabilityFixture.informationProvisionCostEventIdentity = 801 := rfl
@@ -717,7 +717,7 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostLiabilityFixture_removal_costs :
     ¬ s5bCostLiabilityFixture.removalCostsActuallyIncurred := by
   change ¬ False
-  trivial
+  intro hFalse; exact False.elim hFalse
 
 @[simp] private theorem s5bCostLiabilityFixture_categories :
     s5bCostLiabilityFixture.costCategories = [.informationUnderSection5B1b] := rfl
@@ -725,7 +725,7 @@ private def s5bCostLiabilityFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostLiabilityFixture_complainant_liability :
     s5bCostLiabilityFixture.complainantLiableForCosts := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostLiabilityFixture_direction_provider_identity :
     s5bCostLiabilityFixture.directionFacts.directedProviderFacts.providerIdentity = 10 := by
@@ -770,7 +770,7 @@ example : ¬ DVASection5BCostLiabilityQualifies
       ({ s5bCostLiabilityFixture with costDirectionIdentity := 999 } :
         DVASection5BCostLiabilityFacts).informationProvisionCostsActuallyIncurred := by
     change True
-    trivial
+    exact True.intro
   have hContext := h.1 (Or.inl hInfo)
   have hMismatch : ¬ (999 = 80) := by decide
   exact hMismatch hContext.2.2.1
@@ -1142,12 +1142,12 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationOnlyFixture_information_costs :
     ¬ s5bCostNotificationOnlyFixture.informationProvisionCostsActuallyIncurred := by
   change ¬ False
-  trivial
+  intro hFalse; exact False.elim hFalse
 
 @[simp] private theorem s5bCostNotificationOnlyFixture_notification_costs :
     s5bCostNotificationOnlyFixture.notificationCostsActuallyIncurred := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostNotificationOnlyFixture_notification_event_identity :
     s5bCostNotificationOnlyFixture.notificationCostEventIdentity = 802 := rfl
@@ -1159,7 +1159,7 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationOnlyFixture_removal_costs :
     ¬ s5bCostNotificationOnlyFixture.removalCostsActuallyIncurred := by
   change ¬ False
-  trivial
+  intro hFalse; exact False.elim hFalse
 
 @[simp] private theorem s5bCostNotificationOnlyFixture_categories :
     s5bCostNotificationOnlyFixture.costCategories = [.informationUnderSection5B7] := rfl
@@ -1175,7 +1175,7 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
 @[simp] private theorem s5bCostNotificationOnlyFixture_complainant_liability :
     s5bCostNotificationOnlyFixture.complainantLiableForCosts := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostNotificationFactsFixture_provider_identity :
     s5bCostNotificationFactsFixture.notificationProviderFacts.providerIdentity = 10 := by
@@ -1202,19 +1202,19 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
   unfold DVASection5BRespondentNotificationDutySatisfied
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · change True
-    trivial
+    exact True.intro
   · exact ⟨148, rfl, by decide, by decide⟩
   · change True
-    trivial
+    exact True.intro
   · change True
-    trivial
+    exact True.intro
   · rfl
   · change True
-    trivial
+    exact True.intro
   · change True
-    trivial
+    exact True.intro
   · refine ⟨s5bCostNotificationCommunicationFixture, rfl, ?_, rfl, ?_⟩
-    · refine ⟨by change True; trivial, ?_, rfl⟩
+    · refine ⟨by change True; exact True.intro, ?_, rfl⟩
       have hService :
           DVASection1ElectronicCommunicationsServiceQualifies
             dvaSection5BParticularsTestFixture.directionGateway.directedProviderFacts.serviceFacts :=
@@ -1223,7 +1223,7 @@ private def s5bCostNotificationOnlyFixture : DVASection5BCostLiabilityFacts :=
         s5bCostNotificationCommunicationFixture.disclosureFacts.serviceFacts ∧ True
       exact ⟨hService, True.intro⟩
     · change True
-      trivial
+      exact True.intro
   · exact s5bCostNotificationFixture_provider_qualifies
   · change 10 = 10
     rfl
@@ -1321,12 +1321,12 @@ private def s5bCostInformationAndNotificationFixture :
 @[simp] private theorem s5bCostInformationAndNotificationFixture_information_costs :
     s5bCostInformationAndNotificationFixture.informationProvisionCostsActuallyIncurred := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_notification_costs :
     s5bCostInformationAndNotificationFixture.notificationCostsActuallyIncurred := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_information_event_identity :
     s5bCostInformationAndNotificationFixture.informationProvisionCostEventIdentity = 801 := rfl
@@ -1343,7 +1343,7 @@ private def s5bCostInformationAndNotificationFixture :
 @[simp] private theorem s5bCostInformationAndNotificationFixture_removal_costs :
     ¬ s5bCostInformationAndNotificationFixture.removalCostsActuallyIncurred := by
   change ¬ False
-  trivial
+  intro hFalse; exact False.elim hFalse
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_categories :
     s5bCostInformationAndNotificationFixture.costCategories =
@@ -1352,7 +1352,7 @@ private def s5bCostInformationAndNotificationFixture :
 @[simp] private theorem s5bCostInformationAndNotificationFixture_complainant_liability :
     s5bCostInformationAndNotificationFixture.complainantLiableForCosts := by
   change True
-  trivial
+  exact True.intro
 
 @[simp] private theorem s5bCostInformationAndNotificationFixture_notification_facts :
     s5bCostInformationAndNotificationFixture.notificationFacts =

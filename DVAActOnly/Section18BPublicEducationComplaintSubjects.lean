@@ -123,7 +123,7 @@ example : DVASection18BPublicEducationComplaintInstitutionsCompliant
     { directiveContentFacts := { requiredTopicProvided := fun _ => True }
       complaintInstitutionAvailableFor := DVASection18BComplaintSubjectQualifies } := by
   constructor
-  · trivial
+  exact True.intro
   · intro subject hSubject
     exact hSubject
 

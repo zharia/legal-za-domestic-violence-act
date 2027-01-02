@@ -152,9 +152,9 @@ example : DVASection18BPublicEducationPeaceOfficerComplaintCompliant
     { directiveContentFacts := { requiredTopicProvided := fun _ => True }
       complaintInstitutionAvailableFor := fun _ => True } := by
   constructor
-  · trivial
+  exact True.intro
   · intro peaceOfficerFacts hPeaceOfficer
-    trivial
+    exact True.intro
 
 example : ¬ DVASection18BPublicEducationPeaceOfficerComplaintCompliant
     { directiveContentFacts :=
@@ -404,7 +404,7 @@ example : DVASection18BSubsection4Compliant
 example : DVASection18BSubsection2Compliant
     { requiredTopicProvided := fun _ => True } := by
   intro topic
-  trivial
+  exact True.intro
 
 example : ¬ DVASection18BSubsection2Compliant
     { requiredTopicProvided := fun topic =>
