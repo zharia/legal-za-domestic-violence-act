@@ -8,6 +8,16 @@ Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F g
 
 
 The quantified controlling completion ledger is `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md` (2 January 2027). It distinguishes the 52 definition candidates, 184 section 1 definition-unit nodes, 72 prescribed-use sites, 720 source-register units and the 693 nested-unit reverse-traceability remainder; none of these denominators is interchangeable.
+
+## 2 January 2027 — U-240 s 4A(8) notice / s 13(1)(a) ordinary-service composition — CI PENDING
+
+Added `DVASection4ASection13NoticeServiceCompliant`. The s 4A(8) notice's station-commander and respondent service records are joined to the corresponding s 13(1)(a) ordinary-service records by exact notice document, recipient and event identity. Both s 13 service records independently retain immediate-service, prescribed-manner and permitted-actor qualification. The s 4A(8) two-recipient and confidential-annexure requirements remain intact. No same-actor or same-event/distinct-event rule is inferred.
+
+Source record: `source/b2-s4a-8-notice-s13-ordinary-service-lifecycle-join-2027-01-02.md`. Code commits: `5409b1fa` (composition) and `a2b8ac48` (active-core projection). Module exact-head CI [53234735683](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234735683) had completed the formalisation build and was executing the model inventory at checkpoint time. U-240 remains **pending** until module and active-core exact-head CI pass every gate.
+
+Whole-project status remains **IN PROGRESS — NOT COMPLETE**. The quantified remaining-work ledger is in `docs/WHOLE_ACT_AGGREGATE_STATUS_AND_COMPLETION_PLAN.md`; global Batch 16A–16F, A5/U-157, source/version and commencement holds, and independent qualified South African legal review remain open.
+
+
 ---
 
 ---
