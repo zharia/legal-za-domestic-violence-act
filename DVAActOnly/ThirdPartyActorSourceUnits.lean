@@ -64,12 +64,17 @@ def dvaSection1ThirdPartyActorParticipationForSourceUnit :
 
 def dvaSection1ThirdPartyActorParagraphCSourceUnitId :
     DVASection1ThirdPartyActorParagraphCSourceUnit → String
-  | .committedOrAllegedlyCommitted => "DVA:s-1:L573:i"
+  | .committedOrAllegedlyCommitted => "DVA:s-1:L572:i"
   | .aidedOrAllegedlyAidedRespondent => "DVA:s-1:L575:ii"
 
 def dvaSection1ThirdPartyActorParagraphCSourceUnitIds : List String :=
   dvaSection1ThirdPartyActorParagraphCSourceUnits.map
     dvaSection1ThirdPartyActorParagraphCSourceUnitId
+
+theorem dva_s1_third_party_actor_paragraph_c_source_unit_ids_are_exact :
+    dvaSection1ThirdPartyActorParagraphCSourceUnitIds =
+      ["DVA:s-1:L572:i", "DVA:s-1:L575:ii"] := by
+  rfl
 
 theorem dva_s1_third_party_actor_source_unit_inventory_has_three_paragraphs :
     dvaSection1ThirdPartyActorSourceUnits.length = 3 := by
