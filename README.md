@@ -5,7 +5,7 @@
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 29/52 accepted; 23/52 open**.
+- A5 candidate terms: **52/52 inventoried; 30/52 accepted; 22/52 open**.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
@@ -14,6 +14,7 @@
 - U-343: all four “close relationship” hits mapped to the definition, domestic-relationship and related-person contexts; U-083 remains open.
 - U-344: the single “disclose by means of an electronic communications service” parent occurrence and all three child routes reconciled to the active DVA-only model; bounded A5 term closure accepted.
 - U-345: all 40 singular “communication” hits and the broader 105/105 singular/plural occurrence audit reconciled; the defined term is restricted to the typed harassment branches; bounded A5 term closure accepted.
+- U-346: all eight “disability” occurrences mapped to the DVA definition and care-giver, s 2A, s 2B, s 7(4), s 18B and s 19 consumers; bounded A5 term closure accepted.
 - Legal/source holds U-056, U-076, U-078, U-083, U-096, U-177 and U-299, s 6A/commencement questions, and independent qualified South African legal review remain outstanding.
 
 The exact acceptance denominators are separate; they must not be added into a single completion percentage. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` and `docs/ACTIVE_EXECUTION_HANDOFF.md` for the controlling task queue and resume instructions.

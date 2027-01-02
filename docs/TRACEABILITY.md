@@ -1,3 +1,21 @@
+# Execution update — 2 January 2027, 17:43 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **30/52 (57.69%)**.
+- Remaining term dispositions: **22/52 (42.31%)**.
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-346 — disability eight-occurrence A5 closure — ACCEPTED
+
+U-346 maps all eight literal occurrences to the DVA disability definition, the care-giver definition, s 2A, s 2B, s 7(4), s 18B(2)(a)–(b) and s 19(1)(c). It makes explicit that the s 2B generic protected-person evidence union covers the disability variant through the DVA protected-person predicate. It distinguishes individual evidence consumers from the s 18B aggregate directive topics.
+
+Source: `source/a5-u346-disability-eight-occurrence-a5-closure-2027-01-02.md`. The moderate/severe threshold, functional limitation and impairment causation remain cumulative; the six impairment domains are alternatives. A5 advances to **30/52 accepted; 22/52 open**.
+
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
 U-336 line-indexed complainant (210), respondent (108), court (206) and protection order (88) occurrences in the repository consolidated transcription, with section-level counts and every hit line. Front-matter/TOC and Schedule/Laws Amended hits are separated as non-operative DVA text. The 612 raw hits are not an authoritative or unique denominator. The section-level consumer classification and primary-source reconciliation queue are recorded in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md` and `source/a5-u336-high-volume-occurrence-locator-index-2027-01-02.md`.
