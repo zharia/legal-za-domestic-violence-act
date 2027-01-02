@@ -1,5 +1,6 @@
 import DVAActOnly.Preamble
 import DVAActOnly.Definitions
+import DVAActOnly.ChildSourceUnits
 import DVAActOnly.Arrangement
 import DVAActOnly.Capture
 import DVAActOnly.ClerkOfCourt
@@ -307,6 +308,10 @@ theorem act_only_core_s1_weapon_source_units_preserve_seven_classes :
       dvaSection1WeaponSourceUnits.flatMap
         dvaSection1WeaponClassesForSourceUnit :=
   dva_s1_weapon_source_units_are_exact_class_image
+
+theorem act_only_core_s1_child_source_unit_is_strict_under_eighteen :
+    ∀ ageInYears, DVASection1Child ageInYears ↔ ageInYears < 18 :=
+  dva_s1_child_source_unit_is_strictly_under_eighteen
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
