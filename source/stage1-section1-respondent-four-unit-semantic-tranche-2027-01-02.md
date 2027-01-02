@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-326 — respondent parent, two routes and common object
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53307508754](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307508754) passed at `05b053f7866c31b2289acd78f52d0e26a039dbf8`, including executable model inventory.
 **Scope:** Four source units: one parent, two alternative paragraph routes and one unnumbered common-object continuation.
 
 ## Canonical source units
@@ -35,7 +35,7 @@ The two paragraph routes are alternatives. Both require the same DVA domestic-re
 - [x] Direct and third-party-use routes remain alternatives.
 - [x] Third-party actor identity and attribution chain retained.
 - [x] Existing source mapping and core projection inventoried.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53307508754.
+- [x] Documentation-synchronised exact-head full CI — CI 53307508754.
 
 **Accounting:** U-326's four nodes are not added to the accepted 184-node semantic or 720-unit evidence numerators until exact-head full CI passes. The U-325 source-ID correction and U-083 legal interpretation hold remain separate.
