@@ -36,11 +36,12 @@ This tranche reconciles the three DVA-defined service-actor classes against the 
 | U-233 s 5(2)/(3)(a) interim-order ordinary service | `act_only_core_s13_s5_ordinary_service_uses_same_interim_order_respondent_event_and_actor` | [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) |
 | U-234 s 5(4)(a) show-cause ordinary service | `act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk` | [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) |
 | U-235 s 6(5)(b) complainant copy/warrant ordinary service | `act_only_core_s13_s6_complainant_ordinary_service_uses_same_copy_warrant_recipient_and_effective_actor` (including both route projections) | [53222842204](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53222842204) |
+| U-236 s 5(4)(a) application/affidavit packet ordinary service | `act_only_core_s13_s5_no_order_application_packet_uses_same_application_respondent_event_and_clerk` | [53223034438](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223034438) |
 
 All listed exact-head runs passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
 
 ## Disposition
 
-**Accepted bounded consumer reconciliation:** s 5/s 6/s 13 ordinary service links for the clerk, sheriff and peace-officer actor routes now have explicit same-actor/route continuity where the source permits it, including the s 6(5)(b) complainant-side copy/warrant route with the effective same-actor or recipient-specific override preserved. The section 1 matrix has been updated with the active consumer/theorem references.
+**Accepted bounded consumer reconciliation:** s 5/s 6/s 13 ordinary service links for the clerk, sheriff and peace-officer actor routes now have explicit same-actor/route continuity where the source permits it, including the s 6(5)(b) complainant-side copy/warrant route with the effective same-actor or recipient-specific override preserved, and the s 5(4)(a) application/affidavit packet joined to the same clerk-directed service event. The section 1 matrix has been updated with the active consumer/theorem references.
 
 **Still open:** the full 52-term definition-consumer audit; complete 184-node section 1 definition-unit semantic/source-version/proof/test reconciliation; all other 693 nested-unit source-to-predicate/test and reverse mapping; cross-section semantic-vacuity and chronology; retained legal/commencement holds; and independent qualified South African legal review. This tranche does not close A5 or U-157 globally.
