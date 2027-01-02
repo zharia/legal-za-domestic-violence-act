@@ -90,7 +90,7 @@ theorem dva_s5_1a_a_family_advocate_qualification_is_same_person
     (f : DVASection5FamilyAdvocateInvestigationFacts)
     (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
     f.familyAdvocateQualification.personIdentity = f.familyAdvocateIdentity :=
-  h.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.1
 
 theorem dva_s5_1a_a_family_advocate_area_is_same_person_and_court
     (f : DVASection5FamilyAdvocateInvestigationFacts)
