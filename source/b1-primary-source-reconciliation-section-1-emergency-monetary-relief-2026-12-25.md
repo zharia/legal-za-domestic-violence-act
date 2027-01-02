@@ -52,3 +52,8 @@ The age evidence is evaluated at the relevant relief assessment date. The precis
 - [ ] Independent legal review of the open compensable-loss meaning and maintenance-beneficiary assessment date.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+
+## U-287 source-unit hierarchy mapping — 2 January 2027
+
+The new `DVAActOnly.EmergencyMonetaryReliefSourceUnits` module maps the canonical parent `DVA:s1-def:L301:emergency-monetary-relief`, its compensation and maintenance limbs, and the seven paragraph-(a) subparagraphs. The inventory contains ten exact source nodes. The `otherMonetaryLoss` model constructor remains an open-texture qualification route and is not counted as an enacted child. Source record: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`. Implementation commit `9d160414bcc415633276e3604bc445f9268d8a79`; exact-head full CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) has completed the full build and is executing the model inventory. This source-unit mapping does not close A5's full per-use audit or the independent legal-review hold.
