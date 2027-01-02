@@ -80,6 +80,7 @@ import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsServiceSourceUnit
 import DVAActOnly.ElectronicCommunication
 import DVAActOnly.ElectronicCommunicationSourceUnit
 import DVAActOnly.ElectronicIdentityNumber
+import DVAActOnly.ElectronicIdentityNumberSourceUnit
 import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
