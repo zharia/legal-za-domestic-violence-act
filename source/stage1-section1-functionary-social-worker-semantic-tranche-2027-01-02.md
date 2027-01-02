@@ -1,7 +1,7 @@
 # Stage 1 / A5 — section 1 functionary and social-worker semantic mapping tranche
 
 **Date:** 2 January 2027  
-**Status:** Implemented; exact-head full CI pending  
+**Status:** ACCEPTED — exact-head full CI passed  
 **Denominator:** 184 section 1 definition-unit nodes (the separate s 1(1) lead-in is not a definition unit)  
 **Newly reconciled in this tranche:** 4/184 nodes (2.17% of the defined denominator); this is an incremental tranche count, not the global accepted numerator.
 
@@ -25,7 +25,7 @@
 
 The prior detailed functionary model used a bare socialWorkerQualifies proposition. It could not establish that the registration qualification belonged to the identified functionary. The corrected DVASection1SocialWorkerFacts carries personIdentity and an opaque qualifiesUnderReferencedDefinition condition. The detailed route requires equality between the nested evidence identity and DVASection1FunctionaryDetailedEvidence.personIdentity.
 
-The canonical facts type is shared from DVAActOnly/Definitions.lean; the simple DVASection1FunctionaryEvidence.socialWorker constructor also uses that type. The detailed consumers in ss 2A, 2B, 4(3) and 18B(3) continue to use the same active DVA-only qualification predicate. Legacy DomesticViolence/WholeAct.lean and Verification.lean evidence is not counted.
+The canonical facts type is shared from DVAActOnly/Definitions.lean; the simple DVASection1FunctionaryEvidence.socialWorker constructor also uses that type. The detailed consumers in ss 2A, 2B, 4(3) and 18B(3) continue to use the same active DVA-only qualification predicate. U-249 additionally binds that DVA s 17 registration evidence and the s 5(1A)(b) Children's Act s 47 designation evidence to the same designated-worker identity; both external tests remain opaque. See source/dva-section5-designated-social-worker-identity-2027-01-02.md. Legacy DomesticViolence/WholeAct.lean and Verification.lean evidence is not counted.
 
 ## Reverse traceability
 
@@ -37,7 +37,7 @@ This tranche maps 4 additional nodes. It does not close the full 184-node audit,
 
 **Implementation commits:** 2d53c312, 1a8fd892, 382831bd, 17beff97, 9ef50df0, bb0f7885, 9653ce15, c5e3a9bc, 0706dc78, 7197407f, 243143e0, 3ebca747, 564716b6.
 
-**Verification:** exact-head full CI [53244045092](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53244045092) passed at `de984411b396a613777d1129b1257d84a247e251`. The four-node tranche is accepted; this does not accept Stage 1 globally.
+**Verification:** exact-head full CI [53244045092](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53244045092) passed at `de984411b396a613777d1129b1257d84a247e251`. U-249's implementation and documentation-synchronised exact-head full CI [53249692654](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249692654) and [53249826336](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249826336) also passed. The four-node tranche is accepted; this does not accept Stage 1 globally.
 
 ## Verification repair history
 
