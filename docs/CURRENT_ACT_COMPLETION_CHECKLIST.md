@@ -1,3 +1,11 @@
+## U-369 — U-083 alternative readings formalised — 2 January 2027
+
+The active DVA-only model now represents both candidate readings of the s 1 “close relationship” criteria clause: all five criteria considered, or one or more considered. The existing one-or-more predicate remains the provisional default; no legal construction is declared settled. Tests cover both positive paths, rejection of a one-factor list under the all-five reading, empty-list rejection and the court-conclusion condition. Active-core projections and executable inventory output expose the alternatives. Exact-head full CI [53338575465](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53338575465) passed all gates.
+
+**U-083 remains open** for qualified legal determination. U-078's harassment belief-clause scope remains separately open; both alternatives remain represented. The Act 14/2021 s 2 commencement interval for harassment is unresolved under the permitted Act-only corpus; the earlier proclamation-derived 14 April 2023 statement is superseded and must not be treated as a project finding.
+
+A5 remains **50/52 accepted (96.15%); 2/52 open** (close relationship/U-083; harassment/U-078). Batch 16A–16F global acceptance remains 0/6; U-157, other commencement/interpretation holds and independent qualified South African legal review remain open.
+
 ## U-368 — clerk-of-the-court source/consumer reverse traceability accepted — 2 January 2027
 
 U-342/U-365/U-368 reconcile all 31 clerk locators to exact DVA paragraph families, 11 semantic source groups and active Act-only consumers. The reverse matrix distinguishes office, individual actor, recipient, service-agent alternative and directive-subject roles, and records identity, proof and positive/negative regression anchors. The Magistrates' Courts Act appointment qualification remains opaque; Act 14/2021 s 2 commencement remains unresolved under the permitted source corpus. Neither is an unrecorded consumer gap.
