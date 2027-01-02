@@ -1,8 +1,8 @@
-## 2 January 2027 — U-255 damage-to-property parent and two mechanism source units — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-255 damage-to-property parent and two mechanism source units — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
 
 The section 1 parent `DVA:s1-def:L159:damage-to-property` and numbered children (a) and (b) are now mapped explicitly: (a) wilful damaging/destruction; (b) threats to damage/destroy. Both share the four unnumbered property-nexus alternatives, retained as a separate typed inventory. Added forward/reverse source-unit mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_damage_to_property_source_units_map_bijectively_to_mechanisms`, and Main inventory output listing the parent and child IDs. Existing same-actor, same-property, same-complainant, nexus and event regressions remain unchanged.
 
-Source record: `source/stage1-section1-damage-to-property-source-units-2027-01-02.md`. Implementation commits: `a3d74ecb`, `fba7395a`, `2adef914`. Exact-head full CI pending.
+Source record: `source/stage1-section1-damage-to-property-source-units-2027-01-02.md`. Implementation commits: `a3d74ecb`, `fba7395a`, `2adef914`. Exact-head full CI [53253620066](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53253620066) passed at source/matrix head `190ccc87b426110467b3e1d0a92ef62a1a0ae2ae`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-255 is accepted.
 
 **Quantification:** six accepted detailed semantic tranches cover 20/184 definition-unit nodes (10.87%). U-255 adds three parent/child nodes under verification; if accepted, the explicit tranche count will be 23/184 (12.5%). This is not the global A5 accepted numerator.
 
