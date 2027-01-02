@@ -116,6 +116,18 @@ def dvaSection1PhysicalAbuseMechanisms :
 theorem dva_s1_domestic_violence_has_sixteen_forms :
     dvaSection1DomesticViolenceForms.length = 16 := by decide
 
+/-- The statutory 16-form inventory contains no duplicate constructors. -/
+theorem dva_s1_domestic_violence_forms_are_nodup :
+    dvaSection1DomesticViolenceForms.Nodup := by decide
+
+/-- Every constructor in the section 1 domestic-violence form type occurs
+in the statutory inventory; the count alone is not used as a proxy for
+coverage. -/
+theorem dva_s1_every_domestic_violence_form_is_in_inventory
+    (form : DVASection1DomesticViolenceForm) :
+    form ∈ dvaSection1DomesticViolenceForms := by
+  cases form <;> decide
+
 theorem dva_s1_physical_abuse_has_nine_mechanisms :
     dvaSection1PhysicalAbuseMechanisms.length = 9 := by decide
 
