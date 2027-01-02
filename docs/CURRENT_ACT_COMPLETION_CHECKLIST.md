@@ -160,7 +160,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 
 ---
 
-## Current authoritative implementation checkpoint — 1 January 2027
+## Current authoritative implementation checkpoint — 2 January 2027
 
 **Latest accepted code head:** `c8b5b5208c852fa2bf0925219923770a036ab1c4`; exact-head full CI passed [53203950384](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53203950384). **Current documentation/main head:** `89f7b827cad0d42dad11513adb62e5ff090b98b9`; exact-head full CI passed [53204519055](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53204519055).
 
@@ -181,7 +181,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
 - [ ] A5/U-157 exhaustive consumer closure: every operative use of each definition linked to its active DVA-only predicate, proof/test and source/version record, with reverse declaration-to-source coverage. Candidate inventory and prescribed-use closure are not full consumer closure.
 - [x] B1 whole-Act source hierarchy: 693/693 nested IDs and 27/27 Preamble/Schedule units reconciled; 720/720 locator paths mapped.
 - [x] A1 technical source-evidence tranche: 35 current components / 49 version-operation rows, targeted Gazette image review and discrepancy dispositions accepted. Only the independent legal-review and source-boundary holds remain.
-- [x] Batch 16 focused closures U-158–U-223, including actor/order/event identity corrections, semantic-vacuity dispositions and exact structural inventories, as individually recorded in the Batch 16 increment.
+- [x] Batch 16 focused closures U-158–U-237, including actor/order/event identity corrections, semantic-vacuity dispositions, service lifecycle joins and the duplicate-free/exhaustive s 1 form inventory, as individually recorded in the Batch 16 increment.
 - [x] U-027 closed for current-Act s 4/s 4A model and traceability scope against accepted Batches 12 and 13.
 
 ## Active technical work
