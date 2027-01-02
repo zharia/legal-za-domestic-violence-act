@@ -1,3 +1,15 @@
+## U-319–U-324 — ACCEPTED; 15 additional detailed section 1 nodes
+
+- **U-319:** four electronic definition parents (electronic communication, network, service and service provider), accepted at documentation-synchronised full CI [53306874492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306874492).
+- **U-320–U-323:** complainant, court, Director-General and disability parent nodes (four), accepted at documentation-synchronised full CI [53306979680](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306979680).
+- **U-324:** domestic relationship parent and six route nodes (seven), accepted at documentation-synchronised full CI [53307041335](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307041335). U-083 remains open; the formalisation is explicitly provisional on the judicial “with regard to” scope.
+
+**Quantified update:** section 1 detailed semantic evidence advances from 136/184 to **151/184 (82.07%)**, leaving **33/184**. Whole-Act unit-level evidence advances from 672/720 to **687/720**, leaving **33/720**. These are evidence-accounting counts, not legal-completeness percentages. Structural source-path mapping remains 720/720.
+
+## U-325 — STAGED; third-party actor six-unit audit and source-ID correction
+
+A cross-check found a source-ID defect: paragraph (c)(i) had been recorded as `DVA:s-1:L573:i` in the Lean source-unit map and U-270 note, while the validated B1 nested-unit register and B2 matrix identify it as `DVA:s-1:L572:i`. The Lean ID, exact two-ID theorem, active-core projection and Main inventory have been corrected. The source note records the discrepancy and the six-unit semantic contract. Exact-head full CI remains pending; do not count U-325's six nodes until it passes. Source: `source/stage1-section1-third-party-actor-six-unit-semantic-tranche-2027-01-02.md`.
+
 ## U-318 — ACCEPTED; three electronic-disclosure paragraph source units
 
 U-318 maps s 1 definition “disclose by means of an electronic communications service” paragraphs (a), (b) and (c) to send, store and link routes. The implementation adds canonical child IDs, forward/reverse bijection, round-trip proofs, exact-image theorem, active-core exports and executable inventory. Documentation-synchronised exact-head full CI [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780) passed all gates, including executable model inventory, at `4dc4e5d54406b9437ef84b4697145e7192a82e02`. Source: `source/stage1-section1-electronic-disclosure-paragraph-semantic-tranche-2027-01-02.md`.
