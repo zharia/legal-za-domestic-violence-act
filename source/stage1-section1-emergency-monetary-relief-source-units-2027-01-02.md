@@ -36,8 +36,8 @@ No Maintenance Act content or external procedural test is imported. The source-u
 - [x] Open “including” category not misrepresented as an enacted child.
 - [x] Active-core import and executable inventory output added.
 - [x] Implementation exact-head full CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head full CI [53282428082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282428082) passed.
 
 ## Boundary
 
-This is a source-unit hierarchy mapping, not closure of A5's exhaustive per-use definition-consumer audit, A1 source/version/effective-interval reconciliation, B1 source authority, or independent legal review.
+U-287 is accepted. Implementation exact-head CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) and documentation-synchronised exact-head CI [53282428082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282428082) passed, including executable model inventory. This is a source-unit hierarchy acceptance, not closure of A5's exhaustive per-use definition-consumer audit, A1 source/version/effective-interval reconciliation, B1 source authority, or independent legal review.
