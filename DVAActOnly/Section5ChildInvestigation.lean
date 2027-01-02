@@ -84,6 +84,14 @@ theorem dva_s5_1a_a_binds_same_child_and_court
     f.childIdentity = f.childIdentityInProceedings :=
   ⟨h.2.2.1,h.2.2.2.1⟩
 
+/-- Identity-bearing opaque qualification evidence for the external
+Children's Act s 47 designated-social-worker route. The external statutory
+qualification remains uninterpreted; its subject is not left unbound. -/
+structure DVASection5DesignatedSocialWorkerQualificationFacts where
+  personIdentity : Nat
+  qualifiesUnderReferencedActSection47 : Prop
+  deriving Repr
+
 /-! ## Section 5(1A)(b): designated social worker route -/
 
 structure DVASection5DesignatedSocialWorkerInvestigationFacts where
@@ -98,7 +106,7 @@ structure DVASection5DesignatedSocialWorkerInvestigationFacts where
   childInvolvedOrAffectedByProceedings : Prop
   courtAppearsChildInNeedOfCareAndProtection : Prop
   designatedSocialWorkerIdentity : Nat
-  designatedSocialWorkerQualificationUnderReferencedActSection47 : Prop
+  designatedSocialWorkerQualification : DVASection5DesignatedSocialWorkerQualificationFacts
   courtCausedInvestigation : Prop
 
 def DVASection5DesignatedSocialWorkerInvestigationQualifies
@@ -110,10 +118,18 @@ def DVASection5DesignatedSocialWorkerInvestigationQualifies
   DVASection1Child f.childAgeInYears ∧
   f.childInvolvedOrAffectedByProceedings ∧
   f.courtAppearsChildInNeedOfCareAndProtection ∧
-  f.designatedSocialWorkerQualificationUnderReferencedActSection47 ∧
+  f.designatedSocialWorkerQualification.personIdentity = f.designatedSocialWorkerIdentity ∧
+  f.designatedSocialWorkerQualification.qualifiesUnderReferencedActSection47 ∧
   f.courtCausedInvestigation ∧
   DVASection1CourtQualifies f.applicationCourtFacts ∧
   f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity
+
+theorem dva_s5_1a_b_designated_social_worker_qualification_is_same_person
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    f.designatedSocialWorkerQualification.personIdentity =
+      f.designatedSocialWorkerIdentity :=
+  h.2.2.2.2.2.2.2.1
 
 theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
@@ -176,7 +192,9 @@ private def section5DesignatedSocialWorkerFixture :
     childInvolvedOrAffectedByProceedings := True
     courtAppearsChildInNeedOfCareAndProtection := True
     designatedSocialWorkerIdentity := 31
-    designatedSocialWorkerQualificationUnderReferencedActSection47 := True
+    designatedSocialWorkerQualification := {
+      personIdentity := 31
+      qualifiesUnderReferencedActSection47 := True }
     courtCausedInvestigation := True }
 
 example : DVASection5FamilyAdvocateInvestigationQualifies
@@ -215,7 +233,17 @@ example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
 
 example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
     { section5DesignatedSocialWorkerFixture with
-      designatedSocialWorkerQualificationUnderReferencedActSection47 := False } := by
+      designatedSocialWorkerQualification := {
+        personIdentity := 31
+        qualifiesUnderReferencedActSection47 := False } } := by
+  simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
+    section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
+
+example : ¬ DVASection5DesignatedSocialWorkerInvestigationQualifies
+    { section5DesignatedSocialWorkerFixture with
+      designatedSocialWorkerQualification := {
+        personIdentity := 32
+        qualifiesUnderReferencedActSection47 := True } } := by
   simp [DVASection5DesignatedSocialWorkerInvestigationQualifies,
     section5DesignatedSocialWorkerFixture,DVASection1Child,DVASection1CourtQualifies]
 
