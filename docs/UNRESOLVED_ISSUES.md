@@ -2,14 +2,14 @@
 
 **DVA anchors:** s 1(1) protected-person classes and care-giver; ss 2A(2), 2B(1)–(4), 4(3), 7(4)(b).  
 **Category:** DVA-only semantic identity continuity.  
-**Status:** IMPLEMENTATION ACCEPTED — implementation head 9274c502 passed exact-head full CI 53247920356, including executable model inventory; final documentation-synchronised CI remains pending.
+**Status:** CLOSED — implementation head 9274c502 passed exact-head full CI 53247920356; documentation-synchronised head 1d57b13c passed exact-head full CI 53248355700, including executable model inventory.
 
 The previous model carried child/disability/older-person status evidence without an identity inside the evidence value. Sections 2A and 2B therefore could not prove that the evidence referred to the report subject. Care-recipient and emergency-maintenance records had outer identities, but did not bind the nested status evidence to them.
 
 **Correction:** DVASection1ProtectedPersonFacts carries personIdentity with the status evidence. The s 2A and s 2B offence/report predicates require equality with protectedPersonIdentity. The s 2B procedure and recipient links now require the same identity-bound predicate. Care-recipient evidence must match personIdentity; emergency-maintenance evidence must match beneficiaryEvidenceIdentity, which must match beneficiaryIdentity. Section 4 on-behalf, functionary care-giver and section 7 consumers were migrated. Four mismatched-identity negative regressions and identity-extraction theorems were added. Main.lean's executable inventory now reports the identity-bound paths.
 
 **Source:** source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md.  
-**Verification:** implementation head 9274c502efa62326b3782819a19da4910c47fb9c passed exact-head full CI 53247920356, including executable model inventory. Earlier proof/fixture/projection failures are recorded in the source note and were corrected. The final documentation-synchronised head remains to be verified.
+**Verification:** implementation head 9274c502efa62326b3782819a19da4910c47fb9c passed exact-head full CI 53247920356; documentation-synchronised head 1d57b13c0255c7d6097052d728a92e008b290a9f passed exact-head full CI 53248355700, including executable model inventory. Earlier proof/fixture/projection failures are recorded in the source note and were corrected.
 
 **Boundary:** the external Older Persons Act qualification remains opaque. This closes neither A5/U-157 globally nor the 184-node Stage 1 audit, Batch 16A–16F, source/commencement holds or independent legal review.
 
