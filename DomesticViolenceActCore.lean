@@ -1543,8 +1543,14 @@ theorem act_only_core_s7_4_maintenance_order_binds_same_beneficiary_evidence
 theorem act_only_core_s1_emergency_maintenance_requires_DVA_protected_person
     (f : DVASection1EmergencyMaintenanceFacts)
     (h : DVASection1EmergencyMaintenanceQualifies f) :
-    DVASection1ProtectedPersonQualifies f.beneficiaryEvidence :=
-  h.1.2
+    DVASection1ProtectedPersonFactsQualifies f.beneficiaryEvidence :=
+  h.1.1.2
+
+theorem act_only_core_s1_emergency_maintenance_binds_status_evidence_identity
+    (f : DVASection1EmergencyMaintenanceFacts)
+    (h : DVASection1EmergencyMaintenanceQualifies f) :
+    f.beneficiaryEvidence.personIdentity = f.beneficiaryEvidenceIdentity :=
+  dva_s1_emergency_maintenance_binds_status_evidence_to_evidence_identity f h
 
 
 theorem act_only_core_s1_emergency_maintenance_binds_same_beneficiary_evidence
