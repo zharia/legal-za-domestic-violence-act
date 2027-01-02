@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 18:08 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **43/52 (82.69%)**.
+- Remaining term dispositions: **9/52 (17.31%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **185** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open at the whole-Act level.
+
+## U-359 — prescribed 67-occurrence / 72-use-site A5 closure — ACCEPTED
+
+U-359 reconciles all 67 literal hits on 64 lines to the 72 distinct operative use-site inventory, including event/matter identity bindings, exact-length/no-duplicate/completeness proofs and the explicit s 19 non-consumer dispositions. External regulation contents and forms remain opaque.
+
+Source: `source/a5-u359-prescribed-67-occurrence-72-use-site-a5-closure-2027-01-02.md`. A5 advances to **43/52 accepted; 9/52 open**.
+
 ## 31 December 2026 — current implementation checkpoint (supersedes earlier counts below)
 
 **Latest accepted code commit:** 6481d69111daa08489f6c879740169e65b72f68b on main. Exact-head full CI [53029936199](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53029936199) passed, including the DVA-only import boundary, whitespace check, proof-hole scan, Lake resolution, full Lean build and executable model inventory. The earlier regression-hardening attempt failed on incorrect conjunction projections; those proofs were corrected against the actual evidence structure and the exact-head run above passed.
