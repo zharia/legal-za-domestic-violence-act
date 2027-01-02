@@ -1,8 +1,8 @@
-## 2 January 2027 — U-279 Director-General parent source-unit mapping — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-279 Director-General parent source-unit mapping — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 The single unnumbered parent `DVA:s1-def:L180:director-general` maps to the existing `.justiceAndConstitutionalDevelopment` office constructor. The mapping does not identify an incumbent or import appointment/public-service law, and it keeps the defined title distinct from the separately named health and communications Director-General offices.
 
-Source record: `source/stage1-section1-director-general-source-unit-2027-01-02.md`. Implementation commit: `6879e60ab16b6b55018ef189926792fe6beba1c3`. Exact-head full CI is running.
+Source record: `source/stage1-section1-director-general-source-unit-2027-01-02.md`. Implementation commit: `6879e60ab16b6b55018ef189926792fe6beba1c3`. Exact-head full CI [53278313593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278313593) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
 
 **Quantification:** U-279 adds one parent node under verification. Accepted detailed section 1 coverage is 143/184 (77.72%) after U-271–U-278; U-279 will bring it to 144/184 (78.26%) after its documentation-synchronised acceptance. This is not the global A5 per-use consumer acceptance numerator.
 
