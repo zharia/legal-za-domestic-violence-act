@@ -1,3 +1,13 @@
+## 2 January 2027 — U-248 protected-person identity continuity — IMPLEMENTED; VERIFICATION PENDING
+
+The DVA-only model now binds protected-person status evidence to the identity of the person who is the subject of the relevant reporting, care or maintenance facts. Added DVASection1ProtectedPersonFacts and the canonical disability-evidence constructor. The identity equality is enforced in the section 2A and section 2B reporting predicates, the section 2B procedure and recipient links, care-recipient qualification, and section 7(4)(b) emergency-maintenance qualification. Section 2A protection/recipient links inherit the identity check through DVASection2AReportingTrigger. Section 4 on-behalf and functionary care-giver consumers were migrated. Main.lean's executable inventory now reports the identity-bound protected-person and social-worker paths.
+
+Regression coverage includes positive child, disability and older-person status cases plus four mismatched-identity negative cases (s 2A, s 2B, care recipient and emergency maintenance). Identity-extraction theorems expose the joins. The external Older Persons Act qualification remains opaque.
+
+Source/proof/test record: source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md. Implementation snapshot 406eb0985e3bde97482523b03bfd111ce1a9a548 passed the complete Lean build in [CI 53246905345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53246905345); executable model inventory is still running. Earlier runs 53245389929, 53245946692 and 53246517326 exposed proof-script/fixture construction defects; these were corrected before the current implementation snapshot. The documentation-synchronised head must still pass all CI gates before U-248 is accepted.
+
+**Boundary:** U-248 is a bounded consumer correction, not global A5/U-157 acceptance. The 184-node section 1 audit, whole-Act Stage 1, Batch 16A–16F, legal/source/commencement holds and independent South African legal review remain open.
+
 ## 2 January 2027 — U-247 social-worker functionary identity continuity — ACCEPTED
 
 The active DVA-only social-worker functionary route no longer relies on an uncorrelated Prop. The canonical DVASection1SocialWorkerFacts lives in DVAActOnly/Definitions.lean and carries person identity plus an opaque external-registration qualification. DVASection1FunctionaryDetailedQualifies requires the nested evidence identity to equal the functionary identity. The simple section 1 functionary evidence constructor also consumes the typed record. Updated ss 2A, 2B, 4(3) and 18B(3) fixtures/consumers. Positive, wrong-person negative and failed-qualification regressions plus an extraction theorem are present.
