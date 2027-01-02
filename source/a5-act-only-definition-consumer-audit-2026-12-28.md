@@ -1,3 +1,9 @@
+## 2 January 2027 — U-301 to U-303 occurrence closure checkpoint
+
+U-301 Minister: 10/10 literal occurrences classified; 9/9 operative occurrences linked. U-302 nested functionary roles: 19/19 occurrences classified across 6/52 terms, with all seven functionary routes represented and tested. Implementation head 3f2dc781afb837beecd9dca10f8b78e79c11e4f8 passed full CI [53298290000](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53298290000). U-303 peace officer: 14/14 literal occurrences classified; 10/10 operative uses have typed consumer dispositions; exact-head full CI [53300234866](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53300234866) passed. Documentation-synchronised acceptance for U-301/U-302 remains pending; U-303 implementation acceptance is complete.
+
+**Remaining work is not reducible to one honest percentage.** Accepted mapping/inventory denominators are not semantic acceptance denominators. Outstanding assurance remains: (1) exhaustive A5 per-occurrence consumer/proof/test/reverse-declaration closure across 52 candidate terms and 184 detailed definition units; (2) Stage 1 semantic/version/proof/test acceptance for 720 mapped source units; (3) whole-Act semantic assurance for 93 ActRule rows; (4) global Batch 16A–16F cross-section vacuity, identity, chronology and reverse-traceability review; (5) bounded statutory interpretation and commencement holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 and s 6A; and (6) independent qualified South African legal review. These workstreams overlap and must not be added as if they were disjoint counts.
+
 # Section 1 A5 definition-to-operative-use audit — Act-only pass — 28 December 2026
 
 ## Scope and method
