@@ -689,7 +689,7 @@ private def section4FunctionaryCareGiver
     route := .careGiver
     medicalPractitionerEvidence := none
     healthCarePersonnelEvidence := none
-    socialWorkerQualifies := False
+    socialWorkerEvidence := none
     publicHealthEstablishmentOfficialEvidence := none
     educatorEvidence := none
     careGiverEvidence := some {
