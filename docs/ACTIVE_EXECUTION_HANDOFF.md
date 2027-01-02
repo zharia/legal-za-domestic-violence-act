@@ -1,34 +1,28 @@
-## 2 January 2027 — U-276 close-relationship parent source-unit mapping — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-277 current-court parent source-unit mapping — IMPLEMENTED; VERIFICATION PENDING
 
-The single unnumbered parent `DVA:s1-def:L120:close-relationship` now maps to the five criterion constructors already linked to the five nested statutory units in U-251. Added a one-entry parent inventory, exact parent-to-five-criteria image, equality with the nested-unit image, and extraction of the existing provisional assessment contract. No U-083 interpretation was resolved and no numeric, cumulative or weighting threshold was introduced.
+The current unnumbered parent `DVA:s1-def:L157:court` maps to the existing DVA-only district magistrates-court qualification predicate. The superseded family-court alternative is not reintroduced. Added a one-entry source-unit inventory, canonical ID, exact predicate theorem, active-core import and executable Main inventory output. The three-state source lineage is recorded separately; no commencement interval is assigned and no proclamation content is imported.
 
-Source record: `source/stage1-section1-close-relationship-parent-source-unit-2027-01-02.md`. Implementation commit: `f8e95d0069c7720c183ea58c67edc1a079bb892f`; repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227` changes Main inventory rendering to avoid requiring a `ToString` instance for the role list. Exact-head full CI is pending after this repair.
+Source record: `source/stage1-section1-court-source-unit-2027-01-02.md`. Implementation commit: `7c6469774d386dfd5ad8c271aebd80265134ddad`. Exact-head full CI [53277592573](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277592573) is running; acceptance awaits this and documentation-synchronised CI.
 
-**Quantification:** U-276 adds one parent node under verification. U-275 adds one clerk parent node under verification. The accepted detailed section 1 source-unit tranche baseline remains 139/184 (75.54%) after U-271–U-274. If U-275 and U-276 both pass their exact-head and documentation-synchronised acceptance gates, the count will become 141/184 (76.63%). This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-277 adds one parent node under verification. U-275 and U-276 have passed the corrected code-head build at `9ec396ce75fa4bb92847e92a74f63406031f5227` ([53277430545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277430545)); their documentation-synchronised acceptance is pending. Accepted detailed section 1 coverage remains 139/184 (75.54%) after U-271–U-274; U-275–U-277 would bring it to 142/184 (77.17%) only after all three documentation-synchronised acceptance gates pass. This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-275 clerk-of-the-court parent and included-role mapping — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-276 close-relationship parent source-unit mapping — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+
+The single unnumbered parent `DVA:s1-def:L120:close-relationship` maps to the five criterion constructors already linked to the five nested statutory units in U-251. Added a one-entry parent inventory, exact parent-to-five-criteria image, equality with the nested-unit image, and extraction of the existing provisional assessment contract. No U-083 interpretation was resolved and no numeric, cumulative or weighting threshold was introduced.
+
+Source record: `source/stage1-section1-close-relationship-parent-source-unit-2027-01-02.md`. Implementation commit `f8e95d0069c7720c183ea58c67edc1a079bb892f`; Main inventory repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227`. Corrected exact-head full CI [53277430545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277430545) passed, including executable model inventory. Documentation-synchronised CI pending.
+
+## 2 January 2027 — U-275 clerk-of-the-court parent and included-role mapping — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 The single unnumbered parent `DVA:s1-def:L117:clerk-of-the-court` maps to the existing clerk and assistant-clerk role constructors. Both retain the same opaque appointment condition under the referenced Magistrates' Courts Act s 13. Added one-entry source-unit inventory, exact role image, appointment-condition projection, active-core import and executable Main output.
 
-Source record: `source/stage1-section1-clerk-of-the-court-source-unit-2027-01-02.md`. Implementation commit `eda35e34ddd049f3425b853f5e12e9ea9a203b77` built all Lean modules but its executable inventory step failed because Main attempted to interpolate a list of role constructors without a `ToString` instance. Repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227` prints the two grounded role labels directly. The post-repair exact-head full CI remains pending; do not accept U-275 yet.
+Source record: `source/stage1-section1-clerk-of-the-court-source-unit-2027-01-02.md`. Initial implementation CI [53277238322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277238322) exposed a Main inventory rendering defect after all Lean modules built. Repair commit `9ec396ce75fa4bb92847e92a74f63406031f5227` corrected the output; corrected exact-head full CI [53277430545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277430545) passed, including executable model inventory. Documentation-synchronised CI pending.
 
-**Quantification:** one parent node under verification; accepted baseline remains 139/184 (75.54%).
-
-## 2 January 2027 — U-275 clerk-of-the-court parent and included-role mapping — IMPLEMENTED; VERIFICATION PENDING
-
-The single unnumbered parent `DVA:s1-def:L117:clerk-of-the-court` now maps to the existing `.clerk` and `.assistantClerk` role constructors. Both retain the same opaque appointment condition under the referenced Magistrates' Courts Act s 13. Added a one-entry source-unit inventory, exact-image theorem, appointment-condition projection, active-core import and executable Main inventory output.
-
-Source record: `source/stage1-section1-clerk-of-the-court-source-unit-2027-01-02.md`. Implementation commit: `eda35e34ddd049f3425b853f5e12e9ea9a203b77`. Exact-head full CI [53277238322](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53277238322) is running; do not accept U-275 until it passes and the documentation-synchronised head passes.
-
-**Quantification:** U-275 adds one source-unit node under verification. The accepted detailed section 1 tranche baseline is 139/184 (75.54%) after U-271–U-274; if U-275 passes both acceptance gates, it becomes 140/184 (76.09%). This is not the global A5 per-use consumer acceptance numerator.
-
-## 2 January 2027 — U-274 care-giver parent and two alternative routes — ACCEPTED
+## 2 January 2027 — U-274 care-giver parent and two alternative routes — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 The single unnumbered parent `DVA:s1-def:L111:care-giver` maps to daily-needs responsibility OR substantial contact. Both alternatives retain the shared age-over-18, DVA protected-recipient-class and same-recipient identity gateway. The recipient's nested child/disability/older-person status evidence is bound to the same person.
 
-Source record: `source/stage1-section1-care-giver-source-unit-2027-01-02.md`. Implementation repair commit `9b65cef3ad6b583ce2b5ee046b474453c9becda6` corrected the source-unit projection to preserve both recipient identity joins. Exact-head full CI [53275372955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53275372955) passed every gate, including the complete Lean build and executable model inventory. U-274 is accepted.
-
-**Quantification:** the detailed semantic/source-unit tranche coverage stands at 139/184 (75.54%) following U-271–U-274. This remains distinct from the global A5 consumer closure.
+Source record: `source/stage1-section1-care-giver-source-unit-2027-01-02.md`. Repaired implementation head `9b65cef3ad6b583ce2b5ee046b474453c9becda6` passed exact-head full CI [53275372955](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53275372955), including the complete Lean build and executable model inventory. Documentation-synchronised CI pending.
 
 ## 2 January 2027 — U-273 complainant parent — ACCEPTED
 
