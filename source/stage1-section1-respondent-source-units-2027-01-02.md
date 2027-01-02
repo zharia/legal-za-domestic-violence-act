@@ -31,4 +31,4 @@ No existing respondent/third-party actor predicates or identity joins were chang
 - [x] Exact-image theorem and active-core projection.
 - [x] Executable inventory.
 - [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head CI [53273957156](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53273957156) passed. U-269 accepted.
