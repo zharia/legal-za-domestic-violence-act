@@ -1,3 +1,11 @@
+## 2 January 2027 — U-282 electronic-communication parent and open representation inventory — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L281:electronic-communication` maps to the existing 13-entry explicit/open representation inventory. The “in any form” and “includes without limitation” wording remains open-textured; the list is not treated as exhaustive. The information-representation condition and same disclosed-communication identity are preserved.
+
+Source record: `source/stage1-section1-electronic-communication-source-unit-2027-01-02.md`. Implementation commit: `97b21b4b6a3b3a4c5d3efec5a74bb22b9530a50d`. Exact-head full CI pending.
+
+**Quantification:** U-282 adds one parent node under verification. Accepted detailed section 1 coverage remains 146/184 (79.35%) after U-271–U-281; if U-282 passes both acceptance gates, it will become 147/184 (79.89%). This is not the global A5 per-use consumer acceptance numerator.
+
 ## 2 January 2027 — U-281 elder-abuse parent and opaque cross-reference — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L278:elder-abuse` maps to the existing one-route opaque Older Persons Act cross-reference. The DVA's same respondent/actor, older-person-subject/complainant and domestic-relationship identity conditions are preserved. No external Older Persons Act definition is imported.
