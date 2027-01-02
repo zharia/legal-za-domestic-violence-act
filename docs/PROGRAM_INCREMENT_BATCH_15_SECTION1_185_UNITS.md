@@ -1,3 +1,23 @@
+## 2 January 2027 — U-290 remaining contextual and unnumbered source units — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+
+The final eleven non-component section 1 source nodes are mapped: s 1(1) context qualifier, prescribed, protection order and its s 6 interim exclusion, related person, residence and its two internal units, sheriff, social worker and “this Act”. Exact-head implementation CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed all stages; project-wide documentation-synchronised CI pending. Source: `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`.
+
+## 2 January 2027 — U-289 institutional/professional definitions — ACCEPTED
+
+Eight definition parents and the two cumulative public-health-official children are mapped in `DVAActOnly/InstitutionalDefinitionSourceUnits.lean`. Implementation CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) and documentation-synchronised CI [53283422903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283422903) passed. Source: `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`.
+
+## 2 January 2027 — U-288 capture definition — ACCEPTED
+
+The capture parent and two conjunctive children (directive manner AND format) are mapped; the shared repository/directive qualifier remains common. Implementation CI [53282611492](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282611492) and documentation-synchronised CI [53282951136](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282951136) passed. Source: `source/stage1-section1-capture-source-units-2027-01-02.md`.
+
+## 2 January 2027 — U-287 emergency monetary relief — ACCEPTED
+
+The definition parent, two alternative limbs and seven nested compensation subparagraphs are mapped to ten source nodes. Implementation CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) and documentation-synchronised CI [53282428082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282428082) passed. Source: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`.
+
+**Detailed tranche quantification:** U-287–U-289 add 23 accepted nodes, taking the 184-node detailed source-unit worklist to 173/184 (94.02%). U-290 adds the final eleven nodes; its implementation CI passed and its final documentation-synchronised gate remains pending. This 184-node detailed tranche is distinct from Batch 15's already accepted 185/185 structural source-to-model matrix and from the 52-term A5 exhaustive per-use consumer audit.
+
+---
+
 ## 2 January 2027 — U-271 weapon parent and two alternatives — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
 Two paragraph units map to seven weapon classes: six opaque Firearms Control Act classes in (a), and the residual-object class in (b), which excludes (a) and retains the grievous-bodily-harm OR dangerous-wound threshold. Implementation CI [53274227702](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53274227702) passed; documentation CI pending. Three nodes added; accepted coverage 133/184 (72.28%).
