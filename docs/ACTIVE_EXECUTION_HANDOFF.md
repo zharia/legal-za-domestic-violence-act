@@ -1,8 +1,16 @@
-## 2 January 2027 — U-289 institutional and professional definition source-unit batch — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-290 remaining contextual and unnumbered definition source units — IMPLEMENTED; VERIFICATION PENDING
+
+The remaining eleven nodes are mapped: the s 1(1) interpretive lead-in; prescribed; protection order and its s 6-specific interim exclusion; related person; residence, its inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. External appointment/registration qualifications and regulation content remain opaque.
+
+Source record: `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`. Implementation head: `65a2425b3d1b5397468516cca487d5b54c877b5d`; source-record commit: `0a4b16d98e2ffa03207f821bf4f45d9ddebc3ae8`. Exact-head full CI is pending.
+
+**Quantification:** U-290 maps eleven candidate source nodes. Accepted detailed section 1 source-unit coverage is 173/184 (94.02%) after U-287–U-289; if U-290 passes both acceptance gates, it will become 184/184 (100%). This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-289 institutional and professional definition source-unit batch — ACCEPTED
 
 Eight unnumbered definition parents and the two cumulative children of the public-health-establishment-official definition are mapped: educator, health care personnel, integrated electronic repository, medical practitioner, SAPS member, Minister, public-health-establishment official (parent plus employment and designation children), and peace officer. Existing external qualification predicates remain opaque.
 
-Source record: `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`. Implementation commit: `a36777c5e2e22fb2c318b09fcd21e260424854d2`; exact-head full CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) passed all stages, including executable model inventory. Source-record commit: `c3df109ae9cc130f2b6e4948d70bc16c3f40296d`; documentation-synchronised CI remains pending.
+Source record: `source/stage1-section1-institutional-professional-definition-source-units-2027-01-02.md`. Implementation commit: `a36777c5e2e22fb2c318b09fcd21e260424854d2`; exact-head full CI [53283156031](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283156031) and documentation-synchronised exact-head full CI [53283422903](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283422903) passed, including executable model inventory. U-289 is accepted.
 
 **Quantification:** U-289 maps ten candidate source-unit nodes. Accepted detailed section 1 source-unit coverage is 163/184 (88.59%) after U-287 and U-288; if U-289 passes both acceptance gates, it will become 173/184 (94.02%). This is not the global A5 per-use consumer acceptance numerator.
 
