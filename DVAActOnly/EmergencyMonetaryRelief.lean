@@ -144,20 +144,20 @@ theorem dva_s1_emergency_maintenance_child_beneficiary_requires_under_18
     (h : DVASection1EmergencyMaintenanceQualifies f)
     (hChildClass : f.beneficiaryKind = .child) :
     ∃ ageInYears,
-      f.beneficiaryEvidence = .child ageInYears ∧ ageInYears < 18 := by
-  cases hEvidence : f.beneficiaryEvidence with
+      f.beneficiaryEvidence.statusEvidence = .child ageInYears ∧ ageInYears < 18 := by
+  cases hEvidence : f.beneficiaryEvidence.statusEvidence with
   | child ageInYears =>
-      refine ⟨ageInYears, rfl, ?_⟩
-      simpa [DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies, hEvidence] using h.1.2
+      refine ⟨ageInYears, hEvidence, ?_⟩
+      simpa [DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies, hEvidence] using h.1.1.2
   | personWithDisability facts =>
       have hImpossible : False := by
-        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
-          hChildClass, hEvidence] using h.1.1
+        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+          hChildClass, hEvidence] using h.1.1.1
       exact False.elim hImpossible
   | olderPerson qualification =>
       have hImpossible : False := by
-        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,DVASection1EmergencyMaintenanceBeneficiaryEvidenceLinked,
-          hChildClass, hEvidence] using h.1.1
+        simpa [DVASection1EmergencyMaintenanceBeneficiaryClassMatches,
+          hChildClass, hEvidence] using h.1.1.1
       exact False.elim hImpossible
 
 example : DVASection1EmergencyMonetaryReliefQualifies
