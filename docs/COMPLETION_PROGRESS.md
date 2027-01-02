@@ -1,3 +1,9 @@
+## 2 January 2027 — U-297 all seven functionary routes through s 18B(3) — IMPLEMENTED; CI PENDING
+
+Added positive end-to-end s 18B(3) consumer regressions for the five remaining DVA functionary routes: medical practitioner, social worker, public-health-establishment official, care giver and s 2A(1)-designated person. Existing health-care-personnel and U-293 educator consumer tests complete the seven-route positive matrix. The “any other person” route remains separate; external qualifications/directive designations remain opaque.
+
+Source: `source/dva-section1-functionary-seven-route-s18b-consumer-2027-01-02.md`. Exact-head full CI pending; do not accept until executable model inventory passes.
+
 ## 2 January 2027 — current accepted state after U-292 to U-295
 
 **Latest implementation/repair head:** `ad3a661665543c206e50ba93875432bdb2239330`. Exact-head full CI [53296127462](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53296127462) passed all stages, including DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain/Lake resolution, full 406-target Lean build and executable model inventory.

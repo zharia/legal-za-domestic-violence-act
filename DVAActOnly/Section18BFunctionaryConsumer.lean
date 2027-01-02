@@ -218,4 +218,124 @@ example : ¬ DVASection18BFunctionaryFailureLinked
     DVASection1EducatorInstitutionQualifies, s18bEducatorFunctionaryFailure,
     s18bEducatorFunctionaryEvidence]
 
+private def s18bFunctionaryFailureFor
+    (evidence : DVASection1FunctionaryDetailedEvidence) :
+    DVASection18BFunctionaryFailureLinkFacts :=
+  { failureFacts := {
+      personIdentity := evidence.personIdentity
+      failedToComplyWithAnyDirective := True
+      disciplinaryStepsAgainstPersonIdentity := evidence.personIdentity
+      adequateDisciplinaryStepsTaken := True }
+    actorClass := .functionary
+    functionaryEvidence := some evidence }
+
+private def s18bMedicalPractitionerEvidence : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 401
+    route := .medicalPractitioner
+    medicalPractitionerEvidence := some {
+      personIdentity := 401
+      registeredAsMedicalPractitionerUnderReferencedAct := True }
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := none
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := none
+    careGiverEvidence := none
+    section2A1Designation := none }
+
+example : DVASection18BFunctionaryFailureLinked
+    (s18bFunctionaryFailureFor s18bMedicalPractitionerEvidence) := by
+  simp [DVASection18BFunctionaryFailureLinked,DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
+    s18bFunctionaryFailureFor,s18bMedicalPractitionerEvidence]
+
+private def s18bSocialWorkerEvidence : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 402
+    route := .socialWorker
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := some {
+      personIdentity := 402
+      qualifiesUnderReferencedDefinition := True }
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := none
+    careGiverEvidence := none
+    section2A1Designation := none }
+
+example : DVASection18BFunctionaryFailureLinked
+    (s18bFunctionaryFailureFor s18bSocialWorkerEvidence) := by
+  simp [DVASection18BFunctionaryFailureLinked,DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
+    s18bFunctionaryFailureFor,s18bSocialWorkerEvidence]
+
+private def s18bPublicHealthOfficialEvidence : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 403
+    route := .publicHealthEstablishmentOfficial
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := none
+    publicHealthEstablishmentOfficialEvidence := some {
+      personIdentity := 403
+      employedByPublicHealthEstablishmentUnderReferencedDefinition := True
+      belongsToCategoryOrClassDesignatedByDirectorGeneralHealthAsFunctionaryUnderDVASection18BDirective := True }
+    educatorEvidence := none
+    careGiverEvidence := none
+    section2A1Designation := none }
+
+example : DVASection18BFunctionaryFailureLinked
+    (s18bFunctionaryFailureFor s18bPublicHealthOfficialEvidence) := by
+  simp [DVASection18BFunctionaryFailureLinked,DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies,
+    DVASection1PublicHealthEstablishmentOfficialQualifies,
+    s18bFunctionaryFailureFor,s18bPublicHealthOfficialEvidence]
+
+private def s18bCareGiverEvidence : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 404
+    route := .careGiver
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := none
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := none
+    careGiverEvidence := some {
+      personIdentity := 404
+      personAgeInYears := 30
+      careRecipientIdentity := 405
+      careRecipientFacts := {
+        personIdentity := 405
+        statusEvidence := { personIdentity := 405, statusEvidence := .child 12 } }
+      takesResponsibilityForMeetingDailyNeeds := True
+      isInSubstantialContact := False }
+    section2A1Designation := none }
+
+example : DVASection18BFunctionaryFailureLinked
+    (s18bFunctionaryFailureFor s18bCareGiverEvidence) := by
+  simp [DVASection18BFunctionaryFailureLinked,DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies,DVASection1CareGiverQualifies,
+    DVASection1CareRecipientQualifies,DVASection1ProtectedPersonFactsQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child,
+    s18bFunctionaryFailureFor,s18bCareGiverEvidence]
+
+private def s18bSection2A1DesignatedEvidence : DVASection1FunctionaryDetailedEvidence :=
+  { personIdentity := 406
+    route := .additionalPersonDesignatedUnderSection2A1
+    medicalPractitionerEvidence := none
+    healthCarePersonnelEvidence := none
+    socialWorkerEvidence := none
+    publicHealthEstablishmentOfficialEvidence := none
+    educatorEvidence := none
+    careGiverEvidence := none
+    section2A1Designation := some {
+      designatedPersonIdentity := 406
+      ministerDesignatesPersonOrCategory := True
+      designationRoute := .personBelongingToClassOrCategory
+      personBelongsToDesignatedClassOrCategory := True
+      personEmployedByEntityWithinDesignatedClassOrCategory := False
+      designationPublishedByNoticeInGazette := True } }
+
+example : DVASection18BFunctionaryFailureLinked
+    (s18bFunctionaryFailureFor s18bSection2A1DesignatedEvidence) := by
+  simp [DVASection18BFunctionaryFailureLinked,DVASection18BSubsection3Compliant,
+    DVASection1FunctionaryDetailedQualifies,DVASection2A1DesignationValid,
+    s18bFunctionaryFailureFor,s18bSection2A1DesignatedEvidence]
+
 end DomesticViolenceAct
