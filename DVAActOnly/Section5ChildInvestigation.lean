@@ -140,13 +140,20 @@ theorem dva_s5_1a_b_designated_social_worker_route_requires_DVA_child
     DVASection1Child f.childAgeInYears :=
   h.2.2.2.2.1
 
+theorem dva_s5_1a_b_designated_social_worker_DVA_registration_is_same_person
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    f.dvaSocialWorkerEvidence.personIdentity = f.designatedSocialWorkerIdentity :=
+  h.2.2.2.2.2.2.2.2.1
+
 theorem dva_s5_1a_b_requires_qualified_DVA_court
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
     (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
     DVASection1CourtQualifies f.applicationCourtFacts ∧
       f.applicationCourtIdentity = f.applicationCourtFacts.courtIdentity := by
   rcases h with ⟨hApplication,hCircumstances,hSameCourt,hSameChild,
-    hChild,hAffected,hNeed,hWorker,hCaused,hDvaCourt,hCourtIdentity⟩
+    hChild,hAffected,hNeed,hDvaSocialWorker,hSameDvaWorker,hSameS47Worker,
+    hS47Qualification,hCaused,hDvaCourt,hCourtIdentity⟩
   exact ⟨hDvaCourt,hCourtIdentity⟩
 
 theorem dva_s5_1a_b_binds_same_child_and_court
