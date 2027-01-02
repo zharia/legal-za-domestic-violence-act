@@ -340,4 +340,67 @@ example : ¬ DVASection11CourtPublicationDirectionCompliant
     s11AnonymousBonaFideReport,s11CourtFacts,
     DVASection1CourtQualifies,]
 
+
+/-- With no s 11(2)(b) direction, the court-qualification and
+interests-of-justice conditions are not imposed on an otherwise lawful
+publication. The independent identity restriction remains operative. -/
+theorem dva_s11_no_direction_does_not_require_qualified_court :
+    DVASection11PublicationCompliant
+      { identityFacts :=
+          { publicationOccurs := True
+            informationMightDirectlyRevealPartyIdentity := False
+            informationMightIndirectlyRevealPartyIdentity := False }
+        directionFacts :=
+          { informationRelatesToDVAProceedings := True
+            courtFacts := s11NonQualifyingCourtFacts
+            courtDirectedNoPublication := False
+            courtSatisfiedInterestsOfJustice := False
+            publicationOccurs := True
+            bonaFideLawReport := False
+            lawReportMentionsPartyNames := False
+            lawReportRevealsPartyIdentities := False
+            lawReportRevealsWitnessIdentities := False } } := by
+  simp [DVASection11PublicationCompliant,
+    DVASection11IdentityPublicationCompliant,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,
+    s11NonQualifyingCourtFacts,DVASection1CourtQualifies]
+
+/-- The identity-publication prohibition is conditional on publication:
+potentially identifying information that is not published does not itself
+breach s 11(2)(a). -/
+theorem dva_s11_no_publication_does_not_trigger_identity_prohibition :
+    DVASection11IdentityPublicationCompliant
+      { publicationOccurs := False
+        informationMightDirectlyRevealPartyIdentity := True
+        informationMightIndirectlyRevealPartyIdentity := True } := by
+  simp [DVASection11IdentityPublicationCompliant]
+
+/-- The s 11(2)(a) identity prohibition remains independent of whether a
+court has issued a discretionary s 11(2)(b) direction. -/
+theorem dva_s11_identity_prohibition_applies_without_court_direction :
+    ¬ DVASection11PublicationCompliant
+      { identityFacts :=
+          { publicationOccurs := True
+            informationMightDirectlyRevealPartyIdentity := True
+            informationMightIndirectlyRevealPartyIdentity := False }
+        directionFacts :=
+          { informationRelatesToDVAProceedings := False
+            courtFacts := s11NonQualifyingCourtFacts
+            courtDirectedNoPublication := False
+            courtSatisfiedInterestsOfJustice := False
+            publicationOccurs := True
+            bonaFideLawReport := False
+            lawReportMentionsPartyNames := False
+            lawReportRevealsPartyIdentities := False
+            lawReportRevealsWitnessIdentities := False } } := by
+  simp [DVASection11PublicationCompliant,
+    DVASection11IdentityPublicationCompliant,
+    DVASection11CourtPublicationDirectionCompliant,
+    DVASection11PublicationDirectionApplies,
+    DVASection11LawReportException,
+    s11NonQualifyingCourtFacts,DVASection1CourtQualifies]
+
+
 end DomesticViolenceAct
