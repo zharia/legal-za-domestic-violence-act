@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-315 — related person abuse
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION REPAIRED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53305993210](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53305993210) passed at `f31d32472b53757e587595275f35c4218c815b4e`, including executable model inventory.  
 **Scope:** Five detailed source units: one definition parent and four paragraph routes.
 
 ## Source-unit scope
@@ -51,7 +51,7 @@ The current section 1 definition derives from Act 14 of 2021, s 2. Commencement 
 - [x] Shared complainant-harm condition retained.
 - [x] Actor/respondent and complainant/related-person identity joins tested.
 - [x] Complementary positive and route-specific negative regressions added.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53305993210.
+- [x] Documentation-synchronised exact-head full CI — CI 53305993210.
 
-**Accounting rule:** U-315's five nodes are not added to the accepted 184-node semantic or 720-unit evidence numerators until exact-head and documentation-synchronised full CI pass. This does not close global A5 per-occurrence assurance, Batch 16A–16F, U-083 or other legal/source holds, or independent legal review.
+**Acceptance:** U-315's five nodes are accepted at documentation-synchronised head `f31d3247`: section 1 detailed semantic evidence 131/184; whole-Act unit-level evidence 667/720. These are evidence-accounting measures, not legal-completeness percentages. This does not close global A5 per-occurrence assurance, Batch 16A–16F, U-083 or other legal/source holds, or independent legal review.
