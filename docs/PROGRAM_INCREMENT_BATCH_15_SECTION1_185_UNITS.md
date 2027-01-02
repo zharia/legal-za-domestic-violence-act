@@ -1,18 +1,18 @@
-## 2 January 2027 — U-252 coercive-behaviour parent source-unit reconciliation — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-252 coercive-behaviour parent source-unit reconciliation — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
 
 The section 1 source unit `DVA:s1-def:L135:coercive-behaviour` is now explicitly identified in the active module and executable inventory. The existing DVA-only model preserves the two direction-specific routes, common compulsion/force condition and route-matched lawful-right condition. The active core exposes the two-route inventory and the no-invented-actor boundary. The form is consumed through the domestic-violence umbrella and typed complainant/respondent links in the s 4 allegation, s 5 interim-order and s 6 capture/final-order routes; a textual search miss outside s 1 is not treated as absence of typed use.
 
-The definition itself does not identify an actor; no actor field is added. Respondent/third-party attribution remains at the separate respondent-evidence-link layer. The lawful-right condition and Act 14/2021 commencement remain opaque/unresolved. Source record: `source/stage1-section1-coercive-behaviour-source-unit-2027-01-02.md`. Implementation commits: `a4411a7a`, `5b78068b`. Exact-head full CI pending.
+The definition itself does not identify an actor; no actor field is added. Respondent/third-party attribution remains at the separate respondent-evidence-link layer. The lawful-right condition and Act 14/2021 commencement remain opaque/unresolved. Source record: `source/stage1-section1-coercive-behaviour-source-unit-2027-01-02.md`. Implementation commits: `a4411a7a`, `5b78068b`. Exact-head full CI [53251707125](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251707125) passed at implementation/source head `f4197725643684ea169bcf3c6432729e39e6bc81`, including executable model inventory. Documentation-synchronised exact-head CI remains required before U-252 is accepted.
 
-## 2 January 2027 — U-251 five close-relationship child source-unit mappings — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
+## 2 January 2027 — U-251 five close-relationship child source-unit mappings — ACCEPTED
 
 The five nested source units under the section 1 “close relationship” definition are now mapped separately and bijectively to the five criterion constructors in `DVAActOnly/Relationships.lean`: paragraph (a) trust, (b) dependence/commitment, (c) length, (d) frequency and (e) intimacy. Paragraph (b) remains one criterion/source unit; no cumulative or alternative legal threshold is inferred.
 
 Added forward and reverse source-unit mappings, two round-trip theorems, an exact five-unit inventory proof, active-core projection `act_only_core_s1_close_relationship_source_units_map_bijectively_to_criteria`, and executable Main inventory output listing all five canonical IDs. The existing assessment semantics remain unchanged; U-083's interpretation of “with regard to” and the terminal “or” remains open.
 
-Source record: `source/stage1-section1-close-relationship-child-units-2027-01-02.md`. Implementation commits: `d53903da`, `7cd40aaf`, `5fb8bf14`. Exact-head full CI [53251314523](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251314523) passed at implementation/source head `a059d3f25b5825f5c00a2f715dbce318ef288a26`, including the complete Lean build and executable model inventory. Documentation-synchronised exact-head CI remains required before U-251 is accepted.
+Source record: `source/stage1-section1-close-relationship-child-units-2027-01-02.md`. Implementation commits: `d53903da`, `7cd40aaf`, `5fb8bf14`. Exact-head full CI [53251314523](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251314523) passed at implementation/source head `a059d3f25b5825f5c00a2f715dbce318ef288a26`; documentation-synchronised head `e1dc7118696c24d7da702d18f16be3c21a46806c` passed [53251585249](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53251585249), including executable model inventory. U-251 is accepted.
 
-**Quantification:** the two earlier semantic tranches cover 8/184 definition-unit nodes (4.35%). U-251 adds five child units; if accepted, these three tranches will cover 13/184 (7.07%). This is not the global A5 accepted numerator; 171/184 nodes remain outside these three detailed tranches.
+**Quantification:** the two earlier semantic tranches cover 8/184 definition-unit nodes (4.35%). U-251 adds five child units; the three accepted detailed semantic tranches now cover 13/184 (7.07%), with 171/184 nodes outside these tranches. This is not the global A5 accepted numerator.
 
 # Program Increment — Batch 15: Section 1 185-unit model/reverse-traceability closure
 
