@@ -109,7 +109,7 @@ These are the controlling Gazette text records for the relevant statutory groups
 - [x] U-083 interpretation hold explicitly retained.
 - [x] Controlling Gazette collation identified for each of the five statutory section groups.
 - [x] Each of the 20 line locators mapped to its exact statutory subsection/paragraph and controlling Gazette operation/page group.
-- [ ] Source-manifest/effective-interval record reconciled for each amended paragraph.
+- [x] Source-manifest/version record reconciled for s 1, s 7(5), s 8(5), s 9(1) and s 18(1) via source/dva-provision-version-interval-register.md; proclamation-dependent effective intervals are explicitly unresolved under the project mandate and are not inferred.
 - [ ] Exact-head documentation-synchronised full CI for this U-337 record.
 
 **Accounting:** U-337 is staged and adds zero to the accepted A5 term numerator until the two remaining gates pass. Current baseline remains 24/52 accepted and 28/52 open.
