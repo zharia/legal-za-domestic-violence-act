@@ -1,10 +1,10 @@
-## 2 January 2027 — U-290 remaining contextual and unnumbered definition source units — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-290 remaining contextual and unnumbered definition source units — ACCEPTED
 
 The remaining eleven nodes are mapped: the s 1(1) interpretive lead-in; prescribed; protection order and its s 6-specific interim exclusion; related person; residence, its inclusive examples and natural-person-use condition; sheriff; social worker; and “this Act”. External appointment/registration qualifications and regulation content remain opaque.
 
-Source record: `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`. Implementation head: `65a2425b3d1b5397468516cca487d5b54c877b5d`; exact-head full CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed all stages, including executable model inventory. Source-record commit: `0a4b16d98e2ffa03207f821bf4f45d9ddebc3ae8`; final documentation-synchronised CI remains pending.
+Source record: `source/stage1-section1-remaining-contextual-definition-source-units-2027-01-02.md`. Implementation head: `65a2425b3d1b5397468516cca487d5b54c877b5d`; implementation exact-head full CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) and documentation-synchronised exact-head full CI [53284042983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53284042983) passed, including executable model inventory. U-290 is accepted.
 
-**Quantification:** U-290 maps eleven candidate source nodes. Accepted detailed section 1 source-unit coverage is 173/184 (94.02%) after U-287–U-289; if U-290 passes both acceptance gates, it will become 184/184 (100%). This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-290 maps eleven candidate source nodes. U-290 is accepted. Detailed section 1 source-unit coverage is now 184/184 (100%). This closes the 184-node detailed source-unit tranche, not the global A5 per-use consumer audit. This is not the global A5 per-use consumer acceptance numerator.
 
 ## 2 January 2027 — U-287 emergency-monetary-relief parent and nested children — ACCEPTED
 
