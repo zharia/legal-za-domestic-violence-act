@@ -1,20 +1,24 @@
-## U-264 spiritual-abuse parent and three paragraph units — implementation under verification
+## U-264 spiritual-abuse parent and three paragraph units — implementation accepted; documentation CI pending
 
-## 2 January 2027 — U-264 spiritual-abuse parent and three paragraph units — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-264 spiritual-abuse parent and three paragraph units — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
 
-The parent maps three paragraph units to advocacy/incitement, prevention of constitutional freedom and manipulation of beliefs. Six freedom interests remain internal to paragraph (b), not separate source units. Source: `source/stage1-section1-spiritual-abuse-source-units-2027-01-02.md`. Implementation commit `7e7ac557dea63036188a005fd4425c3a342f3a79`; exact-head CI pending.
+The parent maps three paragraph units to advocacy/incitement, prevention of constitutional freedom and manipulation of beliefs. Six freedom interests remain internal to paragraph (b), not separate source units. Source: `source/stage1-section1-spiritual-abuse-source-units-2027-01-02.md`. Implementation CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524) passed; documentation-synchronised CI pending. Four nodes added; accepted coverage remains 84/184 (45.65%).
 
-## 2 January 2027 — U-263 related-person-abuse parent and four routes — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-263 related-person-abuse parent and four routes — ACCEPTED
 
-The parent maps four paragraph units to four route kinds, preserving threat versus completed act, violence/property disjunctions and actor/target identity conditions. Source: `source/stage1-section1-related-person-abuse-source-units-2027-01-02.md`. Implementation CI [53272508898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272508898) passed; documentation-synchronised CI pending.
+Four paragraph units map to four distinct route kinds. Threat versus completed act, violence/property disjunctions and actor/target identity conditions remain distinct. Implementation CI [53272508898](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272508898) and documentation/source CI [53272610586](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272610586) passed. Accepted coverage: 84/184 (45.65%).
 
 ## 2 January 2027 — U-262 emotional-abuse parent and eight illustrations — ACCEPTED
 
-Eight paragraph units map to eight optional illustration kinds. The six general conduct descriptors remain separate and no illustration is mandatory. Corrected implementation CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation/source CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672) passed. Coverage: 79/184 (42.93%).
+Eight paragraph units map to eight optional illustration kinds; six general conduct descriptors remain separate. Corrected implementation CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) and documentation/source CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672) passed. Accepted coverage: 79/184 (42.93%).
 
 ## 2 January 2027 — U-261 physical-abuse parent and nested substance units — ACCEPTED
 
-Four paragraphs map to nine mechanisms; three nested paragraph-(c) units map to three substance classes. CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed. Coverage: 70/184 (38.04%).
+Four paragraphs map to nine mechanisms; three nested paragraph-(c) units map to three substance classes. CI [53271888949](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271888949) and [53272079545](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272079545) passed. Accepted coverage: 70/184 (38.04%).
+
+## U-260 economic-abuse parent and nested coercion targets — accepted
+
+Four numbered routes and two nested coercion targets are mapped; the open-ended “includes” route is not a fifth paragraph. CI [53271702259](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271702259) and [53271793139](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53271793139) passed.
 
 ## U-260 economic-abuse parent and nested coercion targets — accepted
 
