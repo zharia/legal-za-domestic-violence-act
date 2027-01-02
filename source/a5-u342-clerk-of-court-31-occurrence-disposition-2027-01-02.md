@@ -81,3 +81,8 @@ The DVA-only source restriction leaves both the original Act and Act 14/2021 s 2
 ## 6. Resume point
 
 After exact-head CI passes, reconcile the source/version status against the current Act baseline without using proclamation contents. Keep the appointment qualification opaque. Do not mistake the role-list proof for verification that any actual person is appointed under the external provision.
+
+
+## U-365 — paragraph and role reconciliation — 2 January 2027
+
+U-365 maps all 31 U-342 occurrences to exact DVA subsection/paragraph families and distinguishes office definition, actor, recipient, service-agent alternative and directive-subject roles. It reuses the existing B1 source collations; it does not resolve the external Magistrates' Courts Act s 13 appointment qualification or the Act 14/2021 s 2 effective interval. A5 remains **47/52 accepted; 5/52 open**.

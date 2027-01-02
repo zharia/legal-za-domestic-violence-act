@@ -1,5 +1,11 @@
 
 
+## U-365 — clerk paragraph/role reconciliation — 2 January 2027
+
+U-365 maps all 31 U-342 occurrences to exact DVA subsection/paragraph families and distinguishes office definition, actor, recipient, service-agent alternative and directive-subject roles. Existing B1 source collations are reused. The external Magistrates' Courts Act s 13 appointment qualification and Act 14/2021 s 2 effective interval remain open; A5 remains **47/52 accepted; 5/52 open**.
+
+
+
 ## U-364 — child paragraph-level source reconciliation — 2 January 2027
 
 U-364 maps the U-341 locator groups to exact statutory paragraphs and existing B1 Gazette collation records, preserving the distinction between the singular-substring and plural-form search classes. The Preamble, s 1 definition parents, ss 2A–2B, ss 4–5, s 7(5)(c)/7(6), s 18B(2) and s 19(1)(c) are explicitly classified. It does not claim new Gazette image review or establish the Act 14/2021 s 2 effective interval. A5 remains **47/52 accepted; 5/52 open**.
