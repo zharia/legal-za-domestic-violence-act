@@ -11,6 +11,9 @@ namespace DomesticViolenceAct
 /-!
 # DVA section 1(1): functionary
 
+Source-unit IDs: `DVA:s1-def:L354:functionary`,
+`DVA:s-1:L356:a`, and `DVA:s-1:L359:b`.
+
 This is the DVA's seven-route definition. External professional or
 institutional classifications remain opaque predicates. The DVA's own
 educator definition and section 2A(1) designation route are reused directly.
