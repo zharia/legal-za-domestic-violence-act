@@ -7,12 +7,12 @@
 ## Quantified position
 
 - Candidate term inventory: **52/52**.
-- Terms with a bounded, accepted per-occurrence disposition: **29/52**.
+- Terms with a bounded, accepted per-occurrence disposition: **30/52**.
 - Terms still requiring complete per-occurrence disposition: **22/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **837 raw singular exact-string hits** across these 22 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 29 terms
+## Accepted per-occurrence disposition baseline — 30 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -37,7 +37,7 @@ Further accepted per-occurrence dispositions:
 - Disability — U-346 maps all eight occurrences to the s 1 definition, s 1 care-giver, s 2A, s 2B, s 7(4), s 18B(2)(a)–(b) and s 19(1)(c) consumers; the s 2B protected-person union's disability branch is explicitly traced.
 
 
-**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 29/52 accepted numerator until that hold is resolved.\n\n**Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
+**Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term is excluded from the 30/52 accepted numerator until that hold is resolved.\n\n**Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
 
 ## Remaining term-level closure queue
 
