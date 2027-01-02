@@ -44,7 +44,11 @@ Sheriff appointment and social-worker registration qualifications remain externa
 - [x] Prescribed and “this Act” external-reference boundaries preserved.
 - [x] Active-core import and executable inventory output added.
 - [x] Exact-head full CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) passed, including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Documentation-synchronised exact-head full CI [53284042983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53284042983) passed.
+
+## Acceptance status
+
+U-290 is accepted. Implementation exact-head full CI [53283612137](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53283612137) and documentation-synchronised exact-head full CI [53284042983](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53284042983) passed, including executable model inventory. The detailed 184-node section 1 source-unit tranche is now 184/184 (100%).
 
 ## Boundary
 
