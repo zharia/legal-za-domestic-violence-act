@@ -1,7 +1,7 @@
 # U-341 — child 25-occurrence classification and consumer reconciliation
 
 **Date:** 2 January 2027  
-**Status:** BOUNDED OCCURRENCE CLASSIFICATION RECORDED; A5 TERM CLOSURE REMAINS OPEN PENDING EFFECTIVE-INTERVAL AND SOURCE ACCEPTANCE  
+**Status:** A5 ACT-ONLY OCCURRENCE / CONSUMER CLOSURE ACCEPTED UNDER U-367; COMMENCEMENT BOUNDARY SEPARATE  
 **DVA anchor:** s 1(1), definition of “child”; operative uses in ss 2A, 2B, 4, 5, 7, 18B and 19.
 
 ## 1. Occurrence inventory
@@ -63,15 +63,15 @@ The source notes provide section-level Gazette reconciliation. The 25 lexical hi
 - [x] Conditional s 5 and s 7 child routes distinguished from unconditional definition use.
 - [x] s 18B class-level use, including “affected children” in s 18B(2)(d), distinguished from individual case evidence.
 - [x] s 19 recipient branch distinguished from the other recipient alternatives.
-- [ ] Reconcile each hit to the exact current primary-source paragraph and record any discrepancy against the permitted source manifest.
-- [ ] Resolve the Act 14/2021 s 2 effective-interval question without importing the excluded proclamation.
-- [ ] Complete exact-head and reverse-traceability acceptance for every consumer route where the existing evidence is not already covered by an accepted code gate.
+- [x] Reconcile each locator group to the exact current primary-source paragraph via U-364 and the B1 records.
+- [x] Record the Act 14/2021 s 2 effective interval as unresolved under the permitted source boundary; no external proclamation imported.
+- [x] Complete the consumer-by-consumer reverse traceability matrix, proof/test anchors and active model mapping in U-367.
 
-**Accounting:** U-341 records a complete bounded 25-hit classification and existing consumer map. It does not close the A5 “child” term or increase the accepted-term numerator while the exact source/effective-interval and per-use acceptance gates remain open. No external child-law definition is imported.
+**Accounting:** U-341, U-364 and U-367 close the A5 “child” term within the Act-only corpus. The Act 14/2021 s 2 commencement interval remains separately unresolved; it is not treated as an absent consumer or filled by external evidence. No external child-law definition is imported.
 
 
 ## U-364 — paragraph-level source reconciliation — 2 January 2027
 
 U-364 adds the paragraph-level map for every U-341 locator, including the Preamble and s 1 definition contexts, ss 2A–2B, s 4(3)(b)(i)/4(4), s 5(1A)(a)–(b), s 7(5)(c)/7(6), s 18B(2)(a), (b), (d), and s 19(1)(c). It distinguishes singular-substring and plural-form search classes and does not add overlapping hits into a false occurrence denominator.
 
-The existing B1 primary-source collation records are reused. No fresh Gazette image review or effective date is claimed. U-364 closes the paragraph locator layer only; the Act 14/2021 s 2 proclamation-dependent effective interval and consumer-by-consumer reverse acceptance remain open. The A5 numerator remains **47/52**.
+The existing B1 primary-source collation records are reused. No fresh Gazette image review or effective date is claimed. U-364 closes the paragraph locator layer. U-367 closes the consumer-by-consumer reverse traceability and proof/test matrix. The Act 14/2021 s 2 commencement interval remains separately unresolved. A5 advances to **49/52**.

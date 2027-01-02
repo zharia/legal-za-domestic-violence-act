@@ -4,7 +4,7 @@ U-366 completes the statutory source-use-site to consumer bijection for capture.
 
 **Capture/U-082 is accepted within the binding Act-only scope.** Actual repository establishment, directive publication/content and external operational availability are not acceptance requirements. The DVA's s 6A reference remains represented; its commencement boundary is unresolved and no date is inferred.
 
-The accepted numerator is now **48/52**, with **4/52 open**: child, clerk of the court, close relationship and harassment. The four remaining terms have 72 raw secondary-index hits; that is a discovery count, not a legal denominator.
+The accepted numerator is now **49/52**, with **4/52 open**: child, clerk of the court, close relationship and harassment. The three remaining terms have 47 raw secondary-index hits; that is a discovery count, not a legal denominator.
 
 # A5 U-335 — remaining 5-term per-occurrence closure register
 
@@ -16,7 +16,7 @@ The accepted numerator is now **48/52**, with **4/52 open**: child, clerk of the
 
 - Candidate term inventory: **52/52**.
 - Terms with a bounded, accepted per-occurrence disposition: **48/52**.
-- Terms still requiring complete per-occurrence disposition: **4/52**.
+- Terms still requiring complete per-occurrence disposition: **3/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
 - The secondary consolidated-text occurrence index records **72 raw singular exact-string hits** across the four remaining terms (including overlapping electronic-communications compounds and non-operative matches). These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
@@ -63,6 +63,7 @@ Further accepted per-occurrence dispositions:
 
 
 - Capture — U-340/U-366/U-082: all nine lexical occurrences mapped; 17 statutory source-use-site classes bijectively mapped to 17 DVA-only consumers, with completeness, uniqueness, reverse-coverage proofs and exact-head full CI. External operational evidence is excluded; s 6A commencement remains unresolved.
+- Child — U-341/U-364/U-367: 25 singular-substring locators and four overlapping plural-form search matches reconciled to exact DVA paragraphs, 19 semantic source-use-site classes, active consumers, proof anchors and positive/negative regressions. Act 14/2021 s 2 commencement remains unresolved separately.
 
 **Harassment is not counted as closed:** U-265 classifies all 12/12 literal hits, but U-078's paragraph (a) scope interpretation remains an open legal hold; the term remains excluded from the 48/52 accepted numerator until that hold is resolved.\n\n
 
@@ -72,7 +73,6 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 
 | Term | Secondary raw hits | Existing bounded evidence | Remaining closure requirement |
 |---|---:|---|---|
-| child | 25 singular + 4 plural-form matches | U-341 maps all 29 lexical locators to the definition and ss 2A, 2B, 4, 5, 7, 18B and 19 contexts | exact current primary-source paragraph reconciliation, Act 14/2021 s 2 effective-interval disposition, and per-use reverse-traceability acceptance remain open |
 | clerk of court | 31 | U-342 maps all 31 hits across s 1 and ss 4, 4A, 5, 6, 7, 8, 9, 10, 13 and 18A to DVA-only consumer families; two-role inventory has duplicate-free and exhaustive proofs; exact-head CI passed | exact current-source/version/effective-interval acceptance and independent legal review; external Magistrates' Courts Act s 13 appointment test remains opaque |
 | close relationship | 4 | U-343 maps all four hits to the s 1 definition parent/conclusion, domestic-relationship paragraph (f), and related-person definition; five criterion source units are mapped to the active DVA-only model | U-083 legal interpretation of “with regard to the following criteria” and terminal “or”, plus source/version and independent review |
 
@@ -115,4 +115,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** resolve the remaining four bounded term dispositions in this order: child (primary-source/effective-interval and reverse traceability); clerk of court (source/version and external appointment boundary); close relationship/U-083 (legal interpretation); harassment/U-078 (paragraph (a) scope interpretation). U-359–U-363 are accepted A5 term closures; U-340/U-366/U-082 close capture within the Act-only corpus; U-341–U-343 remain bounded mappings with their stated legal/source holds.
+**Next batch order:** resolve the remaining four bounded term dispositions in this order: child (primary-source/effective-interval and reverse traceability); clerk of court (source/version and external appointment boundary); close relationship/U-083 (legal interpretation); harassment/U-078 (paragraph (a) scope interpretation). U-359–U-363 are accepted A5 term closures; U-340/U-366/U-082 close capture within the Act-only corpus; U-342–U-343 remain bounded mappings with their stated legal/source holds.

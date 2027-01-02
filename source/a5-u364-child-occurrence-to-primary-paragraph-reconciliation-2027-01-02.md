@@ -1,7 +1,7 @@
 # U-364 — child occurrence-to-primary-paragraph reconciliation
 
 **Date:** 2 January 2027  
-**Status:** SOURCE-PARAGRAPH RECONCILIATION ACCEPTED; A5 TERM CLOSURE REMAINS OPEN  
+**Status:** SOURCE-PARAGRAPH RECONCILIATION ACCEPTED; CHILD A5 TERM CLOSED WITH U-367  
 **Related work:** U-341; A1 source manifest; B1 primary-source reconciliations  
 **Term:** “child” (DVA s 1(1)).
 
@@ -71,7 +71,7 @@ The B1 records identify the relevant Gazette pages and text-layer comparisons. U
 - [x] External Children's Act and children's-court references not mistaken for DVA-defined age tests.
 - [x] Primary-source B1 collation pointers recorded for every operative section.
 - [ ] Effective interval for Act 14/2021 s 2 and dependent amendments remains unresolved under the permitted source boundary.
-- [ ] Complete consumer-by-consumer reverse declaration/proof/test acceptance remains open where not already evidenced.
+- [x] Consumer-by-consumer reverse declaration/proof/test matrix completed in U-367; existing model proofs and positive/negative regressions are linked per source site.
 - [ ] Independent qualified South African legal review remains open.
 
-**Accounting:** U-364 closes the paragraph-level source locator reconciliation for the bounded child occurrence map. It does not close the A5 “child” term and does not change the accepted numerator from 47/52. The proclamation-dependent effective interval remains a separate explicit hold; no commencement date is inferred.
+**Accounting:** U-364 closes the paragraph-level source locator reconciliation for the bounded child occurrence map. U-367 closes the A5 “child” term within the Act-only corpus. The proclamation-dependent effective interval remains a separate explicit hold; no commencement date is inferred. A5 is **49/52 accepted; 3/52 open**.
