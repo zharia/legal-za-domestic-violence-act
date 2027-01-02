@@ -4,15 +4,15 @@ The canonical parent `DVA:s1-def:L103:capture` maps to the two cumulative enacte
 
 Source record: `source/stage1-section1-capture-source-units-2027-01-02.md`. Implementation commit: `4eec8124129aa82b5f0d0e33b26e8b791efe8a68`; documentation/source record commit: `900e88854c0cf75a7218e1475b6b08a96b1360a9`. Exact-head full CI is pending.
 
-**Quantification:** U-288 maps three source-unit nodes. Accepted detailed section 1 coverage remains 150/184 (81.52%) pending U-287 and U-288 documentation-synchronised acceptance. If both increments pass, the mapped/accepted count will be 163/184 (88.59%). This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-288 maps three source-unit nodes. U-287 is now accepted, bringing accepted detailed section 1 source-unit coverage to 160/184 (86.96%). U-288's three nodes remain pending; if U-288 passes, coverage will become 163/184 (88.59%). This is not the global A5 per-use consumer acceptance numerator.
 
-## 2 January 2027 — U-287 emergency-monetary-relief parent and nested children — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-287 emergency-monetary-relief parent and nested children — ACCEPTED
 
 The canonical parent `DVA:s1-def:L301:emergency-monetary-relief` is mapped to two alternative top-level limbs (compensation and maintenance), with seven named compensation subparagraphs nested beneath paragraph (a). Ten source nodes are represented: one parent, two paragraph children and seven subparagraph children. The model's open `otherMonetaryLoss` route is not counted as an enacted eighth child.
 
-Source record: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`. Implementation commit: `9d160414bcc415633276e3604bc445f9268d8a79`; documentation/source-record commit: `433d2e669f6fbfb7bdf65f8f00e4b2561043c816`. Implementation exact-head full CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) passed all stages, including executable model inventory. Documentation-synchronised exact-head CI remains pending.
+Source record: `source/stage1-section1-emergency-monetary-relief-source-units-2027-01-02.md`. Implementation commit: `9d160414bcc415633276e3604bc445f9268d8a79`; documentation/source-record commit: `433d2e669f6fbfb7bdf65f8f00e4b2561043c816`. Implementation exact-head full CI [53282141034](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282141034) and documentation-synchronised exact-head full CI [53282428082](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53282428082) passed, including executable model inventory. U-287 is accepted.
 
-**Quantification:** U-287 maps ten candidate source-unit nodes. Accepted detailed section 1 coverage remains 150/184 (81.52%) pending both acceptance gates; if all ten nodes pass, coverage will become 160/184 (86.96%). This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-287 maps ten candidate source-unit nodes. U-287's ten source nodes are accepted; detailed section 1 source-unit coverage is 160/184 (86.96%). This is not the global A5 per-use consumer acceptance numerator.
 
 ## 2 January 2027 — U-286 electronic-service-provider parent and four combinations — ACCEPTED
 
