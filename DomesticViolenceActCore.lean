@@ -1845,11 +1845,11 @@ theorem act_only_core_s7_4_financial_needs_bind_same_parties
 
 
 theorem act_only_core_s7_4_issued_emergency_relief_has_civil_judgment_effect
-    (f : DVASection7EmergencyMonetaryReliefOrderFacts)
-    (h : DVASection7EmergencyMonetaryReliefOrderIssued f) :
-    DVASection7EmergencyMonetaryReliefOrderHasEffect f
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (h : DVASection7EmergencyMonetaryReliefLifecycleCompliant f) :
+    DVASection7EmergencyMonetaryReliefOrderHasEffect f.reliefFacts
       .civilJudgmentOfMagistratesCourt :=
-  dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect f h
+  dva_s7_4_lifecycle_issued_emergency_relief_has_civil_judgment_effect f h
 
 
 theorem act_only_core_s7_4_maintenance_order_binds_same_beneficiary_evidence

@@ -69,8 +69,9 @@ theorem dva_s7_4_order_requires_DVA_qualified_court
       DVASection1CourtQualifies f.courtFacts := by
   exact ⟨h.1, h.2.1⟩
 
-/-- The court's discretionary choice is represented separately from the
-conditions under which an order may be made. -/
+/-- Component-level s 7(4) issuance predicate. Complete source-order, court
+and party continuity is supplied by `DVASection7EmergencyMonetaryReliefLifecycleCompliant`
+in `Section7ProtectionOrderLifecycleJoin.lean`. -/
 def DVASection7EmergencyMonetaryReliefOrderIssued
     (f : DVASection7EmergencyMonetaryReliefOrderFacts) : Prop :=
   DVASection7EmergencyMonetaryReliefOrderMayBeMade f ∧
@@ -92,7 +93,7 @@ def DVASection7EmergencyMonetaryReliefOrderHasEffect
   DVASection7EmergencyMonetaryReliefOrderIssued f ∧
     effect = .civilJudgmentOfMagistratesCourt
 
-theorem dva_s7_4_issued_emergency_relief_order_has_civil_judgment_effect
+theorem dva_s7_4_relief_component_issued_order_has_civil_judgment_effect
     (f : DVASection7EmergencyMonetaryReliefOrderFacts)
     (h : DVASection7EmergencyMonetaryReliefOrderIssued f) :
     DVASection7EmergencyMonetaryReliefOrderHasEffect f

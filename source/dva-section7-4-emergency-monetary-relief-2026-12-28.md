@@ -30,6 +30,10 @@ The initial proof attempt failed in CI [52225335232](https://github.com/zharia/l
 
 Positive cases cover compensation and maintenance orders. The maintenance beneficiary regressions cover all three DVA classes: under-18 child, qualifying disability and opaque older-person qualification. Negative cases reject age 18, absent functional limitation, an unqualified older-person input and a class/evidence mismatch. Other negative cases reject a mismatched complainant, a mismatched maintenance respondent, and failure to have regard to the financial needs/resources of both parties. Separate boundaries show that a court may decline to order relief despite a qualifying candidate, and that a no-order/no-evidence case does not require a relief category. An attempted order without relief evidence is rejected. The issued-order effect is proved.
 
+## Current active-core lifecycle refinement — 2 January 2027
+
+The s 7(4) component predicate remains local to the relief conditions and discretionary choice. The complete route now additionally uses `DVASection7EmergencyMonetaryReliefLifecycleCompliant`, and the active-core civil-judgment-effect projection requires that full composition. See `source/b2-u378-s7-4-civil-effect-requires-lifecycle-2027-01-02.md`.
+
 ## Verification history
 
 - Initial core integration commit `5d28f61d4f7b0e80caa01b9ca4ab12a1198b96a3`: full Lean build passed; executable inventory failed in the concurrently added s 5B direction-gateway consumer. The failure was in opaque predicate projections and missing unfolding in that independent module, not in this s 7(4) module.

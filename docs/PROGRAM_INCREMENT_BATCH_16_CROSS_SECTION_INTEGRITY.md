@@ -19,6 +19,11 @@ U-376 ACCEPTED: bounded 16E review of 11/11 high-risk sentinel-zero event identi
 
 **2/2 report-identity families reviewed.** The s 2A report identity is linked across functionary facts, procedure, prescribed form/manner evidence and permitted recipient; the s 2B report identity is linked across failure/procedure, protection, prescribed evidence and initial/submission recipient. Both routes require positive identity only when the report event is triggered/made and reject zero identity on that branch. No-trigger/no-report paths remain unburdened. Exact-head code CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed. Source: `source/b2-u377-section2-report-identity-consumer-edge-audit-2027-01-02.md`. U-157's global consumer-edge denominator remains open.
 
+## U-378 — s 7(4) civil-judgment-effect lifecycle precondition — 2 January 2027
+
+The active-core civil-judgment-effect projection previously accepted the local relief-component predicate without the complete s 5/s 6 lifecycle join. The projection now requires `DVASection7EmergencyMonetaryReliefLifecycleCompliant`, which binds the same protection order, court and parties; the lower-level theorem is explicitly named as a component result. Source: `source/b2-u378-s7-4-civil-effect-requires-lifecycle-2027-01-02.md`. Exact-head CI pending.
+
+
 
 
 ## U-375 — explicit capture-consumer fixture assumptions — 2 January 2027

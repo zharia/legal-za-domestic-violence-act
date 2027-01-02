@@ -844,6 +844,7 @@ All four are bounded technical closures, not global Batch 16 acceptance. The ver
   - [x] U-375 bounded correction: capture-consumer fixture requires explicit clerk qualification and stored-repository identity; global audit remains open.
   - [x] U-376 bounded audit: 11/11 conditional event-identity sentinel families reviewed; s 4A(10) and s 5(2) zero-identity negative regressions added; exact-head full CI [53352266587](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53352266587) passed.
   - [x] U-377 bounded consumer-edge audit: 2/2 s 2A/s 2B report-identity chains traced across procedure, prescribed evidence, recipient and protection consumers; zero/no-report branches remain conditional.
+  - [ ] U-378 s 7(4) active-core correction: civil-judgment-effect projection now requires full s 5/s 6 protection-order lifecycle and same-order/court/party join; exact-head CI pending.
 - [ ] **16F — Final correction and acceptance:** for each confirmed defect, update source disposition, predicate, active-core projection, positive/negative/boundary regressions and reverse traceability; exact-head full CI must pass.
 
 ### 2. U-185 — s 5–6 event-correlation and application continuity — CLOSED; exact-head full CI passed

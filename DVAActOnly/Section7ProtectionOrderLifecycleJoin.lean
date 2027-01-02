@@ -137,6 +137,13 @@ def DVASection7EmergencyMonetaryReliefLifecycleCompliant
   f.reliefFacts.complainantIdentity = f.lifecycleFacts.complainantIdentity ∧
   f.reliefFacts.respondentIdentity = f.lifecycleFacts.respondentIdentity
 
+theorem dva_s7_4_lifecycle_issued_emergency_relief_has_civil_judgment_effect
+    (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
+    (h : DVASection7EmergencyMonetaryReliefLifecycleCompliant f) :
+    DVASection7EmergencyMonetaryReliefOrderHasEffect f.reliefFacts
+      .civilJudgmentOfMagistratesCourt :=
+  ⟨h.2.1, rfl⟩
+
 theorem dva_s7_4_emergency_relief_binds_same_protection_order_and_parties
     (f : DVASection7EmergencyMonetaryReliefLifecycleFacts)
     (h : DVASection7EmergencyMonetaryReliefLifecycleCompliant f) :

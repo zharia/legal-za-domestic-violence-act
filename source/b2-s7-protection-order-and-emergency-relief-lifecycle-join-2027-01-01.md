@@ -14,7 +14,7 @@ Added a source-sensitive `DVASection7ProtectionOrderLifecycleFacts` that selects
 
 ## Source boundary
 
-The source discriminator remains the existing s 7 distinction between s 5 and s 6 protection orders. The new joins do not change the s 7(4) financial-needs test, relief categories, court discretion or civil-judgment effect.
+The source discriminator remains the existing s 7 distinction between s 5 and s 6 protection orders. The joins do not change the s 7(4) financial-needs test, relief categories, court discretion or civil-judgment effect. The lower-level relief-issued predicate is a component; the active-core civil-judgment-effect conclusion is now available only through the complete lifecycle join (U-378).
 
 ## Verification
 
