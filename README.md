@@ -1,16 +1,16 @@
 ## Current execution — 2 January 2027
 
-**Current main:** `f9c2fd0a40619caf16b13536d1894f684825f0c2`  
-**Exact-head full CI:** [53316869836](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53316869836) — Lean build passed; executable model inventory is running.
+**Current main:** `09737d226bd952c107bd9d67c209805871ee5e02`  
+**Exact-head full CI:** [53317615158](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53317615158) — passed, including DVA-only import boundary, whitespace/proof-hole checks, full Lean build and executable model inventory.
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
 - A5 candidate terms: **52/52 inventoried; 27/52 accepted; 25/52 open**.
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
-- U-340: nine “capture” occurrences mapped to 17 DVA-only consumer kinds; U-082 remains open.
+- U-340: nine “capture” occurrences mapped to 17 unique, exhaustive DVA-only consumer kinds; U-082 remains open.
 - U-341: 25 singular “child” hits plus four “children” inflection matches classified; primary-source/effective-interval and per-use acceptance remain open.
-- U-342: 31 “clerk of the court” occurrences mapped to DVA-only consumer families; role inventory now has duplicate-free and exhaustive proofs; exact-head CI passed.
+- U-342: 31 “clerk of the court” occurrences mapped to DVA-only consumer families; role inventory has duplicate-free and exhaustive proofs; exact-head CI passed.
 - U-343: all four “close relationship” hits mapped to the definition, domestic-relationship and related-person contexts; U-083 remains open.
 - Legal/source holds U-056, U-076, U-078, U-083, U-096, U-177 and U-299, s 6A/commencement questions, and independent qualified South African legal review remain outstanding.
 
