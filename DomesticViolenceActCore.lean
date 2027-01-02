@@ -169,6 +169,7 @@ import DVAActOnly.Section3Section18BAssistanceLink
 import DVAActOnly.ResidualConduct
 import DVAActOnly.DomesticViolenceUmbrella
 import DVAActOnly.Complainant
+import DVAActOnly.ComplainantSourceUnits
 import DVAActOnly.ParentChildRelationshipComplainantLink
 import DVAActOnly.Section12ComplainantLink
 import DVAActOnly.Section12RespondentLink
@@ -312,6 +313,10 @@ theorem act_only_core_s1_weapon_source_units_preserve_seven_classes :
 theorem act_only_core_s1_child_source_unit_is_strict_under_eighteen :
     ∀ ageInYears, DVASection1Child ageInYears ↔ ageInYears < 18 :=
   dva_s1_child_source_unit_is_strictly_under_eighteen
+
+theorem act_only_core_s1_complainant_source_unit_has_two_distinct_routes :
+    dvaSection1ComplainantRouteKinds.length = 2 :=
+  dva_s1_complainant_definition_has_two_model_routes
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
