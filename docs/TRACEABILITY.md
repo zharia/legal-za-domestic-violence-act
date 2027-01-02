@@ -2,7 +2,7 @@
 
 The current s 11(2)(a) identity-publication restriction and s 11(2)(b) discretionary direction remain distinct. Named regressions now prove: (i) absent direction, no extra court/interests-of-justice gate; (ii) absent publication, no identity-publication breach; and (iii) identity-revealing publication remains prohibited without a court direction. Active predicate anchors: `DVASection11IdentityPublicationCompliant`, `DVASection11CourtPublicationDirectionCompliant`, `DVASection11PublicationDirectionApplies`, and `DVASection11PublicationCompliant`.
 
-Source record: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) pending at checkpoint time. This is a trigger-boundary regression tranche, not commencement resolution or closure of U-096.
+Source record: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`. Code head `062db1bac9e3a677be8f24094820c10054ea4cb9`; exact-head CI [53226953447](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53226953447) passed all gates, including executable model inventory. U-238 is accepted for this bounded trigger-boundary regression. The s 11(2) commencement interval remains separately unresolved; U-096 is a distinct s 18(1) interpretation hold.
 
 ## U-237 — accepted s 1 domestic-violence form inventory
 
