@@ -82,6 +82,7 @@ import DVAActOnly.ElectronicCommunicationSourceUnit
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicIdentityNumberSourceUnit
 import DVAActOnly.ElectronicNetwork
+import DVAActOnly.ElectronicNetworkSourceUnit
 import DVAActOnly.ElectronicService
 import DVAActOnly.ElectronicServiceProvider
 import DVAActOnly.Section5BProviderDuties
