@@ -322,7 +322,7 @@ theorem dva_s8_5_requires_all_four_harm_factors_to_be_considered
       f.seriousnessOfAllegedBreachConsidered ∧
       f.lengthOfTimeSinceAllegedBreachConsidered ∧
       f.natureAndExtentOfPriorHarmInDomesticRelationshipConsidered := by
-  rcases h with ⟨_, _, hRisk, hSeriousness, hTime, _, _, hPrior⟩
+  rcases h with ⟨_, _, _, _, _, hRisk, hSeriousness, hTime, _, _, hPrior⟩
   exact ⟨hRisk,hSeriousness,hTime,hPrior⟩
 
 theorem dva_s8_4_b_reasonable_grounds_require_immediate_arrest
@@ -334,7 +334,7 @@ theorem dva_s8_4_b_reasonable_grounds_require_immediate_arrest
       f.arrestedRespondentIdentity = f.handoverFacts.respondentIdentity ∧
       f.arrestIsForSection17_1_aOffence := by
   rcases h hHandover with
-    ⟨_, _, _, _, _, _, hArrest, _, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, hArrest, _, _, _, _⟩
   exact hArrest hGrounds
 
 theorem dva_s8_4_c_insufficient_grounds_require_immediate_notice
@@ -350,7 +350,7 @@ theorem dva_s8_4_c_insufficient_grounds_require_immediate_notice
       f.noticeFacts.courtIdentity =
         f.handoverFacts.warrantLifecycleFacts.authorisationFacts.courtIdentity := by
   rcases h hHandover with
-    ⟨_, _, _, _, _, _, _, hNotice, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, hNotice, _, _, _⟩
   exact hNotice hInsufficient
 
 theorem dva_s8_6_warrant_handover_triggers_charge_rights_explanation
@@ -361,7 +361,7 @@ theorem dva_s8_6_warrant_handover_triggers_charge_rights_explanation
     f.chargeRightsFacts.memberInformedComplainantOfSimultaneousChargeRight ∧
       f.chargeRightsFacts.memberExplainedHowToLaySimultaneousCharge := by
   rcases h hHandover with
-    ⟨_, _, _, _, _, _, _, _, _, _, hChargeRights⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, hChargeRights⟩
   exact hChargeRights hApplicable
 
 private def s8BreachCourtFacts : DVASection1CourtFacts :=
@@ -535,7 +535,7 @@ example : DVASection8BreachResponseCompliant s8ArrestResponse := by
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
@@ -552,7 +552,7 @@ example : DVASection8BreachResponseCompliant s8NoticeResponse := by
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection8NoticeCompliant,
     DVASection8ComplainantChargeRightsCompliant,
@@ -575,7 +575,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
@@ -597,7 +597,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection8NoticeCompliant,
     DVASection8ComplainantChargeRightsCompliant,
@@ -623,7 +623,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection8NoticeCompliant,
     DVASection8ComplainantChargeRightsCompliant,
@@ -665,7 +665,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection8NoticeCompliant,
     DVASection8ComplainantChargeRightsCompliant,
@@ -688,7 +688,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection8NoticeCompliant,
     DVASection8ComplainantChargeRightsCompliant,
@@ -713,7 +713,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
@@ -733,7 +733,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
@@ -753,7 +753,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
@@ -774,7 +774,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
@@ -798,7 +798,7 @@ example : DVASection8BreachResponseCompliant
     DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,
     s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,
     DVASection8NoticeCompliant,
     DVASection8ComplainantChargeRightsCompliant,
@@ -859,7 +859,7 @@ theorem dva_s8_5_6_same_member_identity_flows_through_response
         f.memberFacts.personIdentity) := by
   have hResponse := h.1 hHanded
   rcases hResponse with
-    ⟨_,_,hHarmMember,_,_,_,_,hNotice,hChargeMember,_,_⟩
+    ⟨_,_,hHarmMember,_,_,_,_,_,hNotice,hChargeMember,_,_⟩
   have hMember := (h.2 hHanded).1
   exact ⟨hHarmMember.trans hMember.symm,
     hChargeMember.trans hMember.symm,
@@ -887,7 +887,7 @@ example : DVASection8BreachResponseMemberDefinitionLinked
     s8BreachResponseMemberLinkFixture,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
     s8BreachCourtFacts,s8HarmAssessment,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,DVASection8HarmSubjectQualifies,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
     s8ChargeRights,s8HarmSubjectRelatedPerson,
@@ -910,7 +910,7 @@ example : ¬ DVASection8BreachResponseMemberDefinitionLinked
     s8BreachResponseMemberLinkFixture,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
     s8BreachCourtFacts,s8HarmAssessment,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,DVASection8HarmSubjectQualifies,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
     s8ChargeRights,s8HarmSubjectRelatedPerson,
@@ -933,7 +933,7 @@ example : ¬ DVASection8BreachResponseMemberDefinitionLinked
     s8BreachResponseMemberLinkFixture,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8WarrantLifecycle,
     s8BreachCourtFacts,s8HarmAssessment,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,DVASection8HarmSubjectQualifies,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
     s8ChargeRights,s8HarmSubjectRelatedPerson,
@@ -957,7 +957,7 @@ example : DVASection8BreachResponseMemberDefinitionLinked
     DVASection1ProtectionOrderQualifies,
     s8ArrestResponse,s8WarrantHandover,s8BreachAffidavit,
     s8WarrantLifecycle,s8BreachCourtFacts,s8HarmAssessment,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,DVASection8HarmSubjectQualifies,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,DVASection8HarmSubjectQualifies,
     DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,
     s8ChargeRights,s8HarmSubjectRelatedPerson,
@@ -966,7 +966,7 @@ example : DVASection8BreachResponseMemberDefinitionLinked
 example : ¬ DVASection8HarmAssessmentComplete
     { s8HarmAssessment with respondentIdentity := 99 } := by
   simp [DVASection8HarmAssessmentComplete,DVASection8HarmSubjectQualifies,
-    DVASection1DomesticRelationshipEstablished,DVASection1RelatedPersonEstablished,
+    DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,DVASection1RelatedPersonEstablished,
     s8HarmAssessment,s8DomesticRelationshipEvidence,
     s8HarmSubjectRelatedPerson,s8HarmSubjectComplainant,s8RelatedPersonEvidence]
 
@@ -978,7 +978,7 @@ example : ¬ DVASection8BreachResponseCompliant
     DVASection8WarrantLifecycleCompliant,DVASection8WarrantAuthorisationCompliant,
     DVASection8WarrantStatusCompliant,DVASection1CourtQualifies,
     DVASection1ProtectionOrderQualifies,s8WarrantLifecycle,s8BreachCourtFacts,
-    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,
+    DVASection8HarmAssessmentComplete,DVASection1DomesticRelationshipEstablished,s8DomesticRelationshipEvidence,
     DVASection8HarmSubjectQualifies,DVASection1RelatedPersonEstablished,
     DVASection8ComplainantChargeRightsCompliant,s8ArrestResponse,
     s8WarrantHandover,s8BreachAffidavit,s8HarmAssessment,
