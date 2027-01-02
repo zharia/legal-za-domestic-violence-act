@@ -78,6 +78,7 @@ import DVAActOnly.PeaceOfficer
 import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsService
 import DVAActOnly.DiscloseByMeansOfElectronicCommunicationsServiceSourceUnit
 import DVAActOnly.ElectronicCommunication
+import DVAActOnly.ElectronicCommunicationSourceUnit
 import DVAActOnly.ElectronicIdentityNumber
 import DVAActOnly.ElectronicNetwork
 import DVAActOnly.ElectronicService
