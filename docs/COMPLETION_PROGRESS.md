@@ -1,3 +1,40 @@
+# Execution update — 2 January 2027, 16:55 SAST
+
+**Current main:** `161507c27fd289a2d46d2dc7d98b732e8e03bae7`  
+**Current exact-head CI:** [53313680974](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53313680974) — in progress at the time of this update.  
+**Last fully successful implementation CI:** [53313415045](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53313415045) on `d3fb359cf499e6d24b5fb6bde7315829efca1b3e`; import boundary, whitespace, proof-hole scan, full Lean build and executable model inventory all passed.
+
+## U-339 status and implementation
+
+U-339 closes a previously under-typed defined-term consumer path:
+- s 5B(8)(a): provider-register entries now require provider capability to furnish s 5B(1)(b) information to every court satisfying the DVA's current s 1 definition.
+- s 5B(8)(d): the register list and amendments are modelled as available to every DVA-qualified court; prescribed manner and no undue delay remain required.
+- Active-core projections and executable inventory reporting are present.
+- Negative examples reject a provider entry that lacks the universal court capability.
+
+The successful run 53313415045 verified the implementation before the latest additional negative-example-only test commit. The exact current head run 53313680974 must pass before U-339 is marked accepted. Earlier failed runs are superseded by the successful run; they remain in CI history and are not hidden.
+
+## Quantified outstanding work — current ledger
+
+| Workstream | Current accepted/inventoried | Remaining |
+|---|---:|---:|
+| Section 1 detailed semantic units | 184/184 | 0 |
+| Section 1 structural source/model matrix | 185/185 | 0 mapping gaps; semantic assurance is separate |
+| Whole-Act source-path mapping | 720/720 | 0 mapping gaps; stage-1 semantic/proof/test acceptance remains |
+| ActRule inventory | 93/93 | 0 mapping gaps; global semantic assurance remains |
+| A5 definition candidates | 52/52 inventoried; 27/52 term dispositions accepted | 25 term dispositions open |
+| Prescribed-use inventory | 72/72 | 0 inventory gaps; per-use semantic/proof/reverse-traceability acceptance remains |
+| Batch 16A–16F | 6/6 packages defined | 6/6 still require whole-Act cross-section acceptance |
+| Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
+| Independent legal review | Not obtained | Qualified South African legal review outstanding |
+
+The 612 U-336 raw locator hits are a discovery index only: complainant 210, respondent 108, court 206, protection order 88. They are not a statutory denominator. Court is closed under the bounded court-definition audit; complainant remains staged; respondent and protection order remain open. U-338 remains staged for protection order: 88 raw singular/plural hits, with its per-occurrence disposition and primary-source reconciliation still to be accepted. U-339 is a bounded consumer-model repair and does not change the A5 numerator.
+
+**No overall completion claim is made.** Structural mapping, inventory completion and successful compilation do not establish whole-Act semantic closure or independent legal approval.
+
+
+---
+
 ## U-339 — IMPLEMENTATION REPAIRED; exact-head verification pending
 
 U-336's singular/plural court locator exposed the s 5B(8)(a) and s 5B(8)(d) “courts” consumers. The prior model treated provider capability and list availability as untyped propositions. U-339 now binds:
