@@ -173,6 +173,7 @@ import DVAActOnly.Section12ComplainantLink
 import DVAActOnly.Section12RespondentLink
 import DVAActOnly.RespondentDomesticViolenceEvidenceLink
 import DVAActOnly.Weapon
+import DVAActOnly.WeaponSourceUnits
 import DVAActOnly.ClosingProvisions
 import DVAActOnly.Coverage
 
@@ -300,6 +301,12 @@ theorem act_only_core_s1_third_party_actor_nested_units_preserve_participation :
       dvaSection1ThirdPartyActorParagraphCSourceUnits.map
         dvaSection1ThirdPartyActorParticipationForSourceUnit :=
   dva_s1_third_party_actor_nested_units_are_exact_participation_image
+
+theorem act_only_core_s1_weapon_source_units_preserve_seven_classes :
+    dvaSection1WeaponClasses =
+      dvaSection1WeaponSourceUnits.flatMap
+        dvaSection1WeaponClassesForSourceUnit :=
+  dva_s1_weapon_source_units_are_exact_class_image
 
 theorem act_only_core_s1_physical_abuse_nested_source_units_preserve_substance_classes :
     dvaSection1PhysicalAbuseSubstanceClasses =
