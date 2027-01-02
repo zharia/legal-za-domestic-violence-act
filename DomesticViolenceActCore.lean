@@ -4269,6 +4269,30 @@ theorem act_only_core_s13_s5_no_order_ordinary_service_uses_same_notice_responde
   dva_s13_s5_no_order_ordinary_service_uses_same_notice_respondent_event_and_clerk
     f h hDirected
 
+theorem act_only_core_s13_s5_no_order_application_packet_uses_same_application_respondent_event_and_clerk
+    (f : DVASection13Section5NoOrderApplicationPacketServiceLifecycleFacts)
+    (h : DVASection13Section5NoOrderApplicationPacketServiceLifecycleCompliant f)
+    (hDirected :
+      f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.courtDirectedClerkToCauseRespondentService) :
+    f.applicationPacketServiceFacts.serviceFacts.documentIdentity =
+        f.noOrderLifecycleFacts.lifecycleFacts.applicationIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.personAffectedIdentity =
+        DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence ∧
+      f.applicationPacketServiceFacts.servedPersonIdentity =
+        some (DVASection1ComplainantPrimaryRespondentIdentity
+          f.noOrderLifecycleFacts.lifecycleFacts.applicationFacts.complainantEvidence) ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceEventIdentity =
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.serviceEventIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.actorIdentity =
+        f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkIdentity ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
+      f.applicationPacketServiceFacts.serviceFacts.serviceActorFacts.clerkFacts =
+        some f.noOrderLifecycleFacts.servicePrescribedLinkFacts.serviceFacts.clerkFacts :=
+  dva_s13_s5_no_order_application_packet_uses_same_application_respondent_event_and_clerk
+    f h hDirected
+
+
 
 theorem act_only_core_s13_shared_residence_prescribed_service_uses_same_event_and_document
     (f : DVASection13SharedResidencePrescribedEndToEndFacts)
