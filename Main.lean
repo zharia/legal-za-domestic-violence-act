@@ -57,6 +57,8 @@ def main : IO Unit := do
   IO.println "Section 1 electronic network routes: referenced definition OR computer system"
   IO.println "Section 1 electronic identity number roles: origin OR destination"
   IO.println "Section 1 Minister: Cabinet member responsible for administration of justice"
+  IO.println "Section 1 Director-General parent source unit: DVA:s1-def:L180:director-general"
+  IO.println s!"Section 1 Director-General source-unit inventory: {dvaSection1DirectorGeneralSourceUnits.length}"
   IO.println "Section 1 member of SAPS: membership under the referenced Act"
   IO.println "Section 1 peace officer: qualification under the referenced Criminal Procedure Act definition (opaque)"
   IO.println "Section 1 current court: magistrates court for a district under referenced Act (opaque)"
