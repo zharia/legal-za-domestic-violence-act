@@ -1,3 +1,11 @@
+## 2 January 2027 — U-278 electronic-disclosure parent and three statutory routes — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L168:disclose-by-means-of-an-electronic-communications-service` maps to the three existing send, store and link route kinds. The shared qualifying-service condition is preserved; store/link routes retain their qualifying-network and view/copy/download capability requirements. The model does not invent a same-network identity condition between the service's singular “electronic communication network” wording and the separately defined storage network.
+
+Source record: `source/stage1-section1-electronic-disclosure-source-unit-2027-01-02.md`. Implementation commit: `14b01b27a20b818daa18083d74afaba4229edb01`. Exact-head full CI [53278148369](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278148369) is running; acceptance awaits exact-head and documentation-synchronised CI.
+
+**Quantification:** U-278 adds one parent node under verification. Accepted detailed section 1 coverage remains 142/184 (77.17%) after U-271–U-277; if U-278 passes both acceptance gates, it will become 143/184 (77.72%). This is not the global A5 per-use consumer acceptance numerator.
+
 ## 2 January 2027 — U-277 current-court parent source-unit mapping — ACCEPTED
 
 The current unnumbered parent `DVA:s1-def:L157:court` maps to the existing DVA-only district magistrates-court qualification predicate. The superseded family-court alternative is not reintroduced. Added a one-entry source-unit inventory, canonical ID, exact predicate theorem, active-core import and executable Main inventory output. The three-state source lineage is recorded separately; no commencement interval is assigned and no proclamation content is imported.
