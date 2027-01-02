@@ -1,4 +1,12 @@
-# Execution update — 2 January 2027, 17:19 SAST
+# Execution update — 2 January 2027, 17:23 SAST
+
+## U-341 — child 25-occurrence classification — bounded map recorded; effective-interval/source gates remain open
+
+U-341 classifies the 25 located “child” hits across the preamble, s 1 definitions, ss 2A, 2B, 4, 5, 7, 18B and 19. The consumer map distinguishes the child-in-care complainant route from s 4(4) independent child application capacity; conditional s 5 investigation and s 7 protection routes; class-level s 18B service content; and the s 19 child-recipient branch. The strict under-18 predicate remains unchanged, and no external child-law definition is imported.
+
+Source record: `source/a5-u341-child-25-occurrence-disposition-2027-01-02.md`. This is a bounded occurrence classification, not term closure: exact paragraph-by-paragraph primary-source reconciliation, per-use reverse-traceability acceptance and the proclamation-dependent effective interval for Act 14/2021 s 2 remain open. A5 remains **27/52 accepted; 25/52 open**. The register's accepted baseline has been reconciled: harassment is not counted while U-078 remains unresolved.
+
+# Previous execution update — 2 January 2027, 17:19 SAST
 
 **Current main:** `54b7ca35bf31a6980b8e2a65d80adec315ac442d`  
 **Exact-head full CI:** [53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997) — passed.
