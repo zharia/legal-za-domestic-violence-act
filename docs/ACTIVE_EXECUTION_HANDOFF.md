@@ -2,7 +2,7 @@
 
 U-337 enumerates the 20 located related-person hits across s 1, s 7(5), s 8(5), s 9(1) and s 18(1), and maps each statutory group to the current DVA-only consumer module. Source record: source/a5-u337-related-person-20-hit-occurrence-disposition-2027-01-02.md.
 
-The existing consumer audit and positive/negative identity regressions are identified. U-083 remains an explicit legal interpretation hold. The remaining gates are primary Gazette line-by-line reconciliation and documentation-synchronised exact-head full CI. U-337 is not accepted and adds zero to the current **24/52 accepted; 28/52 open** A5 term count.
+The 20 locators are now mapped to exact statutory paragraph markers and the controlling Gazette operation/page group. The source-version register also records the applicable amendment operations and explicitly unresolved proclamation-dependent effective intervals. Existing consumer audit and positive/negative identity regressions are identified. U-083 remains an explicit legal interpretation hold. The remaining acceptance gate is documentation-synchronised exact-head full CI. U-337 is not yet accepted and adds zero to the current **24/52 accepted; 28/52 open** A5 term count.
 
 ## U-336 — STAGED; four high-volume A5 occurrence locators
 
