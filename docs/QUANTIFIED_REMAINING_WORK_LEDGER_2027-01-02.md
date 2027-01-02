@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 18:04 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **40/52 (76.92%)**.
+- Remaining term dispositions: **12/52 (23.08%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **414** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-356 — respondent 108-occurrence A5 closure — ACCEPTED
+
+U-356 classifies all 108 operative respondent hits across 17 sections. Every section is cross-reconciled to its admitted B1 primary-source collation and a DVA-only consumer/role disposition. The mapping preserves the distinctions between respondent, complainant, applicant, support person and third-party actor, including order, warrant, weapon, custody, service, fee and territorial identities.
+
+Source: `source/a5-u356-respondent-108-occurrence-a5-closure-2027-01-02.md`. A5 advances to **40/52 accepted; 12/52 open**. Protection-order per-occurrence closure remains staged.
+
 # Execution update — 2 January 2027, 18:02 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
@@ -365,7 +384,7 @@ The earlier failed runs were caused by incomplete fixture updates and an incorre
 | Source/legal holds | 7 named holds | U-056, U-076, U-078, U-083, U-096, U-177 and commencement/source-effective-date questions remain |
 | Independent legal review | Not obtained | Qualified South African legal review outstanding |
 
-U-336's 612 raw locator hits are discovery evidence, not a statutory denominator: complainant 210, respondent 108, court 206, protection order 88. Court is closed under the bounded court-definition audit; complainant remains staged; respondent and protection order remain open. U-338 remains staged for protection order: its 88 hits are line-indexed and assigned to section-level consumer families, but per-occurrence primary-source/effective-interval reconciliation and acceptance remain outstanding. U-339 is a bounded consumer-model repair and does not change the A5 numerator.
+U-336's 612 raw locator hits are discovery evidence, not a statutory denominator: complainant 210, respondent 108, court 206, protection order 88. Court is closed under the bounded court-definition audit; complainant and respondent are accepted under U-355/U-356; protection order remains staged. U-338 remains staged for protection order: its 88 hits are line-indexed and assigned to section-level consumer families, but per-occurrence primary-source/effective-interval reconciliation and acceptance remain outstanding. U-339 is a bounded consumer-model repair and does not change the A5 numerator.
 
 **Overall project completion is not claimed.** Inventory and structural mapping are not semantic closure. The outstanding counts above are the current quantified work ledger, not a forecast of legal-review effort.
 
@@ -449,7 +468,7 @@ U-336 closes court under the existing bounded court-definition consumer closure.
 
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **39/52 terms have accepted bounded per-occurrence dispositions and 13/52 remain open**. The remaining 13 are enumerated with existing evidence and required closure in `source/a5-remaining-13-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, and the distinct A5 per-occurrence audit remains active. The 52-term candidate inventory is complete; **40/52 terms have accepted bounded per-occurrence dispositions and 12/52 remain open**. The remaining 12 are enumerated with existing evidence and required closure in `source/a5-remaining-12-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 777 raw singular exact-string hits across the 17 remaining terms This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
