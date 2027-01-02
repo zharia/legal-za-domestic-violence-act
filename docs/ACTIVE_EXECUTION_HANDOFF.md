@@ -4,9 +4,9 @@ The section 1 controlling-behaviour parent `DVA:s1-def:L146:controlling-behaviou
 
 Source record: `source/stage1-section1-controlling-behaviour-source-units-2027-01-02.md`. Implementation commits: `fff9f8ec`, `f9ef2b81`, `f2e23648`. Exact-head full CI pending.
 
-**Quantification:** 14/184 definition-unit nodes (7.61%) are covered by the four accepted detailed semantic tranches. U-253 adds one parent and U-254 adds five parent/child nodes under verification; if both are accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
+**Quantification:** five accepted detailed semantic tranches cover 15/184 definition-unit nodes (8.15%). U-254 adds five parent/child nodes under verification; if accepted, the explicit tranche count will be 20/184 (10.87%). This is not the global A5 accepted numerator.
 
-## 2 January 2027 — U-253 communication definition parent source-unit reconciliation — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
+## 2 January 2027 — U-253 communication definition parent source-unit reconciliation — ACCEPTED
 
 The section 1 source unit `DVA:s1-def:L138:communication` is now explicitly identified in `DVAActOnly/Harassment.lean` and `Main.lean`. The existing model distinguishes the DVA's non-electronic “communication” class from the separately defined electronic-communication class and preserves the typed harassment event alternatives in paragraphs (c), (d), (h) and (i). Cross-class substitution is rejected and event identity is preserved. The residual “other means” medium is explicitly typed as `otherNonElectronicMeansOfImpartingInformationOrIdeas`, with positive and negative regressions.
 
