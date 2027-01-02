@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-318 — electronic-disclosure paragraph units
 
 **Date:** 2 January 2027  
-**Status:** IMPLEMENTATION STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53306468780](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53306468780) passed at `4dc4e5d54406b9437ef84b4697145e7192a82e02`, including executable model inventory.  
 **Scope:** Three numbered paragraph source units under the disclosure-by-electronic-communications-service definition.
 
 ## Canonical source units
@@ -44,7 +44,7 @@ Negative regressions reject:
 - [x] Parent/service and route-specific network/access conditions retained.
 - [x] Existing positive/negative model regressions inventoried.
 - [x] Active-core theorem and executable Main inventory updated.
-- [ ] Exact-head full CI, including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI, including executable model inventory — CI 53306468780.
+- [x] Documentation-synchronised exact-head full CI — CI 53306468780.
 
-**Accounting:** U-318's three child nodes are not added to the accepted semantic or whole-Act evidence numerator until exact-head full CI passes. The source parent remains counted separately under U-278. External telecommunications-law content and commencement/effective-interval questions remain outside this bounded tranche.
+**Acceptance:** U-318's three child nodes are accepted. Section 1 detailed semantic evidence is 136/184; whole-Act unit-level evidence is 672/720. These are evidence-accounting measures, not legal-completeness percentages. The source parent remains counted separately under U-278. External telecommunications-law content and commencement/effective-interval questions remain outside this bounded tranche.
