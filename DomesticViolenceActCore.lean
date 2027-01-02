@@ -2825,6 +2825,18 @@ theorem act_only_core_s1_close_relationship_has_five_enacted_criteria :
     dvaSection1CloseRelationshipCriteria.length = 5 :=
   dva_s1_close_relationship_has_five_criteria
 
+theorem act_only_core_s1_close_relationship_source_units_map_bijectively_to_criteria :
+    (∀ unit : DVASection1CloseRelationshipSourceUnit,
+      dvaSection1CloseRelationshipSourceUnitForCriterion
+        (dvaSection1CloseRelationshipCriterionForSourceUnit unit) = unit) ∧
+    (∀ criterion : DVASection1CloseRelationshipCriterion,
+      dvaSection1CloseRelationshipCriterionForSourceUnit
+        (dvaSection1CloseRelationshipSourceUnitForCriterion criterion) = criterion) ∧
+    dvaSection1CloseRelationshipSourceUnits.length = 5 :=
+  ⟨dva_s1_close_relationship_source_unit_criterion_roundtrip,
+   dva_s1_close_relationship_criterion_source_unit_roundtrip,
+   dva_s1_close_relationship_source_unit_inventory_has_five_entries⟩
+
 theorem act_only_core_s1_close_relationship_requires_nonempty_consideration_and_court_evaluation
     (assessment : DVASection1CloseRelationshipAssessment)
     (h : DVASection1CloseRelationshipAssessmentValid assessment) :
