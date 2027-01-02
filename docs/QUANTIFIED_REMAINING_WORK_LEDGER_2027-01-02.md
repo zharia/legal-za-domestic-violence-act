@@ -1,3 +1,19 @@
+## Current execution snapshot — 2 January 2027 (supersedes older totals below)
+
+- Latest verified `main` head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`.
+- Latest exact-head CI: [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) — completed successfully, full build job passed.
+- Section 1 detailed semantic units: **184/184 accepted; 0 outstanding**.
+- Section 1 structural source/model matrix: **185/185 accepted; 0 mapping gaps**.
+- Whole-Act source-path mappings: **720/720; 0 mapping gaps**.
+- ActRule inventory: **93/93; 0 mapping gaps**. Global semantic assurance remains separate.
+- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **23/52**. Outstanding: **29/52**. U-335 records the remaining 29; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
+- Prescribed-use inventory: **72/72**. Per-use consumer/proof/reverse-traceability acceptance remains open; the 72 inventory is not itself closure.
+- Batch 16A–16F: **6/6 packages defined; 0/6 global package sweeps accepted**. Bounded corrections exist, but global whole-Act assurance is outstanding.
+- Legal/source interpretation holds: **7 named holds U-056/U-076/U-078/U-083/U-096/U-177/U-299**, plus s 6A and commencement/effective-interval questions. Independent qualified South African legal review: **not obtained**.
+
+**Important accounting correction:** the earlier 161/184 and 697/720 figures in the historical entries below are superseded. U-330–U-334 added the final 23 unique section 1 nodes; the accepted totals are now 184/184 and 720/720. Historical entries are retained as dated progress records, not current totals.
+
+
 ## A5 per-occurrence closure — U-335 inventory
 
 The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **24/52 terms have accepted bounded per-occurrence dispositions and 28/52 remain open**. The remaining 28 are enumerated with existing evidence and required closure in `source/a5-remaining-28-term-occurrence-closure-register-2027-01-02.md`.
