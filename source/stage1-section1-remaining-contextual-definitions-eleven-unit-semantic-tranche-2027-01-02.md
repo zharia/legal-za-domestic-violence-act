@@ -1,7 +1,7 @@
 # Section 1 semantic tranche U-329 — remaining contextual and unnumbered definitions (11 units)
 
 **Date:** 2 January 2027  
-**Status:** STAGED — exact-head full CI pending  
+**Status:** ACCEPTED — documentation-synchronised exact-head full CI [53307727796](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53307727796) passed at `9dc88b46a6593272cafc3f3f5c29e06870604353`, including executable model inventory.  
 **Scope:** Eleven canonical source units from U-290's accepted structural inventory.
 
 ## Canonical source-unit inventory
@@ -56,7 +56,7 @@ The A5 source audit records the bounded consumer joins for prescribed, protectio
 - [x] Prescribed and “this Act” external-reference boundaries retained.
 - [x] Sheriff and social-worker external qualification boundaries retained.
 - [x] Existing active-core source mappings and projections inventoried.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Exact-head full CI including executable model inventory — CI 53307727796.
+- [x] Documentation-synchronised exact-head full CI — CI 53307727796.
 
-**Accounting:** U-329's eleven nodes are not counted in the accepted 184-node semantic or 720-unit evidence numerators until exact-head full CI passes. U-083, s 6A commencement, source/effective-interval questions, global A5 and independent legal review remain open.
+**Acceptance:** U-329's eleven nodes are accepted. Section 1 detailed semantic evidence is 178/184; whole-Act unit-level evidence is 714/720. These are evidence-accounting measures, not legal-completeness percentages. U-083, s 6A commencement, source/effective-interval questions, global A5 and independent legal review remain open.
