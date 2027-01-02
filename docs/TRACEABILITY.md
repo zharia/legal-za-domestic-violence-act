@@ -1,3 +1,9 @@
+## U-237 — section 1 domestic-violence form inventory
+
+Source unit: current s 1 definition of “domestic violence” (16 statutory forms). Active model: `DVASection1DomesticViolenceForm`, `dvaSection1DomesticViolenceForms` in `DVAActOnly/DomesticViolenceForms.lean`; typed evidence sum and dispatch predicate in `DVAActOnly/DomesticViolenceUmbrella.lean`. The existing length theorem is now complemented by `dva_s1_domestic_violence_forms_are_nodup` and `dva_s1_every_domestic_violence_form_is_in_inventory`. Consumers include complainant, respondent, s 2, s 3A, s 4A, s 5/s 6, s 7, s 12 and s 18 routes. See the expanded section 1 coverage matrix and `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`.
+
+Implementation code head `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head CI workflow 53223416421 pending at documentation time. U-237 is not accepted until all gates pass. This proves enumeration of the declared type, not legal completeness of the type or exhaustive mapping of every consumer.
+
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
 **Latest accepted code head:** `076c7c7936317800a516a4b41d1ad6264e2bfb5f`; exact-head full CI [53221500353](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53221500353) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full build and executable model inventory.
