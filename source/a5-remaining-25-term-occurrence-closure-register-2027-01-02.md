@@ -1,4 +1,4 @@
-# A5 U-335 — remaining 25-term per-occurrence closure register
+# A5 U-335 — remaining 24-term per-occurrence closure register
 
 **Date:** 2 January 2027  
 **Status:** INVENTORY ACCEPTED; 25 TERM-LEVEL DISPOSITIONS REMAIN OPEN  
@@ -10,9 +10,9 @@
 - Terms with a bounded, accepted per-occurrence disposition: **27/52**.
 - Terms still requiring complete per-occurrence disposition: **25/52**.
 - Prescribed-use inventory: **72/72**. This is a separate inventory and does not imply that every prescribed-use consumer/proof/reverse-traceability closure is accepted.
-- The secondary consolidated-text occurrence index records **886 raw singular exact-string hits** across these 25 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
+- The secondary consolidated-text occurrence index records **874 raw singular exact-string hits** across these 24 terms. These counts are discovery locators only, are not unique hits (terms can overlap), and are not an authoritative legal occurrence denominator. Plural inflections are not uniformly included in that total; U-336 expands the high-volume court/protection-order terms to singular and plural forms. Each must be reconciled to the current Act source text and the applicable amendment/source record before acceptance.
 
-## Accepted per-occurrence disposition baseline — 27 terms
+## Accepted per-occurrence disposition baseline — 28 terms
 
 U-291 closes the 12 domestic-violence component terms: coercive behaviour; controlling behaviour; damage to property; economic abuse; elder abuse; emotional, verbal or psychological abuse; intimidation; physical abuse; related person abuse; sexual abuse; sexual harassment; spiritual abuse.
 
@@ -32,6 +32,7 @@ Further accepted per-occurrence dispositions:
 - Court — `source/section-1-court-definition-consumer-closure-2026-12-25.md` classifies all identified operative DVA court uses in the 3 April 2024 comparison snapshot; U-336 confirms the 196 raw hits and separates TOC/Schedule/external-Act references.
 - Related person — `source/dva-section1-related-person-act-only-consumer-audit-2026-12-29.md` classifies all 20/20 hits: 10 in s 1, four in s 7, two in s 8, two in s 9 and two in s 18. U-083 remains an interpretation hold.
 - Expose a child to domestic violence — U-258 classifies the exact 2/2 hits: s 1(1)(hD) and the definition head; both flow through the umbrella and s 5(2) regression.
+- Harassment — U-265/U-078 classify all 12/12 literal hits: seven in s 1 and five in Schedule/Laws Amended; the paragraph (a) scope issue remains a legal hold.
 
 **Functionary is not counted as closed:** U-297 adds all-seven-route s 18B(3) end-to-end consumer tests, but it is not a complete literal per-occurrence disposition for the ten occurrences of the term “functionary”.
 
@@ -60,7 +61,7 @@ The raw exact-string hit counts below come from `source/a5-secondary-consolidati
 | emergency monetary relief | 2 | U-287/U-332 | classify s 7 application/order and compensation/maintenance route consumers |
 
 | functionary | 10 | U-259/U-297/U-302 | classify all ten occurrences; U-297's s 18B(3) consumer tests do not close the full term occurrence inventory |
-| harassment | 12 | U-265/U-306/U-078 | classify each occurrence, including definition, protection-order and section-specific uses; retain U-078 legal hold |
+
 | integrated electronic repository | 26 | U-289/U-333 | classify each s 6A capture/repository use; do not infer commencement |
 | member of the South African Police Service | 11 | U-289/U-333 | classify definition, actor, peace-officer and other operative references |
 | prescribed | 67 | U-290/U-329; 72/72 prescribed-use inventory | classify all 72 prescribed-use entries by prescribed instrument, actor, information, manner and proof/consumer path |
