@@ -1,3 +1,13 @@
+## 2 January 2027 — U-257 domestic-violence parent, sixteen forms and two nested entry units — ACCEPTED
+
+The section 1 parent `DVA:s1-def:L206:domestic-violence` is mapped to the existing sixteen-form DVA-only inventory. Sixteen top-level source units (a)–(j), including the inserted fA/fB and hA–hD labels, map bijectively to the sixteen `DVASection1DomesticViolenceForm` constructors. Paragraph (i) remains the parent of two nested units: residence entry and workplace/place-of-study entry. Those nested units map to the two existing premises groups; they are not flattened into top-level siblings.
+
+Added forward/reverse mappings, round-trip theorems, exact-image proof, canonical source-ID inventory, nested paragraph-(i) grouping, active-core projections and executable Main inventory output. Existing constituent predicates and regressions are unchanged. The residual harm/reasonable-belief condition remains confined to paragraph (j); no global harm threshold is introduced.
+
+Source record: `source/stage1-section1-domestic-violence-source-units-2027-01-02.md`. Implementation commit: `7d42505d3359a2a2a4b1733a38db3c3a9b9904eb`. Exact-head full CI [53270858825](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53270858825) passed the DVA-only import boundary, whitespace, proof-hole scan, pinned toolchain, complete Lean build and executable model inventory. U-257 implementation is accepted; final documentation-synchronised exact-head CI remains the final gate.
+
+**Quantification:** U-257 maps 19 additional definition-unit nodes (parent + 16 top-level children + two nested paragraph-(i) children). Together with the eight accepted detailed tranches, the mapped tranche total is 49/184 (26.63%). This is not the global A5 accepted numerator.
+
 ## 2 January 2027 — U-256 domestic-relationship parent and six route source units — IMPLEMENTED; CODE CI PASSED, DOCUMENTATION CI PENDING
 
 The section 1 parent `DVA:s1-def:L186:domestic-relationship` and six numbered routes (a)–(f) are now mapped bijectively to the six existing DVA-only route constructors. The mapping preserves the distinction between all six routes; the close-relationship assessment and shared-residence condition remain confined to route (f). Added forward/reverse mappings, round-trip proofs, exact-image proof, active-core projection `act_only_core_s1_domestic_relationship_source_units_map_bijectively_to_routes`, and Main inventory output listing the parent and six child IDs.
