@@ -26,7 +26,7 @@ Added `DVASection10Section13OutcomeNoticeServiceFacts` and `DVASection10Section1
 
 The two recipient service events remain independently identified. No equality or inequality between those event identities is imposed because the Act does not prescribe whether the two services must share an event. The conditional s 10(3) trigger is preserved: absent a variation/set-aside outcome, the composition imposes no s 13 service requirement for this notice.
 
-Named extraction theorems and negative mismatch theorems reject a substituted notice document, wrong respondent and substituted clerk. The active DVA-only core exposes the joined recipient/document/actor facts.
+Named extraction theorems and negative mismatch theorems reject a substituted notice document, wrong respondent and an unqualified s 13 service actor. The active DVA-only core exposes the joined recipient/document facts and both independently qualified s 13 service routes.
 
 ## Verification
 
@@ -34,7 +34,7 @@ Code commits:
 - `c1e84fcf0a4e208211a3b919797d8110452cf56c` — lifecycle composition.
 - `de2936b4a02e7d4a8a972e983e7459ac2eb5940a` — active-core projection.
 
-Exact-head full CI is pending for the active-core head. Acceptance requires all gates, including executable model inventory. Do not mark U-239 accepted until both module and core exact-head workflows pass.
+The first implementation over-constrained s 13 service to the s 10 clerk personally performing both services. This was corrected: s 10(3) retains the clerk's responsibility to cause service, while each actual s 13(1)(a) service independently uses a DVA-qualified actor from the statutory list. The two s 13 event identities remain independent. Exact-head full CI is pending for the corrected code/core heads; do not mark U-239 accepted until both module and core workflows pass.
 
 ## Remaining scope
 
