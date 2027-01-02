@@ -183,22 +183,138 @@ def DVASection1CloseRelationshipAssessmentConcernsParties
   f.complainantIdentity = complainant ∧
     f.respondentIdentity = respondent
 
-/-- Provisional interpretation under U-083: at least one listed
-criterion informs the court's assessment, and the court reaches the stated
-evaluative conclusion. The Act's terminal “or” is preserved in the five-item
-criterion inventory. Whether “with regard to” requires broader collective
-consideration remains reserved for legal review. Evidence is recorded
-separately and is not converted into a cumulative positive-evidence test. -/
+/-- U-083's unresolved scope question is represented explicitly. The
+statutory text lists five criteria joined by a terminal “or”. The model
+retains two candidate readings without selecting one as settled law:
+(1) all five criteria must be considered; or
+(2) one or more criteria may inform the court's assessment.
+Neither interpretation converts consideration into a requirement for
+positive evidence on every criterion. -/
+inductive DVASection1CloseRelationshipCriteriaInterpretation
+  | allFiveCriteriaConsidered
+  | oneOrMoreCriteriaConsidered
+  deriving DecidableEq, Repr
+
+def dvaSection1CloseRelationshipCriteriaInterpretations :
+    List DVASection1CloseRelationshipCriteriaInterpretation :=
+  [ .allFiveCriteriaConsidered, .oneOrMoreCriteriaConsidered ]
+
+def DVASection1CloseRelationshipCriteriaScopeSatisfied
+    (interpretation : DVASection1CloseRelationshipCriteriaInterpretation)
+    (criteriaConsidered : List DVASection1CloseRelationshipCriterion) : Prop :=
+  match interpretation with
+  | .allFiveCriteriaConsidered =>
+      ∀ criterion, criterion ∈ dvaSection1CloseRelationshipCriteria →
+        criterion ∈ criteriaConsidered
+  | .oneOrMoreCriteriaConsidered => criteriaConsidered ≠ []
+
+def DVASection1CloseRelationshipAssessmentValidUnder
+    (interpretation : DVASection1CloseRelationshipCriteriaInterpretation)
+    (f : DVASection1CloseRelationshipAssessment) : Prop :=
+  DVASection1CloseRelationshipCriteriaScopeSatisfied
+    interpretation f.criteriaConsidered ∧
+  f.courtDeterminesCloseRelationship
+
+/-- Provisional default under U-083: one or more listed criteria inform the
+court's assessment. This alias preserves the prior model behaviour while
+the alternative all-five reading remains explicit and testable. -/
 def DVASection1CloseRelationshipAssessmentValid
     (f : DVASection1CloseRelationshipAssessment) : Prop :=
-  f.criteriaConsidered ≠ [] ∧
-    f.courtDeterminesCloseRelationship
+  DVASection1CloseRelationshipAssessmentValidUnder
+    .oneOrMoreCriteriaConsidered f
+
+theorem dva_s1_close_relationship_criteria_interpretations_are_two :
+    dvaSection1CloseRelationshipCriteriaInterpretations.length = 2 := by decide
+
+theorem dva_s1_close_relationship_criteria_interpretations_are_nodup :
+    dvaSection1CloseRelationshipCriteriaInterpretations.Nodup := by decide
+
+theorem dva_s1_close_relationship_default_preserves_one_or_more_reading
+    (f : DVASection1CloseRelationshipAssessment) :
+    DVASection1CloseRelationshipAssessmentValid f =
+      DVASection1CloseRelationshipAssessmentValidUnder
+        .oneOrMoreCriteriaConsidered f := rfl
+
+theorem dva_s1_close_relationship_all_five_reading_requires_each_criterion
+    (f : DVASection1CloseRelationshipAssessment)
+    (h : DVASection1CloseRelationshipAssessmentValidUnder
+      .allFiveCriteriaConsidered f) :
+    ∀ criterion, criterion ∈ dvaSection1CloseRelationshipCriteria →
+      criterion ∈ f.criteriaConsidered :=
+  h.1
+
+theorem dva_s1_close_relationship_one_or_more_reading_requires_nonempty_criteria
+    (f : DVASection1CloseRelationshipAssessment)
+    (h : DVASection1CloseRelationshipAssessmentValidUnder
+      .oneOrMoreCriteriaConsidered f) :
+    f.criteriaConsidered ≠ [] :=
+  h.1
 
 theorem dva_s1_close_relationship_requires_nonempty_criteria_and_court_evaluation
     (f : DVASection1CloseRelationshipAssessment)
     (h : DVASection1CloseRelationshipAssessmentValid f) :
     f.criteriaConsidered ≠ [] ∧ f.courtDeterminesCloseRelationship :=
-  h
+  ⟨h.1,h.2⟩
+
+def dvaSection1CloseRelationshipAllFiveFixture :
+    DVASection1CloseRelationshipAssessment :=
+  { complainantIdentity := 1
+    respondentIdentity := 2
+    evidenceForCriterion := fun _ => True
+    criteriaConsidered := dvaSection1CloseRelationshipCriteria
+    courtDeterminesCloseRelationship := True }
+
+def dvaSection1CloseRelationshipSingleCriterionFixture :
+    DVASection1CloseRelationshipAssessment :=
+  { complainantIdentity := 3
+    respondentIdentity := 4
+    evidenceForCriterion := fun _ => False
+    criteriaConsidered := [.degreeOfTrust]
+    courtDeterminesCloseRelationship := True }
+
+example :
+    DVASection1CloseRelationshipAssessmentValidUnder
+      .allFiveCriteriaConsidered dvaSection1CloseRelationshipAllFiveFixture := by
+  simp [DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
+    dvaSection1CloseRelationshipAllFiveFixture,
+    dvaSection1CloseRelationshipCriteria]
+
+example :
+    DVASection1CloseRelationshipAssessmentValid
+      dvaSection1CloseRelationshipSingleCriterionFixture := by
+  simp [DVASection1CloseRelationshipAssessmentValid,
+    DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
+    dvaSection1CloseRelationshipSingleCriterionFixture]
+
+example :
+    ¬ DVASection1CloseRelationshipAssessmentValidUnder
+      .allFiveCriteriaConsidered
+      dvaSection1CloseRelationshipSingleCriterionFixture := by
+  simp [DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
+    dvaSection1CloseRelationshipSingleCriterionFixture,
+    dvaSection1CloseRelationshipCriteria]
+
+example :
+    ¬ DVASection1CloseRelationshipAssessmentValidUnder
+      .oneOrMoreCriteriaConsidered
+      { dvaSection1CloseRelationshipSingleCriterionFixture with
+        criteriaConsidered := [] } := by
+  simp [DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
+    dvaSection1CloseRelationshipSingleCriterionFixture]
+
+example :
+    ¬ DVASection1CloseRelationshipAssessmentValidUnder
+      .oneOrMoreCriteriaConsidered
+      { dvaSection1CloseRelationshipSingleCriterionFixture with
+        courtDeterminesCloseRelationship := False } := by
+  simp [DVASection1CloseRelationshipAssessmentValidUnder,
+    DVASection1CloseRelationshipCriteriaScopeSatisfied,
+    dvaSection1CloseRelationshipSingleCriterionFixture]
+
 
 structure DVASection1DomesticRelationshipEvidence where
   complainantIdentity : Nat

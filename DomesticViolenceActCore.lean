@@ -3167,6 +3167,19 @@ theorem act_only_core_s13_1_b_shared_residence_personal_service_uses_DVA_clerk
   simpa [DVASection13ServiceActorQualifies,hClerk] using h.1
 
 
+theorem act_only_core_s1_close_relationship_preserves_two_U083_interpretations :
+    dvaSection1CloseRelationshipCriteriaInterpretations.length = 2 ∧
+      dvaSection1CloseRelationshipCriteriaInterpretations.Nodup :=
+  ⟨dva_s1_close_relationship_criteria_interpretations_are_two,
+   dva_s1_close_relationship_criteria_interpretations_are_nodup⟩
+
+theorem act_only_core_s1_close_relationship_default_is_provisional_one_or_more
+    (assessment : DVASection1CloseRelationshipAssessment) :
+    DVASection1CloseRelationshipAssessmentValid assessment =
+      DVASection1CloseRelationshipAssessmentValidUnder
+        .oneOrMoreCriteriaConsidered assessment :=
+  dva_s1_close_relationship_default_preserves_one_or_more_reading assessment
+
 theorem act_only_core_s1_close_relationship_has_five_enacted_criteria :
     dvaSection1CloseRelationshipCriteria.length = 5 :=
   dva_s1_close_relationship_has_five_criteria
