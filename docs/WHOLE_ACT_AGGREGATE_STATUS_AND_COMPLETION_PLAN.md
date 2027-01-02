@@ -1,10 +1,18 @@
-## 2 January 2027 — U-279 Director-General parent source-unit mapping — IMPLEMENTATION ACCEPTED; DOCUMENTATION CI PENDING
+## 2 January 2027 — U-280 disability parent and six impairment domains — IMPLEMENTED; VERIFICATION PENDING
+
+The single unnumbered parent `DVA:s1-def:L182:disability` maps to six impairment domains (physical, sensory, communication, intellectual, mental and psychological). These are internal alternatives, not enacted paragraph children. The existing qualification retains moderate OR severe limitation, actual functional/daily-activity limitation, and impairment causation as cumulative limbs. Added exact parent-to-six-domain image and extraction of all three qualification limbs.
+
+Source record: `source/stage1-section1-disability-source-unit-2027-01-02.md`. Implementation commit `5d45cea7432139f94f2ed46e1fc7486dc83209dd`; Main inventory repair `10c2481ba3ad695c5e0c36130fa4539aca4e3564` adds the missing executable output. Exact-head full CI pending after repair.
+
+**Quantification:** U-280 adds one parent node under verification. Accepted detailed section 1 coverage is 144/184 (78.26%) after U-271–U-279; U-280 would bring it to 145/184 (78.80%) after exact-head and documentation-synchronised acceptance. This is not the global A5 per-use consumer acceptance numerator.
+
+## 2 January 2027 — U-279 Director-General parent source-unit mapping — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L180:director-general` maps to the existing `.justiceAndConstitutionalDevelopment` office constructor. The mapping does not identify an incumbent or import appointment/public-service law, and it keeps the defined title distinct from the separately named health and communications Director-General offices.
 
-Source record: `source/stage1-section1-director-general-source-unit-2027-01-02.md`. Implementation exact-head full CI [53278313593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278313593) passed all stages, including executable model inventory. Documentation-synchronised CI pending.
+Source record: `source/stage1-section1-director-general-source-unit-2027-01-02.md`. Implementation exact-head full CI [53278313593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278313593) and documentation-synchronised exact-head CI [53278596089](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278596089) passed. U-279 is accepted.
 
-**Quantification:** U-279 adds one parent node under verification. Accepted detailed section 1 coverage is 143/184 (77.72%) after U-271–U-278; U-279 will bring it to 144/184 (78.26%) after its documentation-synchronised acceptance. This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-279 adds one accepted parent node. Accepted detailed section 1 coverage is 144/184 (78.26%) after U-271–U-279. This is not the global A5 per-use consumer acceptance numerator.
 
 ## 2 January 2027 — U-278 electronic-disclosure parent and three statutory routes — ACCEPTED
 
