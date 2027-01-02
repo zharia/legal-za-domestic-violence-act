@@ -42,6 +42,6 @@ Existing section 2A, 2B, 4(3) and 18B(3) consumers continue to consume `DVASecti
 
 This closes the identified identity-binding defect for the social-worker route in the active DVA-only functionary model. It is a bounded A5/U-157 consumer correction, not closure of the 52-term audit or the 184-node section 1 definition-unit audit. Source/version intervals, other definition consumers, Batch 16 global assurance, statutory interpretation/commencement holds and independent legal review remain separate gates.
 
-**Implementation commits:** `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`, `9653ce15`, `c5e3a9bc`, `0706dc78`, `7197407f`.
+**Implementation commits:** `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`, `9653ce15`, `c5e3a9bc`, `0706dc78`, `7197407f`, `243143e0`, `3ebca747`, `564716b6`, `d2f3720c`, `de984411`.
 
 **Verification:** exact-head full CI is pending. Do not mark this increment accepted until the exact final `main` head passes the complete Lean workflow, including executable model inventory.

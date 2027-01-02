@@ -5,13 +5,13 @@ Mapped four additional canonical source units: DVA:s1-def:L354:functionary; DVA:
 **Quantification:** 4 additional nodes mapped out of the 184-node section 1 definition-unit denominator (2.17% for this tranche). This is not the global accepted numerator and does not imply that only four nodes had prior model coverage. The remaining 180 nodes are not covered by this tranche. Full A5/U-157 and Stage 1 remain OPEN; exact-head full CI is pending.
 
 ---
-## 2 January 2027 — U-247 social-worker functionary identity continuity (implemented; verification pending)
+## 2 January 2027 — U-247 social-worker functionary identity continuity — ACCEPTED
 
-The active DVA-only social-worker functionary route no longer relies on an uncorrelated `Prop`. The canonical `DVASection1SocialWorkerFacts` now lives in `DVAActOnly/Definitions.lean` and carries person identity plus an opaque external-registration qualification. `DVASection1FunctionaryDetailedQualifies` requires the nested evidence identity to equal the functionary identity. The simple section 1 functionary evidence constructor also consumes the typed record. Updated ss 2A, 2B, 4(3) and 18B(3) fixtures/consumers. Positive, wrong-person negative and failed-qualification regressions plus an extraction theorem are present.
+The active DVA-only social-worker functionary route now uses identity-bound DVASection1SocialWorkerFacts. Its nested evidence identity must equal the functionary identity. The same canonical typed facts are used by the simple section 1 inventory. Sections 2A, 2B, 4(3) and 18B(3) consumers were updated, with positive, wrong-person negative and failed-qualification regressions and an extraction theorem.
 
-Source: `source/dva-section1-social-worker-identity-bound-functionary-2027-01-02.md`. Code commits: `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`, `9653ce15`, `c5e3a9bc`, `0706dc78`. The source/A5 audit and consumer notes have been synchronized. Exact-head workflow [53243213324](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53243213324) is in progress at implementation head `1ed089655aecc09430f658744b374e7c7e15c493`; do not mark U-247 accepted until the final documentation-synchronized head passes full CI and executable model inventory.
+Source: source/dva-section1-social-worker-identity-bound-functionary-2027-01-02.md. Exact-head full CI [53244045092](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53244045092) passed at de984411b396a613777d1129b1257d84a247e251, including executable model inventory. Earlier proof-script failures 53243340133 and 53243704379 were corrected in commits 564716b6, d2f3720c and de984411. This status-sync commit receives its own exact-head CI run.
 
-**Boundary:** this closes only the identified social-worker identity-continuity defect. A5/U-157, the 184-node section 1 definition-unit audit, whole-Act Stage 1, Batch 16A–16F, source/commencement holds and independent legal review remain open.
+**Boundary:** U-247 is accepted as a bounded correction only. The global A5/U-157 audit, 184-node section 1 closure, Stage 1, Batch 16A–16F, legal/source holds and independent legal review remain open.
 
 ---
 
