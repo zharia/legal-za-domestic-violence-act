@@ -11,13 +11,13 @@ The bounded occurrence map is accepted, but “capture” is not counted as a cl
 
 ## U-341 — child 25-occurrence classification — bounded map recorded; source/effective-interval gates remain open
 
-U-341 assigns all 25 located “child” hits to the preamble, s 1 definitions and ss 2A, 2B, 4, 5, 7, 18B and 19. The existing DVA-only consumers preserve the under-18 boundary and distinguish child-in-care complainant status, independent s 4(4) application capacity, conditional s 5 investigation and s 7 protection routes, the s 18B class-level obligation and the s 19 child-recipient branch. Source: `source/a5-u341-child-25-occurrence-disposition-2027-01-02.md`.
+U-341 assigns 25 singular “child” hits plus four “children” inflection matches to the preamble, s 1 definitions and ss 2A, 2B, 4, 5, 7, 18B and 19. The plural forms include one additional operative s 18B(2)(d) child-class use, a preamble occurrence and two opaque external-institution/statute references. The existing DVA-only consumers preserve the under-18 boundary and distinguish child-in-care complainant status, independent s 4(4) application capacity, conditional s 5 investigation and s 7 protection routes, the s 18B class-level obligation and the s 19 child-recipient branch. Source: `source/a5-u341-child-25-occurrence-disposition-2027-01-02.md`.
 
 This is a bounded occurrence classification, not term closure. Exact paragraph-by-paragraph primary-source reconciliation, per-use reverse-traceability acceptance and the Act 14/2021 s 2 effective interval remain open. No external child-law definition is imported.
 
 
-**Current main:** `54b7ca35bf31a6980b8e2a65d80adec315ac442d`  
-**Exact-head full CI:** [53314133997](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53314133997) — passed.
+**Current main:** `c0e9d5a11f4757dbfcca07af5aec01f1af93df97`  
+**Exact-head full CI:** pending; preceding exact-head documentation CI [53316869836](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53316869836) passed.
 
 ## U-340 — capture nine-occurrence disposition — bounded mapping accepted; U-082 remains open
 

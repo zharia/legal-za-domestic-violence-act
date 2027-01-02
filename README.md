@@ -9,7 +9,7 @@
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340: nine “capture” occurrences mapped to 17 DVA-only consumer kinds; U-082 remains open.
-- U-341: 25 “child” occurrences classified; primary-source/effective-interval and per-use acceptance remain open.
+- U-341: 25 singular “child” hits plus four “children” inflection matches classified; primary-source/effective-interval and per-use acceptance remain open.
 - Legal/source holds U-056, U-076, U-078, U-083, U-096, U-177 and U-299, s 6A/commencement questions, and independent qualified South African legal review remain outstanding.
 
 The exact acceptance denominators are separate; they must not be added into a single completion percentage. See `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md` and `docs/ACTIVE_EXECUTION_HANDOFF.md` for the controlling task queue and resume instructions.
