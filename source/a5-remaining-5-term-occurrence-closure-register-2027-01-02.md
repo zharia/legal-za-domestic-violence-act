@@ -4,7 +4,7 @@ U-366 completes the statutory source-use-site to consumer bijection for capture.
 
 **Capture/U-082 is accepted within the binding Act-only scope.** Actual repository establishment, directive publication/content and external operational availability are not acceptance requirements. The DVA's s 6A reference remains represented; its commencement boundary is unresolved and no date is inferred.
 
-The accepted numerator is now **50/52**, with **2/52 open**: close relationship and harassment. The two remaining terms have 16 raw secondary-index hits; that is a discovery count, not a legal denominator.
+The accepted numerator is now **50/52**, with **2/52 open**: close relationship/U-083 and harassment/U-078. The two remaining terms have 16 raw secondary-index hits; that is a discovery count, not a legal denominator.
 
 # A5 U-335 — remaining 5-term per-occurrence closure register
 
@@ -115,4 +115,4 @@ A term closes only when the repository contains:
 
 Do not use the secondary hit counts as acceptance denominators. Do not infer an operative consumer merely from a lexical match. Keep external enactments, delegated instruments, commencement and effective-interval questions opaque/open where the repository's source evidence does not establish them.
 
-**Next batch order:** resolve the remaining four bounded term dispositions in this order: child (primary-source/effective-interval and reverse traceability); clerk of court (source/version and external appointment boundary); close relationship/U-083 (legal interpretation); harassment/U-078 (paragraph (a) scope interpretation). U-359–U-363 are accepted A5 term closures; U-340/U-366/U-082 close capture within the Act-only corpus; U-342/U-365/U-368 close the clerk term within the Act-only corpus; U-343 remains open under its stated interpretation hold.
+**Next batch order:** the two remaining A5 term dispositions are close relationship/U-083 and harassment/U-078. Child (U-341/U-364/U-367), clerk (U-342/U-365/U-368) and capture (U-340/U-366/U-082) are accepted within the Act-only corpus. U-369/U-370 make the two remaining legal interpretation alternatives explicit and testable; neither can be declared legally resolved by engineering.

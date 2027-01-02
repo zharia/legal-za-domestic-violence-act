@@ -44,7 +44,7 @@ The Act 14/2021 s 2 commencement interval remains unresolved under the permitted
 
 - Section 1 detailed semantic units: **184/184 accepted**.
 - Whole-Act source-path mapping: **720/720**; ActRule inventory: **93/93**.
-- A5 candidate terms: **52/52 inventoried; 48/52 accepted; 4/52 open**
+- A5 candidate terms: **52/52 inventoried; 50/52 accepted; 2/52 open**
 - Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability assurance remains open.
 - Batch 16A–16F: **0/6 global sweeps accepted**.
 - U-340/U-366: nine “capture” occurrences mapped to 17 statutory source-use-site classes and 17 consumer kinds; U-082 accepted within Act-only scope. s 6A commencement remains unresolved.
@@ -1258,4 +1258,4 @@ Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A�
 
 ## Current execution status
 
-The controlling quantified checkpoint is [`docs/EXECUTION_STATUS_2027-01-02.md`](docs/EXECUTION_STATUS_2027-01-02.md). A5: **47/52 accepted; 5/52 open**. The project remains **IN PROGRESS — NOT COMPLETE**; see the canonical ledger for remaining technical, interpretation, commencement and independent legal-review gates.
+The controlling checkpoint is [`docs/EXECUTION_STATUS_2027-01-02.md`](docs/EXECUTION_STATUS_2027-01-02.md) at HEAD `d5579818cbf5ae52a70f339a98f47d207dd364ac`; exact-head full CI [53340204197](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53340204197) passed. A5: **50/52 accepted; 2/52 open** (U-083 close relationship and U-078 harassment). Batch 16A–16F global acceptance remains 0/6; U-157, other statutory holds and independent legal review remain open. Project status: **IN PROGRESS — NOT COMPLETE**.
