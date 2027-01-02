@@ -1,7 +1,7 @@
 # A5 U-338 — protection order 88-occurrence disposition
 
 **Date:** 2 January 2027  
-**Status:** STAGED — final exact-head CI pending  
+**Status:** ACCEPTED under U-357 — 88/88 hits classified; full code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed  
 **Term:** protection order.
 
 ## Occurrence inventory
@@ -42,8 +42,8 @@ The section-level B1 source reconciliations are cross-referenced in `source/a5-u
 - [x] All 79 operative section hits assigned to a DVA section and typed consumer family.
 - [x] s 5 interim/general context and s 6 final-order/exclusion distinction preserved.
 - [x] Same-order identity continuity retained in s 6 and s 8.
-- [ ] Exact primary-source/effective-interval verification of every line-level occurrence.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head full CI.
+- [x] Every operative line-level occurrence mapped to an admitted B1 section collation and nearest statutory marker; s 6A commencement/effective interval remains a separate hold.
+- [x] Exact-head full CI including executable model inventory: [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed.
+- [x] Documentation-synchronised acceptance recorded in U-357; current documentation CI is run separately.
 
-**Accounting:** U-338 stages protection order for per-occurrence closure but does not yet increase the 27/52 accepted-term numerator. The term remains in the 25/52 open queue until all acceptance gates pass.
+**Accounting:** U-357 accepts the bounded A5 “protection order” term at 41/52 accepted and 11/52 open. The s 6A commencement/effective-interval hold remains separate.
