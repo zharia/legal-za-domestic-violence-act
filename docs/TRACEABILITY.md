@@ -1,3 +1,19 @@
+## U-330–U-334 — ACCEPTED; final 23 detailed section 1 nodes
+
+- **U-330 (1):** elder-abuse parent; Older Persons Act reference remains opaque.
+- **U-331 (1):** electronic communications identity number; corrected vacuous predicate to reject empty technical labels while retaining origin OR destination.
+- **U-332 (10):** emergency monetary relief parent, compensation/maintenance routes and seven numbered compensation categories. Added the open residual “other monetary loss” positive case, no-loss negative and non-pending maintenance negative.
+- **U-333 (10):** eight institutional/professional definition parents and the two cumulative public-health-official children.
+- **U-334 (1):** electronic-disclosure parent; common DVA-service condition and three route alternatives, with U-318 child mapping retained.
+
+Documentation-synchronised exact-head full CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) passed all gates, including the complete Lean build and executable model inventory, at `f8c2cff8ab67bf2c83e1b59b7ae9d3690e886adc`.
+
+<badge color="success">184/184 detailed semantic nodes accepted</badge>
+
+The 184-node section 1 semantic/proof/test/consumer audit is now closed. Whole-Act unit-level evidence is **720/720**. The source-path mapping is also 720/720. These are formalisation and evidence-completeness results, not a certification of legal correctness or whole-project completion.
+
+**Remaining work is no longer the 184-node section 1 semantic tranche.** Global A5 per-occurrence consumer closure, whole-Act Batch 16A–16F assurance, source/effective-interval reconciliation, the eight legal/source interpretation holds, and independent qualified South African legal review remain open.
+
 ## Accounting reconciliation — 2 January 2027
 
 A denominator audit found that three later semantic revalidation batches had been added to the numerator a second time: U-313/U-314 re-audit nodes already counted under U-254/U-255; U-316/U-317 re-audit nodes already counted under U-252/U-253; and U-324 re-audits the seven domestic-relationship nodes already counted under U-256. Their proof/test improvements remain accepted, but they add **zero new source nodes**. The previous 178/184 and 714/720 totals were therefore overstated by 17. The corrected current totals are **161/184 detailed semantic nodes** and **697/720 unit-level evidence nodes**, leaving **23** in each accounting denominator. The source-path mapping remains 720/720. This correction does not discard any implementation or proof work.
