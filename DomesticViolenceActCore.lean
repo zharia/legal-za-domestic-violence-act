@@ -1901,6 +1901,18 @@ theorem act_only_core_s5_1a_a_family_advocate_requires_same_DVA_child_and_court
    (dva_s5_1a_a_binds_same_child_and_court f h).2,
    dva_s5_1a_a_family_advocate_route_requires_DVA_child f h⟩
 
+theorem act_only_core_s5_1a_a_family_advocate_requires_identity_bound_qualification_and_area
+    (f : DVASection5FamilyAdvocateInvestigationFacts)
+    (h : DVASection5FamilyAdvocateInvestigationQualifies f) :
+    f.familyAdvocateQualification.personIdentity = f.familyAdvocateIdentity ∧
+    f.familyAdvocateArea.familyAdvocateIdentity = f.familyAdvocateIdentity ∧
+    f.familyAdvocateArea.courtIdentity = f.applicationCourtIdentity ∧
+    f.familyAdvocateArea.courtWithinAdvocateArea :=
+  ⟨dva_s5_1a_a_family_advocate_qualification_is_same_person f h,
+   (dva_s5_1a_a_family_advocate_area_is_same_person_and_court f h).1,
+   (dva_s5_1a_a_family_advocate_area_is_same_person_and_court f h).2,
+   dva_s5_1a_a_requires_family_advocate_area_to_cover_application_court f h⟩
+
 theorem act_only_core_s5_1a_b_designated_social_worker_requires_same_DVA_child_and_court
     (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
     (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
@@ -1912,6 +1924,14 @@ theorem act_only_core_s5_1a_b_designated_social_worker_requires_same_DVA_child_a
    (dva_s5_1a_b_binds_same_child_and_court f h).2,
    dva_s5_1a_b_designated_social_worker_route_requires_DVA_child f h,
    dva_s5_1a_b_requires_court_opinion_of_need_for_care_and_protection f h⟩
+
+theorem act_only_core_s5_1a_b_designated_social_worker_requires_same_person_for_s17_and_s47
+    (f : DVASection5DesignatedSocialWorkerInvestigationFacts)
+    (h : DVASection5DesignatedSocialWorkerInvestigationQualifies f) :
+    f.dvaSocialWorkerEvidence.personIdentity = f.designatedSocialWorkerIdentity ∧
+    f.designatedSocialWorkerQualification.personIdentity = f.designatedSocialWorkerIdentity :=
+  ⟨dva_s5_1a_b_designated_social_worker_DVA_registration_is_same_person f h,
+   dva_s5_1a_b_designated_social_worker_qualification_is_same_person f h⟩
 
 
 theorem act_only_core_s7_5_c_child_address_rule_requires_DVA_child_and_protected_person
