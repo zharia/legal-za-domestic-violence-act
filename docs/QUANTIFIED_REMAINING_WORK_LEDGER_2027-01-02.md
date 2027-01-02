@@ -6,7 +6,7 @@
 - Section 1 structural source/model matrix: **185/185 accepted; 0 mapping gaps**.
 - Whole-Act source-path mappings: **720/720; 0 mapping gaps**.
 - ActRule inventory: **93/93; 0 mapping gaps**. Global semantic assurance remains separate.
-- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **23/52**. Outstanding: **29/52**. U-335 records the remaining 29; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
+- A5 candidate inventory: **52/52**. Accepted bounded term-level per-occurrence dispositions: **24/52**. Outstanding: **28/52**. U-335 records the remaining 28; U-336 is staged for complainant/respondent/court/protection order and adds zero until its source-first acceptance gates pass.
 - Prescribed-use inventory: **72/72**. Per-use consumer/proof/reverse-traceability acceptance remains open; the 72 inventory is not itself closure.
 - Batch 16A–16F: **6/6 packages defined; 0/6 global package sweeps accepted**. Bounded corrections exist, but global whole-Act assurance is outstanding.
 - Legal/source interpretation holds: **7 named holds U-056/U-076/U-078/U-083/U-096/U-177/U-299**, plus s 6A and commencement/effective-interval questions. Independent qualified South African legal review: **not obtained**.
@@ -16,7 +16,7 @@
 
 ## A5 per-occurrence closure — U-335 inventory
 
-The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **23/52 terms have accepted bounded per-occurrence dispositions and 29/52 remain open**. The remaining 29 are enumerated with existing evidence and required closure in `source/a5-remaining-29-term-occurrence-closure-register-2027-01-02.md`.
+The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **24/52 terms have accepted bounded per-occurrence dispositions and 28/52 remain open**. The remaining 28 are enumerated with existing evidence and required closure in `source/a5-remaining-28-term-occurrence-closure-register-2027-01-02.md`.
 
 The secondary consolidated-text index records 1,114 raw exact-string hits across the 29 remaining terms. This is a discovery locator only, not an authoritative or unique occurrence denominator. Every hit must be reconciled to current primary-source text and classified before closure. The prescribed-use inventory remains **72/72**; that does not mean all 72 use sites have completed consumer/proof/reverse-traceability closure.
 
