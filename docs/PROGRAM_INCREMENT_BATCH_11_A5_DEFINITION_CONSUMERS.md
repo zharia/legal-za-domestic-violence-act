@@ -2,9 +2,19 @@
 
 Mapped four additional canonical source units: DVA:s1-def:L354:functionary; DVA:s-1:L356:a; DVA:s-1:L359:b; and DVA:s1-def:L548:social-worker. Each now has an explicit active DVA-only predicate, source/version reference, proof/test anchor and reverse source-unit reference. The social-worker route now binds its opaque s 17 registration qualification to the same identified functionary. Source record: source/stage1-section1-functionary-social-worker-semantic-tranche-2027-01-02.md; nested audit addendum: source/whole-act-nested-unit-audit-2026-12-29.md.
 
-**Quantification:** 4 additional nodes mapped out of the 184-node section 1 definition-unit denominator (2.17% for this tranche). This is not the global accepted numerator and does not imply that only four nodes had prior model coverage. The remaining 180 nodes are not covered by this tranche. Full A5/U-157 and Stage 1 remain OPEN; exact-head full CI is pending.
+**Quantification:** 4 additional nodes mapped out of the 184-node section 1 definition-unit denominator (2.17% for this tranche). This is not the global accepted numerator and does not imply that only four nodes had prior model coverage. The remaining 180 nodes are not covered by this tranche. Full A5/U-157 and Stage 1 remain OPEN; exact-head full CI [53244045092](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53244045092) passed, including executable model inventory.
 
 ---
+## 2 January 2027 — U-248 protected-person identity continuity — IMPLEMENTED; VERIFICATION PENDING
+
+The DVA-only model now binds protected-person status evidence to the identity of the person who is the subject of the relevant reporting, care or maintenance facts. Added DVASection1ProtectedPersonFacts and the canonical disability-evidence constructor. Identity equality is enforced in the s 2A and s 2B reporting predicates, the s 2B procedure and recipient links, care-recipient qualification, and s 7(4)(b) emergency-maintenance qualification. Section 2A protection/recipient links inherit the identity check through DVASection2AReportingTrigger. Section 4 on-behalf and functionary care-giver consumers were migrated. Main.lean's executable inventory reports the identity-bound protected-person and social-worker paths.
+
+Regression coverage includes positive child, disability and older-person status cases plus four mismatched-identity negative cases (s 2A, s 2B, care recipient and emergency maintenance). Identity-extraction theorems expose the joins. The external Older Persons Act qualification remains opaque.
+
+Source/proof/test record: source/dva-section1-protected-person-identity-bound-consumer-2027-01-02.md. Implementation snapshot 406eb0985e3bde97482523b03bfd111ce1a9a548 passed the complete Lean build in [CI 53246905345](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53246905345); executable model inventory is still running. Earlier runs 53245389929, 53245946692 and 53246517326 exposed proof-script/fixture construction defects; these were corrected before the current implementation snapshot. The documentation-synchronised head must still pass all CI gates before U-248 is accepted.
+
+**Boundary:** U-248 is a bounded consumer correction, not global A5/U-157 acceptance. The 184-node section 1 audit, whole-Act Stage 1, Batch 16A–16F, legal/source/commencement holds and independent South African legal review remain open.
+
 # Program Increment — Batch 11: Section 1 definition-consumer audit (A5)
 
 **Status:** Candidate inventory accepted; exhaustive definition-consumer closure remains OPEN (2 January 2027)  
