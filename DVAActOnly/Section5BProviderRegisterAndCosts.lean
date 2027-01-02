@@ -614,6 +614,7 @@ example : ¬ DVASection5BProviderRegisterEntryQualifies
               overElectronicCommunicationNetwork := True
               isBroadcastingServiceUnderReferencedDefinition := False } }
       canProvideInformationUnderSection5B1b := True
+      canProvideInformationToCourt := fun _ => True
       providerName := "Provider"
       physicalAddress := "Physical address"
       postalAddress := "Postal address"
