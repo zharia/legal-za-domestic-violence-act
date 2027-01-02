@@ -1,3 +1,8 @@
+## U-336 — STAGED; four high-volume A5 terms
+
+U-336 has consolidated existing DVA-only definition models and consumer evidence for complainant, respondent, court and protection order. Its staged record is `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`.
+
+The secondary index reports 210/108/196/83 raw hits for these four terms, but these are not authoritative occurrence denominators. U-336 therefore adds **zero** to the accepted A5 numerator: **23/52 accepted; 29/52 remain open**. Outstanding gates are primary-source occurrence denominator, provision-level operative/non-operative classification, per-use consumer/proof/test mapping, reverse traceability, and exact-head CI after repairs. No closure claim is made.
 ## A5 per-occurrence closure — U-335 inventory
 
 The 184-node section 1 semantic audit is complete, but the distinct A5 per-occurrence audit is not. The 52-term candidate inventory is complete; **24/52 terms have accepted bounded per-occurrence dispositions and 28/52 remain open**. The remaining 28 are enumerated with existing evidence and required closure in `source/a5-remaining-28-term-occurrence-closure-register-2027-01-02.md`.
