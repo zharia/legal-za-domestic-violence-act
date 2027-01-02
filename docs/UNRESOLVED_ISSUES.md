@@ -1,10 +1,10 @@
-## U-250 section 5(1A)(a) Family Advocate identity and territorial-context integrity — Family Advocate qualification and court-area evidence must bind the same actors and court
+## U-250 — section 5(1A)(a) Family Advocate identity and territorial-context integrity — CLOSED
 
 The s 5(1A)(a) model previously represented the Family Advocate's external qualification and the proposition that the application court lies within that advocate's area as uncorrelated propositions. It now carries identity-bearing qualification facts and area facts. The qualification identity must equal the Family Advocate identity; the area record must identify both that advocate and the exact application court; and the court-within-area proposition must hold.
 
 Added extraction theorems for the actor identity, court identity and area condition. Positive fixture updated. Negative regressions reject a different qualification person, false external qualification, different area advocate, different court, and false area condition. The referenced Mediation in Certain Divorce Matters Act remains opaque.
 
-Source record: `source/dva-section5-family-advocate-identity-and-area-2027-01-02.md`. Implementation commits: `bf92ee43`, `56fc08b8`, `6fa2d306`. Exact-head full CI [53249985648](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249985648) passed every gate, including executable model inventory, at implementation head `6fa2d30698efa452c3ca4d270657bd2a0d489dcf`. Documentation-synchronised exact-head CI remains required before U-250 is accepted.
+Source record: `source/dva-section5-family-advocate-identity-and-area-2027-01-02.md`. Implementation commits: `bf92ee43`, `56fc08b8`, `6fa2d306`. Exact-head full CI [53249985648](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53249985648) passed every gate, including executable model inventory, at implementation head `6fa2d30698efa452c3ca4d270657bd2a0d489dcf`. Documentation-synchronised exact-head full CI [53250587463](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53250587463) passed at head `d0cea6d3795faa8a5c48fc9c909b0b160baa97bf`, including the complete Lean build and executable model inventory. U-250 is accepted.
 
 **Boundary:** U-250 is a bounded section 5(1A)(a) correction; it does not close A5/U-157, whole-Act Stage 1, Batch 16A–16F, legal/source/commencement holds or independent South African legal review.
 
