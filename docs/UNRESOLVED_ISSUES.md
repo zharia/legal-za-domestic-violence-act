@@ -1,8 +1,19 @@
-## U-237 — s 1 domestic-violence form inventory (verification pending)
+## Latest checkpoint — 2 January 2027: U-237 accepted; s 1 form inventory exhaustiveness
 
-The declared 16-form inventory now has a duplicate-free proof and a theorem that every constructor occurs in the list. This closes the narrow internal list/type completeness gap left by the prior length theorem. Implementation: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; source: `source/b2-s1-domestic-violence-form-inventory-exhaustiveness-2027-01-02.md`; matrix: `source/section-1-definitions-coverage-matrix.md`.
+**Accepted code head:** `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`; exact-head full CI [53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421) passed every gate, including executable model inventory. The declared 16-form s 1 domestic-violence inventory is now proved duplicate-free and exhaustive over the declared form type. The section 1 matrix and source record were updated; the proof's limits are explicit: it does not establish that the declared type is legally exhaustive or close every definition consumer.
 
-Exact-head CI workflow 53223416421 is pending. Keep this bounded technical item open until all gates pass. It does not resolve the wider U-157/A5 work: every definition's source/version, every active consumer, predicate/proof/test mapping, and reverse declaration-to-source coverage remain to be reconciled. Legal interpretation and independent review are separate holds.
+**Accepted bounded work now recorded through U-237**, including the U-219–U-221 s 9 model-integrity corrections and U-232–U-236 s 13/service-actor consumer joins. The latest code acceptance head above is the U-237 increment; later documentation-only commits are subject to exact-head CI.
+
+**Remaining completion gates (not waived):**
+1. **A5/U-157:** exhaustive reconciliation of all 52 section 1 definition candidates and every operative use, including current-source/version disposition, active DVA-only consumer, exact predicate/proof/test, and reverse declaration-to-source mapping. The 185-node section 1 source hierarchy and 72/72 prescribed-use slice are accepted bounded outputs, not completion of U-157.
+2. **Batch 16A–16F:** cross-section semantic-vacuity, same-identity/event/document/order/court/party continuity, conditional-trigger and chronology assurance across all operative provisions; record positive witnesses, negative counterexamples and reasoned non-formalisations.
+3. **Statutory interpretation and commencement holds:** U-056, U-076, U-078, U-083, U-096, U-177 and s 6A commencement/transition evidence. Resolve only from authoritative current statutory and commencement sources; preserve genuine legal questions for qualified review.
+4. **Independent qualified South African legal review:** obtain and record external review of the source baseline, contested interpretations, operative semantics and residual limitations. This cannot be self-certified by formalisation or CI.
+5. **Final release gate:** synchronize all documentation and run full CI on the final exact main head.
+
+**Project status: IN PROGRESS — NOT COMPLETE.** No legal-completeness claim is made.
+
+---
 
 ## Latest verification checkpoint — 2 January 2027: positive service-lifecycle witnesses accepted
 
