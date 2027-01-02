@@ -593,7 +593,6 @@ example : ¬ DVASection9WeaponSeizureOrderCompliant
   have hQualified := dva_s9_1_order_requires_DVA_defined_SAPS_member
     _ h (by simp [s9SeizureOrder])
   simp [DVASection1MemberOfSAPSQualifies] at hQualified
-  exact hQualified
 
 example : DVASection9WeaponSeizureOrderCompliant s9SeizureOrder := by
   simp [DVASection9WeaponSeizureOrderCompliant,
