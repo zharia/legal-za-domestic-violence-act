@@ -56,7 +56,8 @@ structure DVASection2AFunctionaryReportingFacts where
   reportIdentity : Nat := 0
   functionaryEvidence : DVASection1FunctionaryDetailedEvidence
   informationObtainedInCourseOfDuties : Prop
-  protectedPersonEvidence : DVASection1ProtectedPersonEvidence
+  protectedPersonIdentity : Nat
+  protectedPersonEvidence : DVASection1ProtectedPersonFacts
   protectedPersonMayBeComplainant : Prop
   reasonableGroundsAfterEvaluationToBelieveOrSuspect : Prop
   reportCompletedWithoutDelay : Prop
@@ -66,12 +67,17 @@ structure DVASection2AFunctionaryReportingFacts where
   furtherServicesProvided : Prop
   referralMade : Prop
 
+def DVASection2AProtectedPersonEvidenceLinked
+    (f : DVASection2AFunctionaryReportingFacts) : Prop :=
+  f.protectedPersonEvidence.personIdentity = f.protectedPersonIdentity ∧
+    DVASection1ProtectedPersonFactsQualifies f.protectedPersonEvidence
+
 def DVASection2AReportingTrigger
     (f : DVASection2AFunctionaryReportingFacts) : Prop :=
   DVASection1FunctionaryDetailedQualifies f.functionaryEvidence ∧
     f.functionaryEvidence.personIdentity = f.reporterIdentity ∧
     f.informationObtainedInCourseOfDuties ∧
-    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
+    DVASection2AProtectedPersonEvidenceLinked f ∧
     f.protectedPersonMayBeComplainant ∧
     f.reasonableGroundsAfterEvaluationToBelieveOrSuspect
 
@@ -257,7 +263,8 @@ example : DVASection2AMayProvideOrRefer
     { reporterIdentity := 1
       functionaryEvidence := functionarySocialWorker 1
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 10
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := True
@@ -275,7 +282,8 @@ example : ¬ DVASection2AMayProvideOrRefer
     { reporterIdentity := 1
       functionaryEvidence := functionarySocialWorker 1
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 10
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := True
@@ -288,7 +296,8 @@ example : ¬ DVASection2AMayProvideOrRefer
       { reporterIdentity := 1
         functionaryEvidence := functionarySocialWorker 1
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 10
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -298,7 +307,7 @@ example : ¬ DVASection2AMayProvideOrRefer
         referralMade := False } := by
     simp [DVASection2AReportingTrigger, functionarySocialWorker,
       functionaryMedical, DVASection1FunctionaryDetailedQualifies,DVASection1SocialWorkerQualifies,
-      DVASection1ProtectedPersonQualifies,
+      DVASection2AProtectedPersonEvidenceLinked,DVASection1ProtectedPersonFactsQualifies,DVASection1ProtectedPersonQualifies,
       DVASection1Child]
   have hAction : (True ∨ False) := Or.inl True.intro
   have hEval := h hTrigger hAction
@@ -327,7 +336,7 @@ theorem dva_s2a_care_giver_functionary_binds_same_reporter
 theorem dva_s2a_trigger_requires_evaluated_reasonable_grounds
     (f : DVASection2AFunctionaryReportingFacts)
     (h : DVASection2AReportingTrigger f) :
-    DVASection1ProtectedPersonQualifies f.protectedPersonEvidence ∧
+    DVASection2AProtectedPersonEvidenceLinked f ∧
       f.protectedPersonMayBeComplainant ∧
       f.reasonableGroundsAfterEvaluationToBelieveOrSuspect := by
   rcases h with ⟨_, _, _, hProtected, hMayComplainant, hGrounds⟩
@@ -386,7 +395,8 @@ example : DVASection2AReportingTrigger
         personEmployedByEntityWithinDesignatedClassOrCategory := False
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -403,11 +413,12 @@ example : DVASection2ACompliant
     { reporterIdentity := 77
       functionaryEvidence := functionaryMedical 77
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .personWithDisability {
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .personWithDisability {
         impairment := .physical
         limitationSeverity := .moderate
         limitationOfFunctionOrDailyActivities := True
-        impairmentCausesLimitationOfFunctionOrDailyActivities := True }
+        impairmentCausesLimitationOfFunctionOrDailyActivities := True } }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := True
@@ -424,7 +435,8 @@ example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
       functionaryEvidence := functionarySocialWorker 77
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .olderPerson True
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .olderPerson True }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := False
       reportCompletedWithoutDelay := False
@@ -443,7 +455,8 @@ example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 77
       functionaryEvidence := functionaryMedical 77
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 18
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 18 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -467,7 +480,8 @@ example : DVASection2AReportingTrigger
         personEmployedByEntityWithinDesignatedClassOrCategory := True
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -490,7 +504,8 @@ example : ¬ DVASection2AReportingTrigger
         personEmployedByEntityWithinDesignatedClassOrCategory := False
         designationPublishedByNoticeInGazette := False }
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -513,7 +528,8 @@ example : ¬ DVASection2AReportingTrigger
         personEmployedByEntityWithinDesignatedClassOrCategory := True
         designationPublishedByNoticeInGazette := True }
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -533,7 +549,8 @@ example : DVASection2AFullCompliance
         reportIdentity := 601
         functionaryEvidence := functionaryMedical 77
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -565,7 +582,8 @@ example : ¬ DVASection2AFullCompliance
         reportIdentity := 601
         functionaryEvidence := functionaryMedical 77
         informationObtainedInCourseOfDuties := True
-        protectedPersonEvidence := .child 12
+        protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
         protectedPersonMayBeComplainant := True
         reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
         reportCompletedWithoutDelay := True
@@ -590,7 +608,8 @@ example : ¬ DVASection2AReportingTrigger
     { reporterIdentity := 999
       functionaryEvidence := functionaryMedical 77
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 12
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 12 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -609,11 +628,12 @@ example : DVASection2AReportingTrigger
         careRecipientIdentity := 91
         careRecipientFacts := {
           personIdentity := 91
-          statusEvidence := .child 10 }
+          statusEvidence := { personIdentity := 91, statusEvidence := .child 10 } }
         takesResponsibilityForMeetingDailyNeeds := True
         isInSubstantialContact := False }
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 10
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -634,11 +654,12 @@ example : ¬ DVASection2AReportingTrigger
         careRecipientIdentity := 92
         careRecipientFacts := {
           personIdentity := 92
-          statusEvidence := .child 10 }
+          statusEvidence := { personIdentity := 92, statusEvidence := .child 10 } }
         takesResponsibilityForMeetingDailyNeeds := True
         isInSubstantialContact := False }
       informationObtainedInCourseOfDuties := True
-      protectedPersonEvidence := .child 10
+      protectedPersonIdentity := 1
+      protectedPersonEvidence := { personIdentity := 1, statusEvidence := .child 10 }
       protectedPersonMayBeComplainant := True
       reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
       reportCompletedWithoutDelay := False
@@ -650,5 +671,25 @@ example : ¬ DVASection2AReportingTrigger
     DVASection1CareGiverQualifies,DVASection1CareRecipientQualifies,
     DVASection1ProtectedPersonQualifies,DVASection1Child,
     functionaryCareGiver,functionaryMedical]
+
+
+example : ¬ DVASection2AReportingTrigger
+    { reporterIdentity := 77
+      functionaryEvidence := functionaryMedical 77
+      informationObtainedInCourseOfDuties := True
+      protectedPersonIdentity := 90
+      protectedPersonEvidence := {
+        personIdentity := 91
+        statusEvidence := .child 12 }
+      protectedPersonMayBeComplainant := True
+      reasonableGroundsAfterEvaluationToBelieveOrSuspect := True
+      reportCompletedWithoutDelay := False
+      riskAssessmentConducted := False
+      furtherServicesProvided := False
+      referralMade := False } := by
+  simp [DVASection2AReportingTrigger,DVASection2AProtectedPersonEvidenceLinked,
+    DVASection1FunctionaryDetailedQualifies,DVASection1MedicalPractitionerQualifies,
+    functionaryMedical,DVASection1ProtectedPersonFactsQualifies,
+    DVASection1ProtectedPersonQualifies,DVASection1Child]
 
 end DomesticViolenceAct
