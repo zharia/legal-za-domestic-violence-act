@@ -1,18 +1,16 @@
-## 2 January 2027 — U-281 elder-abuse parent and opaque cross-reference — IMPLEMENTED; VERIFICATION PENDING
+## 2 January 2027 — U-281 elder-abuse parent and opaque cross-reference — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L278:elder-abuse` maps to the existing one-route opaque Older Persons Act cross-reference. The DVA's same respondent/actor, older-person-subject/complainant and domestic-relationship identity conditions are preserved. No external Older Persons Act definition is imported.
 
-Source record: `source/stage1-section1-elder-abuse-source-unit-2027-01-02.md`. Implementation commit: `c121335ef8e7ab73f2ef95d10c2194cfd297546b`. Exact-head full CI is running.
+Source record: `source/stage1-section1-elder-abuse-source-unit-2027-01-02.md`. Implementation exact-head full CI [53278940742](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278940742) and documentation-synchronised exact-head CI [53279033268](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53279033268) passed, including executable model inventory. U-281 is accepted.
 
-**Quantification:** U-281 adds one parent node under verification. Accepted detailed section 1 coverage is 145/184 (78.80%) after U-271–U-280; U-281 will bring it to 146/184 (79.35%) after documentation acceptance. This is not the global A5 per-use consumer acceptance numerator.
+**Quantification:** U-281 adds one accepted parent node. Accepted detailed section 1 coverage is 146/184 (79.35%) after U-271–U-281. This is not the global A5 per-use consumer acceptance numerator.
 
 ## 2 January 2027 — U-280 disability parent and six impairment domains — ACCEPTED
 
 The single unnumbered parent `DVA:s1-def:L182:disability` maps to six impairment domains (physical, sensory, communication, intellectual, mental and psychological). These are internal alternatives, not enacted paragraph children. The existing qualification retains moderate OR severe limitation, actual functional/daily-activity limitation, and impairment causation as cumulative limbs. Added exact parent-to-six-domain image and extraction of all three qualification limbs.
 
-Source record: `source/stage1-section1-disability-source-unit-2027-01-02.md`. Corrected implementation head `10c2481ba3ad695c5e0c36130fa4539aca4e3564` passed exact-head full CI [53278748639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278748639), including executable model inventory. Documentation-synchronised exact-head CI [53278796779](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278796779) passed. U-280 is accepted.
-
-**Quantification:** U-280 adds one accepted parent node. Accepted detailed section 1 coverage is 145/184 (78.80%) after U-271–U-280. This is not the global A5 per-use consumer acceptance numerator.
+Source record: `source/stage1-section1-disability-source-unit-2027-01-02.md`. Corrected implementation exact-head CI [53278748639](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278748639) and documentation-synchronised CI [53278796779](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278796779) passed. U-280 is accepted.
 
 ## 2 January 2027 — U-279 Director-General parent source-unit mapping — ACCEPTED
 
