@@ -1179,6 +1179,22 @@ theorem act_only_core_s1_domestic_relationship_route_inventory :
     dvaSection1DomesticRelationshipRoutes.length = 6 :=
   dva_s1_domestic_relationship_has_six_routes
 
+theorem act_only_core_s1_domestic_relationship_source_units_map_bijectively_to_routes :
+    (∀ unit : DVASection1DomesticRelationshipSourceUnit,
+      dvaSection1DomesticRelationshipSourceUnitForRoute
+        (dvaSection1DomesticRelationshipRouteForSourceUnit unit) = unit) ∧
+    (∀ route : DVASection1DomesticRelationshipRoute,
+      dvaSection1DomesticRelationshipRouteForSourceUnit
+        (dvaSection1DomesticRelationshipSourceUnitForRoute route) = route) ∧
+    dvaSection1DomesticRelationshipSourceUnits.length = 6 ∧
+    dvaSection1DomesticRelationshipRoutes =
+      dvaSection1DomesticRelationshipSourceUnits.map
+        dvaSection1DomesticRelationshipRouteForSourceUnit := by
+  exact ⟨dva_s1_domestic_relationship_source_unit_route_roundtrip,
+    dva_s1_domestic_relationship_route_source_unit_roundtrip,
+    dva_s1_domestic_relationship_source_unit_inventory_has_six_entries,
+    dva_s1_domestic_relationship_routes_are_exact_source_unit_image⟩
+
 theorem act_only_core_s1_protected_class_inventory :
     dvaSection1ProtectedClasses.length = 3 :=
   dva_s1_has_three_protected_person_classes
