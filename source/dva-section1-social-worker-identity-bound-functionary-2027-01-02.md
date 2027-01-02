@@ -12,11 +12,11 @@ This was a model-level identity-continuity gap. It did not establish that any re
 
 ## Correction
 
-Added `DVASection1SocialWorkerFacts` with:
+Added the canonical shared `DVASection1SocialWorkerFacts` in `DVAActOnly/Definitions.lean` (also used by the simple section 1 functionary evidence inventory) with:
 - `personIdentity`;
 - `qualifiesUnderReferencedDefinition`, retained as an opaque external qualification input.
 
-The functionary record now carries `socialWorkerEvidence : Option DVASection1SocialWorkerFacts`. The social-worker route requires an evidence record, equality between its person identity and the functionary identity, and the opaque qualification predicate.
+The detailed functionary record now carries `socialWorkerEvidence : Option DVASection1SocialWorkerFacts`; the simpler `DVASection1FunctionaryEvidence.socialWorker` constructor also carries this typed record rather than a bare proposition. The social-worker route requires an evidence record, equality between its person identity and the functionary identity, and the opaque qualification predicate.
 
 The correction does not formalise or import the Social Service Professions Act. It does not assert actual registration, authenticate evidence or determine professional status.
 
@@ -42,6 +42,6 @@ Existing section 2A, 2B, 4(3) and 18B(3) consumers continue to consume `DVASecti
 
 This closes the identified identity-binding defect for the social-worker route in the active DVA-only functionary model. It is a bounded A5/U-157 consumer correction, not closure of the 52-term audit or the 184-node section 1 definition-unit audit. Source/version intervals, other definition consumers, Batch 16 global assurance, statutory interpretation/commencement holds and independent legal review remain separate gates.
 
-**Implementation commits:** `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`.
+**Implementation commits:** `2d53c312`, `1a8fd892`, `382831bd`, `17beff97`, `9ef50df0`, `bb0f7885`, `9653ce15`, `c5e3a9bc`, `0706dc78`.
 
 **Verification:** exact-head full CI is pending. Do not mark this increment accepted until the exact final `main` head passes the complete Lean workflow, including executable model inventory.
