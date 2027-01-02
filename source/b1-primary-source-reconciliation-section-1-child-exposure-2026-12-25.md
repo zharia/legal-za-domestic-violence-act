@@ -4,7 +4,7 @@
 **DVA anchor:** s 1(1), definition of “expose a child to domestic violence”  
 **Primary source:** Act 14 of 2021 s 2, GG 45824, printed p. 11  
 **Commencement:** unresolved within the permitted source corpus; Act 14/2021 s 28(1) makes commencement proclamation-dependent, and proclamations are excluded from substantive source use  
-**Status:** source hierarchy and element-level model correction implemented; exact-head CI pending.
+**Status:** source hierarchy and element-level model correction accepted; U-258 source-unit mapping is separately under verification.
 
 ## 1. Source hierarchy
 
@@ -43,6 +43,12 @@ The model does not determine whether the child actually saw/heard the incident o
 - [ ] Independent South African legal review.
 
 **This closes one bounded B1 definition hierarchy/model increment only. It does not close A1, B1, A5 or the Act as a whole.**
+
+## U-258 source-unit mapping — 2 January 2027
+
+The parent `DVA:s1-def:L348:expose-a-child-to-domestic-violence` and children `DVA:s-1:L350:a` and `DVA:s-1:L352:b` are now mapped explicitly. Paragraph (a) maps to seeing OR hearing domestic violence; paragraph (b) maps to experiencing its effects. The shared opening intentionality requirement and under-18 child qualification remain in the existing predicate. The same-child and underlying-event identity joins are unchanged.
+
+Implementation commit `275625e0aef40100a669df4b5afcbed0e68168ef`; exact-head full CI is pending.
 
 
 ## U-258 source-unit mapping — 2 January 2027
