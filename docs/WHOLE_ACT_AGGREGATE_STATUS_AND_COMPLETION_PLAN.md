@@ -6,6 +6,33 @@ Source record: `source/b2-s10-3-outcome-notice-s13-ordinary-service-lifecycle-jo
 
 Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global assurance, U-157 nested-unit reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
 
+## Whole-project completion ledger — 2 January 2027
+
+The following is the controlling remaining-work ledger. A bounded increment is not evidence that its entire programme stream is closed.
+
+| Workstream | Accepted bounded output | Remaining acceptance work | Status |
+|---|---|---|---|
+| A5 / U-157 — section 1 definitions | 52 definition candidates inventoried with candidate-level dispositions; 72/72 prescribed-use sites enumerated, duplicate-free and operationally joined; bounded service-actor consumer joins through U-239. | Exhaustive per-occurrence audit of all 52 terms and 184 definition-unit nodes: source/version disposition, every operative use, active DVA-only consumer, exact predicate/theorem/regression, active-core reachability, and reverse declaration-to-source / source-to-consumer mapping. The 52-row matrix is not proof of complete per-use closure. | **OPEN** |
+| Whole-Act source-unit traceability | 720-unit source register and 93-rule crosswalk exist; bounded source-to-model work is recorded per increment. | Complete the remaining 693 nested-unit source-to-predicate/test and reverse mapping; reconcile source version/effective interval, semantic interpretation, proof/test evidence and reasoned non-formalisation for every unit. | **OPEN** |
+| Batch 16A — actors and protected persons | Numerous bounded same-person, complainant/respondent, service-actor and recipient joins accepted. | Act-wide audit of actor/recipient/protected-person qualification, role changes, identity continuity, conditional actor alternatives and non-bypass; add positive, negative and boundary witnesses for each operative route. | **OPEN** |
+| Batch 16B — orders, courts and proceedings | Bounded s 5/s 6, s 7–10, s 13 and s 15 order/court/party lifecycle joins accepted, including U-239. | Global cross-section assurance that every order, application, court decision, proceeding, document and downstream reference resolves to the correct source-specific lifecycle; reject coincident-ID substitutions and unsupported dependencies. | **OPEN** |
+| Batch 16C — chronology and evidence | Bounded event/document/report/notice joins and positive event-identity regressions accepted. | Act-wide chronology audit: event ordering, conditional event occurrence, evidence provenance, same-document/same-event joins, and explicit treatment where the statute does not require event identity or ordering. | **OPEN** |
+| Batch 16D — alternatives and conditionality | Bounded statutory alternative routes and trigger regressions accepted, including s 11 publication trigger independence. | Verify every disjunction, exception, proviso, discretionary power and conditional duty against current source text; ensure no omitted alternative or invented cumulative condition remains. | **OPEN** |
+| Batch 16E — semantic vacuity and unused facts | Bounded unused-field removals and regression repairs accepted, including s 9; further service/order compositions accepted. | Repository-wide field/parameter consumption audit; identify ignored facts, tautological or vacuous predicates, unreachable constructors, duplicate representations and non-operative metadata; remove or connect each with a source-backed proof and regression. | **OPEN** |
+| Batch 16F — active-core and reverse traceability | Many active-core projections and exact-head model-inventory checks accepted. | Prove every accepted operative predicate is reachable from the active DVA-only core; map each source unit and definition consumer bidirectionally to its exact predicate, theorem, positive/negative test and source/version record. | **OPEN** |
+| Statutory interpretation and commencement | Source-specific dispositions and explicit holds recorded. | Resolve U-056, U-076, U-078, U-083, U-096 and U-177 only from permitted authoritative sources or qualified legal determination; reconcile s 6A and s 11(2) commencement/transition intervals and every remaining amendment-dependent effective interval. | **OPEN — LEGAL/SOURCE GATE** |
+| Incorporated enactments and external qualifications | Opaque DVA interfaces recorded; no external statutory content imported into DVA-only model. | Verify current versions/effective intervals of every incorporated enactment in the external-dependency register, or retain a precise opaque qualification boundary with a reasoned non-formalisation. | **OPEN — SOURCE GATE** |
+| Independent South African legal review | Review scope and unresolved questions documented. | Obtain independent review by a suitably qualified South African legal practitioner of the consolidated source baseline, amendment/version treatment, contested interpretations, statutory semantics, formalisation limits and residual gaps; record reviewer credentials/scope, findings and disposition. | **OPEN — EXTERNAL RELEASE GATE** |
+| Final release | Exact-head CI repeatedly passed for accepted increments. | Finish all in-scope technical/source work, update every controlling document, run the full CI suite on the final exact `main` head, and record independent legal-review closure. | **NOT READY** |
+
+### Quantitative reporting rule
+
+Do not describe the project as complete or use a percentage derived by averaging unlike workstreams. Report each denominator separately: 52 definition candidates; 184 section 1 definition-unit nodes; 72 prescribed-use sites; 720 source-register units; and the 693 nested-unit reverse-traceability remainder. A row is complete only when its source disposition, active consumer/non-formalisation, exact proof/test and reverse mapping are all evidenced. Code compilation alone is not row acceptance.
+
+### Release decision
+
+Whole-project status remains **IN PROGRESS — NOT COMPLETE**. The independent legal-review gate and statutory interpretation/commencement holds cannot be closed by Lean or CI. No remaining task is waived by U-239 or any other bounded increment.
+
 ---
 
 ---
