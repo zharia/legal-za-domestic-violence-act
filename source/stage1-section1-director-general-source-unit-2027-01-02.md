@@ -24,7 +24,7 @@ No appointment procedure, incumbent identity, public-service status or external 
 - [x] Distinction from other Director-General titles preserved.
 - [x] No incumbent identity or external appointment condition invented.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53278313593](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53278313593) passed, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
 
 ## Boundary
