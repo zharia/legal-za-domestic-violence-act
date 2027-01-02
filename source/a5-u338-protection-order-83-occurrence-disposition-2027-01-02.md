@@ -33,11 +33,11 @@ The s 1 definition is not a generic “any order” predicate. A s 5 interim ord
 
 ## Primary-source and consumer traceability
 
-The section-level B1 source reconciliations are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The exact line-level index and the 93-row ActRule/source-path crosswalk locate every transcription hit within the source-reconciled section. The 4 s 1 hits are covered by the accepted 184/184 semantic source-node audit. The 76 operative non-section-1 hits are assigned to the section-specific consumer modules above. The one Schedule hit and six TOC hits are non-operative.
+The section-level B1 source reconciliations are cross-referenced in `source/a5-u336-high-volume-definition-consumer-classification-2027-01-02.md`. The exact line-level index and the 93-row ActRule/source-path crosswalk locate every transcription hit within the source-reconciled section. The 5 s 1 hits are covered by the accepted 184/184 semantic source-node audit. The 74 operative non-section-1 hits are assigned to the section-specific consumer modules above. The one Schedule hit and six TOC hits are non-operative.
 
 ## Acceptance gates
 
-- [x] All 83 raw hits line-indexed with nearest subsection/paragraph marker paths.
+- [x] All 88 singular/plural hits line-indexed with nearest subsection/paragraph marker paths.
 - [x] 8 TOC and 1 Schedule/Laws Amended hits classified as non-operative DVA text.
 - [x] All 79 operative section hits assigned to a DVA section and typed consumer family.
 - [x] s 5 interim/general context and s 6 final-order/exclusion distinction preserved.
