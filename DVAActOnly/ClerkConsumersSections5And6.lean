@@ -967,7 +967,8 @@ example : DVASection5ClerkPostRespondentServiceSatisfied
       interimOrderIdentity := 143
       complainantNotifiedOfRespondentService := True
       certifiedInterimOrderAndOriginalWarrantServedOnComplainant := True
-      serviceEffectedInPrescribedManner := True } := by
+      serviceEffectedInPrescribedManner := True
+      notificationInPrescribedFormAndManner := True } := by
   simp [DVASection5ClerkPostRespondentServiceSatisfied,
     clerk56Fixture,DVASection1ClerkOfCourtQualifies]
 
