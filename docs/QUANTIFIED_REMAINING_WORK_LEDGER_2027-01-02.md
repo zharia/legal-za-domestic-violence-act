@@ -1,3 +1,11 @@
+## U-370 — harassment belief-scope active-core acceptance — 2 January 2027
+
+The active core proves the exact two-entry, duplicate-free U-078 belief-scope inventory and that the public harassment qualification alias retains the common-scope provisional reading. Main reports both readings and labels U-078 unresolved. Exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed all gates, including executable model inventory.
+
+The Act 14/2021 s 2 commencement interval for harassment remains unresolved under the permitted Act-only corpus; the former proclamation-derived 14 April 2023 assertion is superseded. U-078 remains open pending qualified legal interpretation. U-083 remains open separately.
+
+**A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083, harassment/U-078). Batch 16A–16F global acceptance remains 0/6; U-157, other commencement/interpretation holds and independent qualified South African legal review remain open.
+
 ## U-369 — U-083 alternative readings formalised — 2 January 2027
 
 The active DVA-only model now represents both candidate readings of the s 1 “close relationship” criteria clause: all five criteria considered, or one or more considered. The existing one-or-more predicate remains the provisional default; no legal construction is declared settled. Tests cover both positive paths, rejection of a one-factor list under the all-five reading, empty-list rejection and the court-conclusion condition. Active-core projections and executable inventory output expose the alternatives. Exact-head full CI [53338575465](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53338575465) passed all gates.
