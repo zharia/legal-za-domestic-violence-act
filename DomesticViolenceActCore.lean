@@ -1011,7 +1011,8 @@ theorem act_only_core_s5b8d_provider_register_availability_covers_every_DVA_cour
     (h : DVASection5BProviderRegisterAvailabilityDutySatisfied f)
     (courtFacts : DVASection1CourtFacts)
     (hCourt : DVASection1CourtQualifies courtFacts) :
-    f.listAvailableToCourt courtFacts :=
+    f.listAndSubsequentAmendmentsAvailableToAllCourts ∧
+      f.listAvailableToCourt courtFacts :=
   dva_s5b8d_availability_requires_every_DVA_qualified_court f h courtFacts hCourt
 
 theorem act_only_core_s5b9_tariff_prescription_requires_all_categories
