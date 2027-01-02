@@ -1,6 +1,16 @@
 # Current project checkpoint — 2 January 2027
 
-**Repository HEAD:** `c961306f2e10742fc4a117a84b998de5242743a8`; preceding implementation exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed, including the full Lean build and executable model inventory. This commit synchronises status documentation; verify its own exact-head CI before treating the new documentation head as fully validated.
+**Verified code head:** `4d76ebea67c5bc45f10c687f9040456a27f1bfb1`; exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075) passed, including the 408-target Lean build and executable model inventory.
+
+**A5:** 50/52 accepted (96.15%); 2/52 open (U-083 close relationship; U-078 harassment). Capture, child and clerk source/consumer dispositions are accepted within the Act-only corpus. U-369/U-370/U-371 preserve explicit alternatives for U-083/U-078/U-299; none is presented as settled law.
+
+**Whole-Act outstanding gates:** U-157 substantive source-unit-to-predicate/proof/test and reverse-traceability acceptance; Batch 16A–16F global cross-section assurance 0/6; U-056/U-076/U-078/U-083/U-096/U-177/U-299 interpretation/transition holds; U-055 s 6A commencement and other effective-interval boundaries; independent qualified South African legal review.
+
+**Structural counts:** section 1 semantic tranche 184/184; section 1 structural map 185/185; whole-Act source-path map 720/720; ActRule inventory 93/93; prescribed-use inventory 72/72. These denominators describe different workstreams and must not be combined into a single completion percentage.
+
+**Scope:** only the DVA and amending-Act text that amends it. External instruments, regulations, directives and other statutes remain opaque unless expressly admitted by the project source mandate. Proclamation-dependent commencement dates not established by the permitted corpus remain unresolved.
+
+---
 
 **A5:** 50/52 accepted (96.15%); 2/52 open (close relationship/U-083; harassment/U-078). Capture, child and clerk-of-the-court source/consumer dispositions are accepted within the Act-only corpus. The two interpretation-sensitive definitions retain explicit alternatives and unresolved legal holds.
 
@@ -9,6 +19,16 @@
 **Scope:** only the DVA and amending-Act text that amends it. External instruments, regulations, directives and other statutes remain opaque; proclamation-dependent commencement dates not established by the permitted corpus remain unresolved.
 
 ---
+
+## U-371 — section 6(3)(b) witness-scope alternatives formalised — 2 January 2027
+
+U-299 now has two explicit candidate interpretations: the section 1 defined-term reading and an ordinary-relational reading. The latter uses typed witness evidence with separate witness and respondent identities, binds the request to the same witness, and binds the evidence to the respondent in the proceeding. It does not require the witness to be the proceeding complainant. The relationship conclusion remains opaque; no external relational test is imported.
+
+Positive/negative regressions cover a distinct witness, requester-identity mismatch, respondent-identity mismatch, absent relationship evidence, and rejection of the ordinary constructor under the defined-term interpretation. The section 1 reading remains the provisional compatibility default. Active-core theorems and Main inventory output expose both alternatives.
+
+Exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075) passed all stages, including the 408-target Lean build and executable model inventory, at code head `4d76ebea67c5bc45f10c687f9040456a27f1bfb1`.
+
+**U-299 remains OPEN** for qualified South African legal interpretation. A5 remains 50/52; U-083 and U-078 remain open. Batch 16A–16F global acceptance remains 0/6.
 
 ## U-369 — U-083 alternative readings formalised — 2 January 2027
 
