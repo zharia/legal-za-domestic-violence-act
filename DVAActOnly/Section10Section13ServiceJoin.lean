@@ -6,12 +6,12 @@ namespace DomesticViolenceAct
 /-!
 # DVA sections 10(3) and 13(1)(a): service of the varied/set-aside notice
 
-Section 10(3)'s prescribed notice to the complainant and respondent is a
-document under the Act. This bridge requires each triggered s 13(1)(a)
-ordinary-service record to concern that exact notice and recipient, and to
-use the same DVA-defined clerk who is responsible for the s 10(3) notice.
-The two recipient services retain independent event identities: the Act
-does not require them to be distinct or identical.
+Section 10(3) makes the clerk responsible for causing the prescribed notice
+to be served on both parties. Section 13(1)(a) separately governs service of
+any document under the Act and identifies the permitted service actors.
+The clerk's s 10(3) responsibility is not treated as a requirement that the
+clerk personally perform both acts: each s 13 service record independently
+retains its DVA-defined actor qualification.
 -/
 
 structure DVASection10Section13OutcomeNoticeServiceFacts where
@@ -35,17 +35,7 @@ def DVASection10Section13OutcomeNoticeServiceCompliant
       f.respondentServiceFacts.serviceFacts.serviceFacts.documentIdentity =
         f.noticeFacts.baseFacts.noticeIdentity ∧
       f.respondentServiceFacts.serviceFacts.serviceFacts.personAffectedIdentity =
-        f.noticeFacts.noticeRespondentIdentity ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        f.noticeFacts.baseFacts.clerkIdentity ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        f.noticeFacts.baseFacts.clerkIdentity ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
-        some f.noticeFacts.baseFacts.clerkFacts ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
-        some f.noticeFacts.baseFacts.clerkFacts))
+        f.noticeFacts.noticeRespondentIdentity))
 
 theorem dva_s10_3_notice_service_uses_same_notice_and_both_recipients
     (f : DVASection10Section13OutcomeNoticeServiceFacts)
@@ -62,30 +52,22 @@ theorem dva_s10_3_notice_service_uses_same_notice_and_both_recipients
   rcases h with ⟨_, _, _, hTriggeredFacts⟩
   rcases hTriggeredFacts hTriggered with
     ⟨_, _, hComplainantDocument, hComplainantRecipient,
-      hRespondentDocument, hRespondentRecipient, _, _, _, _, _, _⟩
+      hRespondentDocument, hRespondentRecipient⟩
   exact ⟨hComplainantDocument, hComplainantRecipient,
     hRespondentDocument, hRespondentRecipient⟩
 
-theorem dva_s10_3_notice_service_uses_same_clerk_actor
+theorem dva_s10_3_notice_service_retains_section13_actor_qualification
     (f : DVASection10Section13OutcomeNoticeServiceFacts)
     (h : DVASection10Section13OutcomeNoticeServiceCompliant f)
     (hTriggered : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside) :
-    f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.route = .clerk ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        f.noticeFacts.baseFacts.clerkIdentity ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity =
-        f.noticeFacts.baseFacts.clerkIdentity ∧
-      f.complainantServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
-        some f.noticeFacts.baseFacts.clerkFacts ∧
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.clerkFacts =
-        some f.noticeFacts.baseFacts.clerkFacts := by
+    DVASection13AffectedRecipientCompliant
+        f.complainantServiceFacts.serviceFacts ∧
+      DVASection13AffectedRecipientCompliant
+        f.respondentServiceFacts.serviceFacts := by
   rcases h with ⟨_, _, _, hTriggeredFacts⟩
   rcases hTriggeredFacts hTriggered with
-    ⟨_, _, _, _, _, _, hComplainantRoute, hRespondentRoute,
-      hComplainantActor, hRespondentActor, hComplainantClerk, hRespondentClerk⟩
-  exact ⟨hComplainantRoute, hRespondentRoute, hComplainantActor,
-    hRespondentActor, hComplainantClerk, hRespondentClerk⟩
+    ⟨hComplainantService, hRespondentService, _, _, _, _⟩
+  exact ⟨hComplainantService.1, hRespondentService.1⟩
 
 theorem dva_s10_3_notice_service_rejects_wrong_complainant_document
     (f : DVASection10Section13OutcomeNoticeServiceFacts)
@@ -111,15 +93,16 @@ theorem dva_s10_3_notice_service_rejects_wrong_respondent
     f h hTriggered
   exact hWrong hSame.2.2.2
 
-theorem dva_s10_3_notice_service_rejects_substituted_clerk
+theorem dva_s10_3_notice_service_rejects_unqualified_s13_service_actor
     (f : DVASection10Section13OutcomeNoticeServiceFacts)
     (hTriggered : f.noticeFacts.baseFacts.protectionOrderVariedOrSetAside)
     (hWrong :
-      f.respondentServiceFacts.serviceFacts.serviceFacts.serviceActorFacts.actorIdentity ≠
-        f.noticeFacts.baseFacts.clerkIdentity) :
+      ¬ DVASection13AffectedRecipientCompliant
+        f.respondentServiceFacts.serviceFacts) :
     ¬ DVASection10Section13OutcomeNoticeServiceCompliant f := by
   intro h
-  have hSame := dva_s10_3_notice_service_uses_same_clerk_actor f h hTriggered
-  exact hWrong hSame.2.2.2.2.1
+  have hActors :=
+    dva_s10_3_notice_service_retains_section13_actor_qualification f h hTriggered
+  exact hWrong hActors.2
 
 end DomesticViolenceAct
