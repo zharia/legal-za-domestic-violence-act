@@ -360,6 +360,11 @@ example : DVASection5InterimOrderCaptureNotificationLinked
     DVASection5ClerkInterimOrderNotificationSatisfied,
     DVASection1RespondentDomesticViolenceEvidenceLinkQualifies,
     DVASection1RespondentComplainantDefinitionLinkQualifies,
+    DVASection1RespondentQualifies,
+    DVASection1RespondentDomesticRelationshipLinked,
+    DVASection1ComplainantPrimaryPersonIdentity,
+    DVASection1ComplainantPrimaryRespondentIdentity,
+    DVASection1ComplainantPrimaryRelationshipEvidence,
     DVASection1ComplainantQualifies,
     DVASection1DirectComplainantQualifies,
     DVASection1ComplainantPersonIdentity,
@@ -741,6 +746,7 @@ example : DVASection5NoOrderPrescribedReturnLifecycleCompliant
     DVASection1IntegratedElectronicRepositoryQualifies,
     DVASection1PrescribedUseEvidenceQualifies,
     DVASection1PrescribedQualifies,
+    DVASection5And6DirectedServiceEventIdentitiesPositive,
     s5NoOrderReturnCaptureFixture,s5NoOrderServicePrescribedLinkFixture,
     s5NoOrderNotificationPrescribedLinkFixture,s5NoOrderApplicationFacts,
     s5NoOrderReturnConsumer,s5CaptureRelationship,s5CapturePhysicalAbuse]
@@ -1534,11 +1540,15 @@ theorem dva_s5_7_c_ordinary_service_uses_same_complainant_order_warrant_and_even
         f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity ∧
       f.originalWarrantServiceFacts.serviceFacts.serviceFacts.serviceEventIdentity =
         f.serviceReturnFacts.postRespondentServiceFacts.serviceEventIdentity := by
-  rcases h with ⟨_,_,_,_,_,_,_,_,_,hOrderDoc,hWarrantDoc,
-    hOrderPerson,hOrderServed,hWarrantPerson,hWarrantServed,
-    hOrderEvent,hWarrantEvent⟩
-  exact ⟨hOrderDoc,hWarrantDoc,hOrderPerson,hOrderServed,
-    hWarrantPerson,hWarrantServed,hOrderEvent,hWarrantEvent⟩
+  exact ⟨
+    h.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
 theorem dva_s5_7_c_ordinary_service_rejects_wrong_warrant
     (f : DVASection5ComplainantOrdinaryServiceLifecycleFacts)
@@ -1645,6 +1655,7 @@ example : DVASection5ComplainantOrdinaryServiceLifecycleCompliant
     DVASection5ClerkPostRespondentServiceSatisfied,
     DVASection5ClerkForwardCopiesSatisfied,
     DVASection5PostRespondentServicePrescribedLinked,
+    DVASection13OrdinaryServicePrescribedLinked,
     DVASection13AffectedRecipientCompliant,
     DVASection13ServiceActorDefinitionLinkedQualifies,
     DVASection13ServiceActorQualifies,
