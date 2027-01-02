@@ -22,7 +22,7 @@ This proof establishes internal enumeration completeness only. It does not prove
 
 ## Verification
 
-Implementation commit: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`. Exact-head full CI is pending. Do not mark this bounded correction accepted until the DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory pass.
+Implementation commit: `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5`. Exact-head full CI passed at implementation head `d16df4827da428a7dbefd2bdd2fe81fa9c2492d5` ([workflow 53223416421](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53223416421)). The DVA-only import boundary, whitespace, proof-hole scan, pinned Lean/Lake resolution, full formalisation build and executable model inventory all passed. **U-237 is accepted** for this bounded internal inventory-exhaustiveness proof.
 
 ## Remaining scope
 
