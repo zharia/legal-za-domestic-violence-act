@@ -1,3 +1,13 @@
+## 2 January 2027 — U-239 s 10(3) outcome notice / s 13(1)(a) ordinary-service composition — CI PENDING
+
+Added `DVASection10Section13OutcomeNoticeServiceCompliant`. When a s 10(3) varied/set-aside outcome triggers the clerk's notice to both parties, each s 13(1)(a) ordinary-service record must use that exact notice, the correct complainant/respondent recipient, and the same DVA-defined clerk identity and qualification facts. The s 10(3) prescribed-notice evidence is bound to the same notice facts. Separate service event identities are retained without imposing an unsupported same-event or distinct-event rule. No s 13 service requirement is imposed when the s 10(3) trigger is absent.
+
+Source record: `source/b2-s10-3-outcome-notice-s13-ordinary-service-lifecycle-join-2027-01-02.md`. Code heads: `c1e84fcf0a4e208211a3b919797d8110452cf56c` (composition), `de2936b4a02e7d4a8a972e983e7459ac2eb5940a` (active-core projection). Exact-head workflows [53234037757](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234037757) and [53234063692](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53234063692) had completed the Lean build and were executing the model inventory at checkpoint time. U-239 remains **pending** until both exact-head runs pass all gates.
+
+Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Batch 16A–16F global assurance, U-157 nested-unit reverse traceability, statutory interpretation/commencement holds and independent qualified South African legal review remain open.
+
+---
+
 ## U-238 — s 11 publication trigger-independence — ACCEPTED
 
 Three named regression theorems now cover the s 11(2)(a)/(b) trigger distinction: no discretionary direction means no extra court/interests-of-justice gate; no publication means no identity-publication breach; and the identity-publication restriction remains operative without a direction. Existing predicates unchanged. Source: `source/b2-s11-publication-independent-trigger-regressions-2027-01-02.md`.
