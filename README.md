@@ -1,3 +1,18 @@
+## Current quantified status — 2 January 2027
+
+Controlling ledger: `docs/QUANTIFIED_REMAINING_WORK_LEDGER_2027-01-02.md`.
+
+- Section 1 detailed semantic evidence: **184/184 accepted; 0 outstanding**.
+- Whole-Act unit-level evidence: **720/720 accepted; 0 in the mapped evidence denominator**. Whole-Act global semantic assurance remains a separate Batch 16 gate.
+- Section 1 structural mapping: **185/185**; whole-Act source-path mapping: **720/720**.
+- ActRule inventory: **93/93**.
+- A5 candidate inventory: **52/52**; accepted bounded per-occurrence term dispositions: **23/52**; **29/52 remain open** under U-335.
+- Prescribed-use inventory: **72/72**; per-use consumer/proof/reverse-traceability closure remains open.
+- Batch 16A–16F: **6 packages defined; 0/6 global sweeps accepted**.
+- Seven named legal/source holds U-056/U-076/U-078/U-083/U-096/U-177/U-299 remain open, together with s 6A/commencement/effective-interval questions. Independent qualified South African legal review has not been obtained.
+
+Latest verified implementation head: `3f34edd7fdd4b38db2d77ee6288853be219ad515`; exact-head full CI [53309476159](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309476159) passed. Later documentation changes require their own exact-head CI.
+
 ## Current quantified checkpoint — 2 January 2027
 
 - Unit-level evidence accounting: **654/720 accepted; 66/720 remain** under the documented unit partition and evidence gates.
