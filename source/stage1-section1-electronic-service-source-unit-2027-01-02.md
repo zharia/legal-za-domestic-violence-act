@@ -28,7 +28,7 @@ Added a one-entry source-unit inventory, canonical ID, five-condition inventory 
 - [x] Electronic communication and network requirements preserved.
 - [x] Referenced broadcasting-service exclusion preserved as opaque.
 - [x] Active-core import and executable Main inventory added.
-- [ ] Exact-head full CI including executable model inventory.
+- [x] Exact-head full CI [53280077239](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53280077239) passed, including executable model inventory.
 - [ ] Documentation-synchronised exact-head CI.
 
 ## Boundary
