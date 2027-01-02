@@ -9,11 +9,16 @@ Section 1 defines “domestic relationship” as a relationship between a compla
 
 The text does not expressly say whether the witness must be the complainant in the DVA proceeding, may be another person who independently satisfies the DVA-defined complainant/respondent relationship roles, or is described in an ordinary relational sense that is not identical to the section 1 defined term.
 
-## Current formalisation
+## Current formalisation — U-371
 
-`DVAActOnly/Section5And6ProtectionOrders.lean` models the `domesticRelationshipWitnessRequest` branch using `DVASection1DomesticRelationshipEvidence`. It binds the requesting-party identity to the evidence's complainant identity, binds the respondent identity, and requires `DVASection1DomesticRelationshipEstablished`.
+`DVAActOnly/Section5And6ProtectionOrders.lean` now represents two candidate readings in `DVASection6DomesticRelationshipWitnessInterpretation`:
 
-This is a bounded typed interpretation of the phrase. It must not be treated as an authoritative legal determination that every qualifying witness must be represented as the complainant party in the section 1 relationship record.
+- `section1DefinedTerm`: uses `DVASection1DomesticRelationshipEvidence`, binds the requesting-party identity to that evidence's complainant identity, binds the evidence's respondent identity to the proceeding respondent, and requires `DVASection1DomesticRelationshipEstablished`.
+- `ordinaryRelationalMeaning`: uses `DVASection6OrdinaryDomesticRelationshipWitnessEvidence`, with distinct witness and respondent identities plus an opaque `relationshipEstablished` proposition. The request must identify that same witness and the evidence must identify the same respondent as the proceeding. The witness need not be the proceeding complainant.
+
+The section 1 defined-term construction remains the provisional compatibility default. The ordinary proposition is deliberately opaque: no external relational definition or test is imported. Both alternatives are exposed through active-core theorems and Main inventory output. Positive/negative regressions cover witness, respondent and relationship identity/qualification boundaries. Exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075) passed at `4d76ebea67c5bc45f10c687f9040456a27f1bfb1`.
+
+This remains a bounded formalisation of the alternatives, not an authoritative legal determination.
 
 ## Required disposition
 

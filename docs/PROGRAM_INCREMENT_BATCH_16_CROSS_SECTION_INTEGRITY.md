@@ -1,3 +1,13 @@
+## U-371 — section 6(3)(b) witness-scope alternatives formalised — 2 January 2027
+
+U-299 now has two explicit candidate interpretations: the section 1 defined-term reading and an ordinary-relational reading. The latter uses typed witness evidence with separate witness and respondent identities, binds the request to the same witness, and binds the evidence to the respondent in the proceeding. It does not require the witness to be the proceeding complainant. The relationship conclusion remains an opaque proposition; no external relational test is imported.
+
+Positive/negative regressions cover a distinct witness, requester-identity mismatch, respondent-identity mismatch, absent relationship evidence, and rejection of the ordinary evidence constructor under the defined-term interpretation. The section 1 reading remains the provisional compatibility default. Active-core theorems and Main inventory output expose the two alternatives.
+
+Exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075) passed all stages, including the 408-target Lean build and executable model inventory, at code head `4d76ebea67c5bc45f10c687f9040456a27f1bfb1`.
+
+**U-299 remains OPEN** for qualified South African legal interpretation. This increment does not decide which reading is correct and does not change A5 (50/52 accepted; U-083 and U-078 remain open). Batch 16A–16F global acceptance remains 0/6.
+
 ## U-370 — harassment paragraph (a) belief-scope active-core projection — ACCEPTED (2 January 2027)
 
 The active core proves the exact two-entry, duplicate-free belief-scope inventory and that the public qualification alias retains the common-scope provisional reading. Main reports both alternatives and labels U-078 unresolved. Existing regressions cover both syntactic readings. Exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed every gate, including executable model inventory.

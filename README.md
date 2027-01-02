@@ -1,3 +1,13 @@
+## U-371 — section 6(3)(b) witness-scope alternatives formalised — 2 January 2027
+
+U-299 now has two explicit candidate interpretations: the section 1 defined-term reading and an ordinary-relational reading. The latter uses typed witness evidence with separate witness and respondent identities, binds the request to the same witness, and binds the evidence to the respondent in the proceeding. It does not require the witness to be the proceeding complainant. The relationship conclusion remains an opaque proposition; no external relational test is imported.
+
+Positive/negative regressions cover a distinct witness, requester-identity mismatch, respondent-identity mismatch, absent relationship evidence, and rejection of the ordinary evidence constructor under the defined-term interpretation. The section 1 reading remains the provisional compatibility default. Active-core theorems and Main inventory output expose the two alternatives.
+
+Exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075) passed all stages, including the 408-target Lean build and executable model inventory, at code head `4d76ebea67c5bc45f10c687f9040456a27f1bfb1`.
+
+**U-299 remains OPEN** for qualified South African legal interpretation. This increment does not decide which reading is correct and does not change A5 (50/52 accepted; U-083 and U-078 remain open). Batch 16A–16F global acceptance remains 0/6.
+
 ## U-370 — harassment belief-scope active-core acceptance — 2 January 2027
 
 The active core proves the exact two-entry, duplicate-free U-078 belief-scope inventory and that the public harassment qualification alias retains the common-scope provisional reading. Main reports both readings and labels U-078 unresolved. Exact-head full CI [53339522281](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53339522281) passed all gates, including executable model inventory.
@@ -1258,4 +1268,4 @@ Whole-project status remains **IN PROGRESS — NOT COMPLETE**. Global Batch 16A�
 
 ## Current execution status
 
-The controlling checkpoint is [`docs/EXECUTION_STATUS_2027-01-02.md`](docs/EXECUTION_STATUS_2027-01-02.md) at HEAD `d5579818cbf5ae52a70f339a98f47d207dd364ac`; exact-head full CI [53340204197](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53340204197) passed. A5: **50/52 accepted; 2/52 open** (U-083 close relationship and U-078 harassment). Batch 16A–16F global acceptance remains 0/6; U-157, other statutory holds and independent legal review remain open. Project status: **IN PROGRESS — NOT COMPLETE**.
+The controlling checkpoint is [`docs/EXECUTION_STATUS_2027-01-02.md`](docs/EXECUTION_STATUS_2027-01-02.md). Verified code head `4d76ebea67c5bc45f10c687f9040456a27f1bfb1` passed exact-head full CI [53342301075](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53342301075). A5: **50/52 accepted; 2/52 open** (U-083 and U-078). Batch 16A–16F remains 0/6 globally accepted; U-157, statutory holds and independent legal review remain open. Project status: **IN PROGRESS — NOT COMPLETE**.
