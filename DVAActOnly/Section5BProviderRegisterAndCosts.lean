@@ -531,6 +531,8 @@ example : DVASection5BProviderRegisterAvailabilityDutySatisfied
       directorGeneralOffice := .communicationsAndDigitalTechnologies
       listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := True
+      listAvailableToCourt := fun _ => True
+      allDvaCourtsHaveList := by intro courtFacts hCourt; trivial
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
@@ -541,6 +543,8 @@ example : ¬ DVASection5BProviderRegisterAvailabilityDutySatisfied
       directorGeneralOffice := .communicationsAndDigitalTechnologies
       listProvisionIdentity := 200
       listAndSubsequentAmendmentsAvailableToAllCourts := False
+      listAvailableToCourt := fun _ => True
+      allDvaCourtsHaveList := by intro courtFacts hCourt; trivial
       inPrescribedManner := True
       withoutUndueDelay := True } := by
   simp [DVASection5BProviderRegisterAvailabilityDutySatisfied,
