@@ -1,3 +1,11 @@
+## U-157 / A5 status clarification — 2 January 2027
+
+The 52 section 1 definition candidates have been inventoried and given source-first, candidate-level dispositions; the 185-node section 1 source hierarchy is mapped; and the 72/72 prescribed-use slice is operationally joined. These are accepted bounded outputs, **not proof that every definition has every active consumer linked**. The section 1 coverage matrix correctly remains marked **A5 PARTIAL**. The remaining U-002/U-157 work is exhaustive per-use consumer reconciliation for the definition units, active DVA-only predicate/proof/test mapping, source/version disposition and reverse declaration-to-source coverage, together with global cross-section semantic-vacuity/identity assurance.
+
+A new bounded service-actor consumer tranche is recorded in `source/a5-section1-service-actor-definition-consumer-reconciliation-2027-01-02.md`: the clerk, sheriff and peace-officer service routes are reconciled across ss 5, 6 and 13 (U-232–U-234). This does **not** close A5 or U-157 globally.
+
+---
+
 ## Superseding continuation — 2 January 2027: U-231–U-234 accepted; Section 13 ordinary/shared/alternative service lifecycle integrity
 
 **Latest accepted code head:** `30c2caa18b7ec101d3779429d951faeffcc8a7c2`; exact-head full CI [53220304543](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53220304543) passed all gates, including the executable model inventory. U-231 [53218995490](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53218995490), U-232 [53219431882](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219431882), and U-233 [53219806612](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53219806612) also passed exact-head CI. U-231–U-234 are accepted bounded corrections.
@@ -215,7 +223,7 @@ The active DVA-only definition now records that a matter is prescribed only wher
 
 ## Remaining work — authoritative controlling gates (1 January 2027)
 
-Accepted work is no longer pending: AR-001–AR-093 were accepted across Batches 1–10; A5's 52-term definition-consumer audit was accepted in Batch 11; AR-011–AR-030 were accepted in Batches 12–13; Preamble/Arrangement's 18 units were accepted in Batch 14; Section 1's 185 nested units were mapped in Batch 15. The 72 prescribed-use sites and 720/720 locator paths are also closed structural inventories.
+Accepted work is no longer pending: AR-001–AR-093 were accepted across Batches 1–10; A5's 52-term candidate inventory and source-first dispositions were accepted in Batch 11; exhaustive per-use consumer closure remains open; AR-011–AR-030 were accepted in Batches 12–13; Preamble/Arrangement's 18 units were accepted in Batch 14; Section 1's 185 nested units were mapped in Batch 15. The 72 prescribed-use sites and 720/720 locator paths are also closed structural inventories.
 
 | Gate | Current position | Remaining acceptance evidence |
 |---|---|---|
