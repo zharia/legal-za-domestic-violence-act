@@ -27,4 +27,4 @@ Added a one-entry parent inventory, canonical source ID, exact two-role image th
 
 ## Boundary
 
-The model records the DVA's technical label role only; it does not infer a natural-person identity. A5 consumer closure and source/version/independent-review gates remain separate.
+The model records the DVA's technical label role only; it does not infer a natural-person identity. U-348 closes the bounded A5 five-occurrence consumer disposition. Source/version and independent legal-review gates remain separate.

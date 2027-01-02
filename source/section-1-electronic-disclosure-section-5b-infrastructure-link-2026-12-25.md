@@ -104,3 +104,12 @@ The source node `DVA:s-5b:L1247:12` for the DVA's definition of “host” is at
 ## Typed s 5B(1)(b)(v) and s 5B(3)(b)(ii)(cc) consumer closure — 29 December 2026
 
 The DVA-only active module `DVAActOnly.Section5BHostDisclosureConsumers` now binds the s 5B(1)(b)(v) host/disclosure candidate clues to the same communication and typed provider/service evidence, using the s 5B(12) host definition where the clue is a host route. It also binds the s 5B(3)(b)(ii)(cc) cancellation assertion to the served provider's own service and same communication, preserving the statutory no-host OR no-disclosure disjunction. The host provider remains distinct from the directed provider where the Act does not require identity. Non-use is represented as an applicant affidavit assertion, not as a judicial finding. Exact-head full CI [52580603178](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/52580603178) passed at `e58bbae130a2c878d98d61b06efde30a9238b8fb`. Details and limitations: `source/dva-section5b-host-disclosure-consumer-links-2026-12-29.md`.
+
+
+## A5 identity-number occurrence closure — U-348 — 2 January 2027
+
+The A5 occurrence index records one s 1 definition hit and four s 5B hits: the origin number in s 5B(1)(b)(i), the assigned-person particulars in (ii), and the origin/destination numbers in (iii). U-348 maps all five occurrences to the single source parent and the two role alternatives, then to the s 5B origin/assignment/destination consumer chain.
+
+The s 5B-specific origin requirement is preserved: the general s 1 definition permits origin OR destination, but s 5B(1)(b)(i) selects the origin role. The assigned-person record is not collapsed into the technical label, and the destination number remains bound to the complainant and same communication identity. U-348 accepts the bounded A5 term; the external numbering scheme and real-world assignment authenticity remain opaque.
+
+Source: `source/a5-u348-electronic-identity-number-five-occurrence-a5-closure-2027-01-02.md`. U-331 semantic CI [53309086250](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53309086250) and the latest full-repository code-head CI [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) passed.

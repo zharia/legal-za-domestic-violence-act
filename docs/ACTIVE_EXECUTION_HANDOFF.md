@@ -1,3 +1,22 @@
+# Execution update — 2 January 2027, 17:49 SAST
+
+**Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
+**Exact-head full CI:** [53318526296](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53318526296) — passed, including full Lean build and executable model inventory. Subsequent commits in this continuation are documentation-only.
+
+## A5 quantified position
+
+- Candidate terms: **52/52 inventoried**.
+- Accepted per-occurrence term dispositions: **32/52 (61.54%)**.
+- Remaining term dispositions: **20/52 (38.46%)**.
+- Raw singular exact-string discovery hits across the remaining terms: **828** (overlapping term hits; not a unique statutory denominator).
+- Prescribed-use inventory: **72/72**; consumer/proof/reverse-traceability assurance remains open.
+
+## U-348 — electronic communications identity number five-occurrence A5 closure — ACCEPTED
+
+U-348 reconciles the single s 1 definition occurrence and four s 5B occurrences: origin number, assigned-person particulars, and origin-to-complainant-destination transmission indication. It preserves the origin OR destination definition, requires a non-empty technical label, binds the origin label to the assigned person, and binds the destination label to the complainant and the same communication event.
+
+Source: `source/a5-u348-electronic-identity-number-five-occurrence-a5-closure-2027-01-02.md`. A5 advances to **32/52 accepted; 20/52 open**. No external numbering scheme is imported.
+
 # Execution update — 2 January 2027, 17:48 SAST
 
 **Latest verified code head:** `8267d73ea2cd34ee5b16f5d2f5e53c2660635edf`  
