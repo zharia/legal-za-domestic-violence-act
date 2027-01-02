@@ -41,7 +41,7 @@ The 720/720 source-path locator mapping is accepted. The 598/720 figure above is
 |---|---:|---:|---|
 | Section 1 candidate term inventory | 52/52 | 0 inventory gaps | Candidate inventory is not exhaustive per-use closure. |
 | Detailed definition source-unit mapping | 184/184 | 0 mapping gaps | Semantic/proof/test acceptance is separately tracked. |
-| Detailed section 1 semantic tranches | 83/184 | 101/184 | U-257–U-260 and U-306 provide the accepted detailed semantic-tranche numerator; U-271–U-290 primarily close source-unit mapping, not this semantic numerator. |
+| Detailed section 1 semantic tranches | 83/184 | 101/184 | U-257–U-260 and U-306 provide the accepted detailed semantic-tranche numerator; U-306's documentation-synchronised exact-head full CI [53304206928](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53304206928) passed. U-271–U-290 primarily close source-unit mapping, not this semantic numerator. |
 | Structural section 1 source/model matrix | 185/185 | 0 mapping gaps | Structural mapping only. |
 | Prescribed-use sites | 72/72 | 0 inventory/join gaps | Does not close the other 51 candidate terms. |
 | Global A5 per-occurrence consumer/proof/test/reverse-declaration audit | No defensible aggregate numerator yet | Open | Candidate-level and bounded term-specific work exists; the denominator requires consolidated primary-source per-occurrence reconciliation. |
