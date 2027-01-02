@@ -35,8 +35,8 @@ Existing qualification conditions and tests remain unchanged: conduct towards th
 - [x] Optional examples are not converted into mandatory elements.
 - [x] Forward/reverse mapping, round-trip proofs and exact-image theorem.
 - [x] Active-core projection and executable inventory.
-- [ ] Exact-head full CI including executable model inventory.
-- [ ] Documentation-synchronised exact-head CI.
+- [x] Corrected exact-head full CI [53272367710](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272367710) passed, including executable model inventory.
+- [x] Documentation-synchronised exact-head CI [53272438672](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272438672) passed. U-262 accepted.
 
 
 ## Verification repair history — U-262

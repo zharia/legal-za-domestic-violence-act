@@ -49,3 +49,8 @@ The model does not decide whether a belief is genuinely religious or spiritual, 
 The parent `DVA:s1-def:L551:spiritual-abuse` and three paragraph children are mapped bijectively to the three existing DVA-only mechanisms: advocacy of hatred constituting incitement; prevention of constitutional freedom; and manipulation of beliefs to justify or rationalise abuse. The six freedom interests remain a typed qualification inventory within paragraph (b), not six additional source units.
 
 Implementation: `DVAActOnly/SpiritualAbuseSourceUnits.lean`, active-core exact-image projection and executable Main inventory. Exact-head full CI pending.
+
+
+## U-264 verification
+
+Implementation head `7e7ac557dea63036188a005fd4425c3a342f3a79` passed exact-head full CI [53272661524](https://github.com/zharia/legal-za-domestic-violence-act/actions/runs/53272661524), including executable model inventory. Documentation-synchronised exact-head CI remains pending.
